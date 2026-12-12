@@ -5,7 +5,7 @@
   "showAttachments": false,
   "hideUnresolved": false,
   "showOrphans": true,
-  "collapse-color-groups": false,
+  "collapse-color-groups": true,
   "colorGroups": [
     {
       "query": "path:koma/Begriffe/Winkel  tag:#excalidraw ",
@@ -57,7 +57,7 @@
       }
     }
   ],
-  "collapse-display": false,
+  "collapse-display": true,
   "showArrow": false,
   "textFadeMultiplier": -0.1,
   "nodeSizeMultiplier": 1.76754126440361,
@@ -67,6 +67,6 @@
   "repelStrength": 8.00218000622859,
   "linkStrength": 0.793755839302398,
   "linkDistance": 30,
-  "scale": 1.0460072489987802,
+  "scale": 0.24464763172295914,
   "close": false
 }
