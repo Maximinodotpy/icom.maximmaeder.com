@@ -77,9 +77,7 @@ public class CommandLine {
                         continue;
                     }
 
-                    Character character = currentImplementation.getCharacters().get(chosenStringCharacterIndex - 1);
-                    /*System.out.println(currentImplementation.getCharacters());
-                    System.out.println(currentImplementation.getUsedCharacters());*/
+                    Character character = new ArrayList<>(currentImplementation.getCharacters()).get(chosenStringCharacterIndex - 1);
 
                     if (currentImplementation.getUsedCharacters().contains(character)) {
                         lastInput = input(buildHangmanGuessingPrompt("It seems like you entered a number which was already chosen, please try again.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters(), currentImplementation));
@@ -122,24 +120,27 @@ public class CommandLine {
     }
 
     public static String buildHangmanGuessingPrompt(String input_prompt, TreeSet<Character> characters, TreeSet<Character> usedCharacters, Hangman implementation) {
-        String prompt = input_prompt + "\n\n";
+        String prompt = input_prompt + "\n";
+
+        prompt += "Hint: " + implementation.getStringHint() + "\n\n";
 
         String currentLine = "";
-        for (int i = 0; i < characters.size(); i++) {
-            Character character = characters.descendingIterator();
-            /*if (!usedCharacters.contains(character)) {*/
-                currentLine += TerminalColoring.color(
-                        usedCharacters.contains(character) ?
-                                implementation.guessCharacter(character) ?  TerminalColoring.GREEN: TerminalColoring.RED:
-                                TerminalColoring.BLUE,
-                        padLeft((i + 1) + "",  (characters.size()+"").length()) + ". " + character.getCharacterAsString() + "\t"
-                );
-            /*}*/
+
+        int i = 0;
+        for (Character character : characters) {
+            currentLine += TerminalColoring.color(
+                    usedCharacters.contains(character) ?
+                            implementation.guessCharacter(character) ?  TerminalColoring.GREEN: TerminalColoring.RED:
+                            TerminalColoring.BLUE,
+                    padLeft((i + 1) + "",  (characters.size()+"").length()) + ". " + character.getCharacterAsString() + "\t"
+            );
 
             if (currentLine.length() > 80) {
                 prompt += currentLine + "\n";
                 currentLine = "";
-            }
+            };
+
+            i++;
         }
 
         return prompt;

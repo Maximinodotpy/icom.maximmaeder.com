@@ -15,8 +15,10 @@ public class RegularHangman implements Hangman {
 
     private TreeSet<Character> characters;
     private TreeSet<Character> usedCharacters;
+    private TreeSet<Character> correctCharacters;
 
     private String word = "hello";
+    private TreeSet<Character> wordSet;
     private ArrayList<String> words = new ArrayList<>();
 
     public RegularHangman() {
@@ -53,16 +55,7 @@ public class RegularHangman implements Hangman {
         this.usedCharacters.add(character);
 
         if (word.toLowerCase().contains((character.getCharacterAsString() + "").toLowerCase())) {
-            var letters = Arrays.asList((word + "").split(""));
-            HashSet<Character> letterArray = new HashSet<>();
-
-            var it = letters.iterator();
-            while (it.hasNext()) {
-                var letter = it.next();
-                letterArray.add(new TextCharacter(letter.charAt(0)));
-            }
-
-            System.out.println(letterArray.retainAll(letterArray));
+            this.correctCharacters.add(character);
 
             return true;
         } else {
@@ -73,6 +66,25 @@ public class RegularHangman implements Hangman {
     @Override
     public GameStates getGameState() {
         return this.state;
+    }
+
+    @Override
+    public String getStringHint() {
+        var letters = this.word.split("");
+        String hintString = "";
+
+        System.out.println(letters);
+
+        for (String letter : letters) {
+            System.out.println(letter.charAt(0));
+            if (this.getUsedCharacters().contains(new TextCharacter(letter.charAt(0)))) {
+                hintString += letter;
+            } else {
+                hintString += "_";
+            }
+        }
+
+        return hintString;
     }
 
     @Override
@@ -108,5 +120,6 @@ public class RegularHangman implements Hangman {
         this.characters.add(new TextCharacter('Z'));
 
         this.usedCharacters = new TreeSet<>();
+        this.correctCharacters = new TreeSet<>();
     }
 }

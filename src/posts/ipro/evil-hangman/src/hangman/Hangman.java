@@ -3,7 +3,7 @@ package hangman;
 import hangman.character.Character;
 import other.Printable;
 
-import java.util.ArrayList;
+import java.util.TreeSet;
 
 public interface Hangman extends Printable {
     /// Get the list of usable characters for this Hangman implementation, should be used to show the selection that can
@@ -33,6 +33,8 @@ public interface Hangman extends Printable {
     /// get the game state.
     /// @return the game state
     GameStates getGameState();
+
+    String getStringHint();
 
     /// fasdfa
     /// fasdfa

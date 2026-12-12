@@ -5,13 +5,14 @@ import hangman.Hangman;
 import hangman.character.Character;
 import hangman.character.TextCharacter;
 
-import java.util.ArrayList;
+import java.util.TreeSet;
+import java.util.TreeSet;
 
 public class InstantWinHangman implements Hangman {
     private GameStates state = GameStates.GUESSING;
 
-    private ArrayList<hangman.character.Character> characters;
-    private ArrayList<hangman.character.Character> usedCharacters;
+    private TreeSet<hangman.character.Character> characters;
+    private TreeSet<hangman.character.Character> usedCharacters;
 
     public InstantWinHangman() {
         this.restart();
@@ -28,13 +29,19 @@ public class InstantWinHangman implements Hangman {
     }
 
     @Override
-    public ArrayList<Character> getCharacters() {
+    public TreeSet<Character> getCharacters() {
         return this.characters;
     }
 
     @Override
-    public ArrayList<Character> getUsedCharacters() {
+    public TreeSet<Character> getUsedCharacters() {
         return this.usedCharacters;
+    }
+
+    /// @return
+    @Override
+    public TreeSet<Character> getCorrectCharacters() {
+        return null;
     }
 
     @Override
@@ -49,11 +56,17 @@ public class InstantWinHangman implements Hangman {
         return this.state;
     }
 
+    /// @return
+    @Override
+    public String getStringHint() {
+        return "";
+    }
+
     @Override
     public void restart() {
         state = GameStates.GUESSING;
 
-        this.characters = new ArrayList<>();
+        this.characters = new TreeSet<>();
         this.characters.add(new TextCharacter('A'));
         this.characters.add(new TextCharacter('B'));
         this.characters.add(new TextCharacter('C'));
@@ -81,6 +94,6 @@ public class InstantWinHangman implements Hangman {
         this.characters.add(new TextCharacter('Y'));
         this.characters.add(new TextCharacter('Z'));
 
-        this.usedCharacters = new ArrayList<>();
+        this.usedCharacters = new TreeSet<>();
     }
 }

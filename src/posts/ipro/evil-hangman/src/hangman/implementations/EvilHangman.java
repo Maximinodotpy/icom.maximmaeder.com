@@ -6,12 +6,13 @@ import hangman.character.Character;
 import hangman.character.TextCharacter;
 
 import java.util.ArrayList;
+import java.util.TreeSet;
 
 public class EvilHangman implements Hangman {
     private GameStates state = GameStates.GUESSING;
 
-    private ArrayList<Character> characters;
-    private ArrayList<Character> usedCharacters;
+    private TreeSet<Character> characters;
+    private TreeSet<Character> usedCharacters;
 
     public EvilHangman() {
         this.restart();
@@ -28,13 +29,19 @@ public class EvilHangman implements Hangman {
     }
 
     @Override
-    public ArrayList<Character> getCharacters() {
+    public TreeSet<Character> getCharacters() {
         return this.characters;
     }
 
     @Override
-    public ArrayList<Character> getUsedCharacters() {
+    public TreeSet<Character> getUsedCharacters() {
         return this.usedCharacters;
+    }
+
+    /// @return
+    @Override
+    public TreeSet<Character> getCorrectCharacters() {
+        return null;
     }
 
     @Override
@@ -49,13 +56,19 @@ public class EvilHangman implements Hangman {
         return this.state;
     }
 
+    /// @return
+    @Override
+    public String getStringHint() {
+        return "";
+    }
+
     @Override
     public void restart() {
         state = GameStates.GUESSING;
 
-        this.characters = new ArrayList<>();
+        this.characters = new TreeSet<>();
         this.characters.add(new TextCharacter('A'));
 
-        this.usedCharacters = new ArrayList<>();
+        this.usedCharacters = new TreeSet<>();
     }
 }
