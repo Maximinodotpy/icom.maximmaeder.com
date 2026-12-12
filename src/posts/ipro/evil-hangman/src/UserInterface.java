@@ -30,7 +30,7 @@ public class UserInterface {
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttonPanel.add(clickButton);
-        frame.add(buttonPanel, BorderLayout.SOUTH);
+        frame.add(buttonPanel, BorderLayout.WEST);
 
         frame.setLocationRelativeTo(null); // Center on screen
         frame.setVisible(true);

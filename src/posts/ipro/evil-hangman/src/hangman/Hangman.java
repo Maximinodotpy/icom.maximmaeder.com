@@ -10,12 +10,17 @@ public interface Hangman extends Printable {
     /// be entered by the user
     ///
     /// @return a list of characters
-    ArrayList<Character> getCharacters();
+    TreeSet<Character> getCharacters();
 
     /// Get the list of used characters for this Hangman implementation
     ///
     /// @return a list of characters
-    ArrayList<Character> getUsedCharacters();
+    TreeSet<Character> getUsedCharacters();
+
+    /// Get the list of used characters for this Hangman implementation
+    ///
+    /// @return a list of characters
+    TreeSet<Character> getCorrectCharacters();
 
     /// Guesses a character
     ///

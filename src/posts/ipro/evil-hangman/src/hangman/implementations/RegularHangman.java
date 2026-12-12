@@ -6,15 +6,18 @@ import hangman.character.Character;
 import hangman.character.TextCharacter;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.TreeSet;
 
 public class RegularHangman implements Hangman {
     private GameStates state = GameStates.GUESSING;
 
-    private ArrayList<hangman.character.Character> characters;
-    private ArrayList<hangman.character.Character> usedCharacters;
+    private TreeSet<Character> characters;
+    private TreeSet<Character> usedCharacters;
 
     private String word = "hello";
-    private ArrayList<String> words = new ArrayList();
+    private ArrayList<String> words = new ArrayList<>();
 
     public RegularHangman() {
         this.restart();
@@ -31,12 +34,17 @@ public class RegularHangman implements Hangman {
     }
 
     @Override
-    public ArrayList<Character> getCharacters() {
+    public TreeSet<Character> getCharacters() {
         return this.characters;
     }
 
     @Override
-    public ArrayList<Character> getUsedCharacters() {
+    public TreeSet<Character> getUsedCharacters() {
+        return this.usedCharacters;
+    }
+
+    @Override
+    public TreeSet<Character> getCorrectCharacters() {
         return this.usedCharacters;
     }
 
@@ -45,6 +53,17 @@ public class RegularHangman implements Hangman {
         this.usedCharacters.add(character);
 
         if (word.toLowerCase().contains((character.getCharacterAsString() + "").toLowerCase())) {
+            var letters = Arrays.asList((word + "").split(""));
+            HashSet<Character> letterArray = new HashSet<>();
+
+            var it = letters.iterator();
+            while (it.hasNext()) {
+                var letter = it.next();
+                letterArray.add(new TextCharacter(letter.charAt(0)));
+            }
+
+            System.out.println(letterArray.retainAll(letterArray));
+
             return true;
         } else {
             return false;
@@ -60,7 +79,7 @@ public class RegularHangman implements Hangman {
     public void restart() {
         state = GameStates.GUESSING;
 
-        this.characters = new ArrayList<>();
+        this.characters = new TreeSet<>();
         this.characters.add(new TextCharacter('A'));
         this.characters.add(new TextCharacter('B'));
         this.characters.add(new TextCharacter('C'));
@@ -88,6 +107,6 @@ public class RegularHangman implements Hangman {
         this.characters.add(new TextCharacter('Y'));
         this.characters.add(new TextCharacter('Z'));
 
-        this.usedCharacters = new ArrayList<>();
+        this.usedCharacters = new TreeSet<>();
     }
 }

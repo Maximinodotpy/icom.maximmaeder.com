@@ -1,3 +1,4 @@
+import com.sun.source.tree.Tree;
 import hangman.GameStates;
 import hangman.Hangman;
 import hangman.implementations.EvilHangman;
@@ -11,6 +12,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Scanner;
+import java.util.TreeSet;
 
 public class CommandLine {
     public static void main(String[] args) {
@@ -37,7 +39,6 @@ public class CommandLine {
 
             lastInput = input(hangmanPrompt.toString());
             while (!Objects.equals(lastInput, quitPrompt) && currentImplementation == null) {
-                /*IO.println(currentImplementation);*/
                 try {
                     int chosenIndex = Integer.parseInt(lastInput);
                     chosenIndex -= 1;
@@ -63,16 +64,16 @@ public class CommandLine {
             System.out.println("... starting the game loop ...");
 
             clearWithWindowsCommand();
-            lastInput = input(buildHangmanGuessingPrompt("Which character do you select?", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters()));
+            lastInput = input(buildHangmanGuessingPrompt("Which character do you select?", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters(), currentImplementation));
             while (lastInput != quitPrompt && currentImplementation.getGameState() == GameStates.GUESSING && lives > 0) {
                 try {
                     int chosenStringCharacterIndex = Integer.parseInt(lastInput);
 
                     if (chosenStringCharacterIndex < 0) {
-                        lastInput = input(buildHangmanGuessingPrompt("It seems like you entered a number below one, please try again.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters()));
+                        lastInput = input(buildHangmanGuessingPrompt("It seems like you entered a number below one, please try again.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters(), currentImplementation));
                         continue;
                     } else if (chosenStringCharacterIndex >= currentImplementation.getCharacters().size()) {
-                        lastInput = input(buildHangmanGuessingPrompt("It seems like you entered a number above " + (currentImplementation.getCharacters().size()) + ", please try again.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters()));
+                        lastInput = input(buildHangmanGuessingPrompt("It seems like you entered a number above " + (currentImplementation.getCharacters().size()) + ", please try again.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters(), currentImplementation));
                         continue;
                     }
 
@@ -81,23 +82,30 @@ public class CommandLine {
                     System.out.println(currentImplementation.getUsedCharacters());*/
 
                     if (currentImplementation.getUsedCharacters().contains(character)) {
-                        lastInput = input(buildHangmanGuessingPrompt("It seems like you entered a number which was already chosen, please try again.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters()));
+                        lastInput = input(buildHangmanGuessingPrompt("It seems like you entered a number which was already chosen, please try again.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters(), currentImplementation));
                         continue;
                     }
 
                     boolean verdict = currentImplementation.guessCharacter(character);
                     if (verdict) {
-                        lastInput = input(buildHangmanGuessingPrompt("Correct :)", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters()));
+                        lastInput = input(buildHangmanGuessingPrompt("Correct :) ... " + lives + " lives left.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters(), currentImplementation));
                         continue;
                     } else {
                         lives -= 1;
-                        lastInput = input(buildHangmanGuessingPrompt("Incorrect :(", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters()));
+                        lastInput = input(buildHangmanGuessingPrompt("Incorrect :( ... " + lives + " lives left.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters(), currentImplementation));
                         continue;
                     }
                 } catch (NumberFormatException e) {
-                    lastInput = input(buildHangmanGuessingPrompt("Seems like you did not enter a number, please try again.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters()));
+                    lastInput = input(buildHangmanGuessingPrompt("Seems like you did not enter a number, please try again.", currentImplementation.getCharacters(), currentImplementation.getUsedCharacters(), currentImplementation));
                 }
             }
+
+            if (lives == 0) {
+                System.out.println("You lost.");
+            } else if (lives != 0 && currentImplementation.getGameState() == GameStates.WON) {
+                System.out.println("You won congratulations!");
+            }
+            lastInput = input("Press enter to play again ... (or enter \"" + quitPrompt + "\" to quit)");
 
             currentImplementation = null;
             lives = STARTING_LIVES;
@@ -113,15 +121,17 @@ public class CommandLine {
         return inputScanner.nextLine();
     }
 
-    public static String buildHangmanGuessingPrompt(String input_prompt, ArrayList<Character> characters, ArrayList<Character> usedCharacters) {
+    public static String buildHangmanGuessingPrompt(String input_prompt, TreeSet<Character> characters, TreeSet<Character> usedCharacters, Hangman implementation) {
         String prompt = input_prompt + "\n\n";
 
         String currentLine = "";
         for (int i = 0; i < characters.size(); i++) {
-            Character character = characters.get(i);
+            Character character = characters.descendingIterator();
             /*if (!usedCharacters.contains(character)) {*/
                 currentLine += TerminalColoring.color(
-                        usedCharacters.contains(character) ? TerminalColoring.RED: TerminalColoring.GREEN,
+                        usedCharacters.contains(character) ?
+                                implementation.guessCharacter(character) ?  TerminalColoring.GREEN: TerminalColoring.RED:
+                                TerminalColoring.BLUE,
                         padLeft((i + 1) + "",  (characters.size()+"").length()) + ". " + character.getCharacterAsString() + "\t"
                 );
             /*}*/
