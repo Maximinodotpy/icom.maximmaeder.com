@@ -1,0 +1,11 @@
+/* Eigenschaften-Panel (links) dezent im Hintergrund halten */
+.excalidraw .App-menu_top__left .Island {
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+/* Beim Hovern oder Fokussieren sofort wieder voll sichtbar */
+.excalidraw .App-menu_top__left .Island:hover,
+.excalidraw .App-menu_top__left .Island:focus-within {
+  opacity: 1;
+}

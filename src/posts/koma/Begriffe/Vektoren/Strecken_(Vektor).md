@@ -1,0 +1,11 @@
+---
+aliases:
+  - strecken
+---
+> [!abstract] Definition
+> Man streckt eine [[Vektor_(Mathematik)|Vektor]] (Erhöhung der Länge ohne Änderung der Richtung) in dem man ihn mit einem skalaren Wert multipliziert.
+>
+> $\lambda \vec{v}$ wobei mit einem Wert $|z| > 1$ multipliziert wird.
+>
+> Dieser skalare Wert wird oft mit dem $\lambda$ (Lambda) Symbol dargestellt.
+

@@ -13,22 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "koma/Begriffe/Eigenschaften einer Funktion/Beschränktheit.md",
+                "file": "mgli/lektionen/7-graphen/7-graphen.md",
                 "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
+                "source": false
               },
               "icon": "lucide-file",
-              "title": "Beschränktheit"
+              "title": "7-graphen"
             }
           }
         ]
@@ -188,6 +178,8 @@
   },
   "active": "2642acdf36b83e5e",
   "lastOpenFiles": [
+    "mgli/lektionen/7-graphen/7-graphen-übungen.md",
+    "koma/Begriffe/Eigenschaften einer Funktion/Beschränktheit.md",
     "mgli/lektionen/6-funktionen/6-funktionen.md",
     "koma/Begriffe/Eigenschaften einer Funktion/Injektivität.md",
     "mgli/lektionen/6-funktionen/zeichnungen/6-funktionen_invalide_bipartite_graphen.md",

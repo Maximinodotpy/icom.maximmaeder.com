@@ -3,9 +3,11 @@ aliases:
 Woche: "9"
 lernziele: https://prog1.pages.fhnw.ch/2026hs/docs/w09-rekursion-backtracking/#_lernziele
 ---
-Du erkennst Ähnlichkeiten und korrespondierende Elemente in den Versionen mit Schleife bzw. mit Rekursion. (Die Code-Beispiele in Klammern sind dem vorangegangenen `binarySearch`-Beispiel entnommen.)
+## Inhalte
 
-1. Es braucht ein **Ende-Kriterium**, ob ein weiterer Schleifendurchlauf bzw. ein weiterer Rekursionsschritt nötig ist. Das ist das Schleifenkriterium (z. B. `while (left + 1 < right)`) bzw. der Basisfall (z. B. `if (left + 1 >= right)`). Die Lösung für den Basisfall lässt sich direkt programmieren (`return right;`) ohne weitere Rekursion. Ohne Basisfall würde eine Rekursion genauso unendlich lange laufen, wie eine Schleife ohne Ende-Kriterium.
+Du erkennst Ähnlichkeiten und korrespondierende Elemente in den Versionen mit Schleife bzw. mit [[Rekursion]]. (Die Code-Beispiele in Klammern sind dem vorangegangenen `binarySearch`-Beispiel entnommen.)
+
+1. Es braucht ein **Ende-Kriterium**, ob ein weiterer Schleifendurchlauf bzw. ein weiterer Rekursionsschritt nötig ist. Das ist das Schleifenkriterium (z. B. `while (left + 1 < right)`) bzw. der Basisfall (z. B. `if (left + 1 >= right)`). Die Lösung für den Basisfall lässt sich direkt programmieren (`return right;`) ohne weitere [[Rekursion]]. Ohne Basisfall würde eine [[Rekursion]] genauso unendlich lange laufen, wie eine Schleife ohne Ende-Kriterium.
 
 2. Die Berechnung muss **Fortschritte** machen. Jeder Schleifendurchlauf muss die noch zu lösende Aufgabe verkleinern, im Allgemeinen durch Zuweisung neuer Werte an Variablen (z. B. `left = m;`), was den Zustand im Speicher näher an das Ziel des Programms heranbringt. Genauso muss jeder rekursive Aufruf eine kleinere noch zu lösende Aufgabe beschreiben (z. B. `binarySearchRec(a, x, m, right);`).
 
@@ -19,24 +21,25 @@ Du erkennst Ähnlichkeiten und korrespondierende Elemente in den Versionen mit S
 
    Das ist ein häufig anzutreffendes Muster bei rekursiven Programmen.
 
-## Unterschied von `i++`, `++i` und `i + 1`
+### Unterschied von `i++`, `++i` und `i + 1`
 ![[W09-Rekursion 2026-11-09 10.00.38.excalidraw||100%]]
-## Basisfall
 
-## Stackoverflow
+### Basisfall
 
-## Fassadenmethode
+### Stackoverflow
 
-## Backtracking
+### Fassadenmethode
 
-## Pruning
+### Backtracking
 
-## Branch and Bound
+### Pruning
+
+### Branch and Bound
 
 ## Lernziele
 
 - …​ verstehen, dass Methoden "sich selbst aufrufen" können und was dabei mit lokalen Variablen passiert.
-- …​ wissen, dass eine Rekursion nicht nur bei fehlendem Basisfall mit einem _Stack Overflow_ abbricht, sondern auch bei sehr grosser Rekursionstiefe, und für konkrete Programme einschätzen können, ob das realistischerweise droht.
+- …​ wissen, dass eine [[Rekursion]] nicht nur bei fehlendem Basisfall mit einem _Stack Overflow_ abbricht, sondern auch bei sehr grosser Rekursionstiefe, und für konkrete Programme einschätzen können, ob das realistischerweise droht.
 - …​ das Zusammenspiel der wesentlichen Aspekte eines rekursiven Programms (Basisfall mit Ende-Kriterium, Fortschritt durch Verkleinerung der zu lösenden Aufgabe, Startwerte mit Fassadenmethode) verstehen und darauf achten, dass jeweils alle davon programmiert sind.
 - …​ wichtige Anwendungsgebiete rekursiver Programmierung kennen, wie _Divide and Conquer_, _Backtracking-Algorithmen_ sowie _Branch-and-Bound_ und diese Lösungsstrategien in bestehenden Programmen erkennen sowie selbst situationsgerecht einsetzen.
 - …​ das _Rucksack-Problem_ und den Lösungsansatz mit _Pruning_ erläutern können.

@@ -1,0 +1,92 @@
+---
+
+excalidraw-plugin: parsed
+tags: [excalidraw]
+
+---
+==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== You can decompress Drawing data with the command palette: 'Decompress current Excalidraw file'. For more info check in plugin settings under 'Saving'
+
+# Markdown Images
+
+<!-- excalidraw-markdown-image:64e658ace73481c967f0f99d00437a581b75de68 -->
+
+```java
+IO.println("a".compareTo("a")); // 0
+
+IO.println("a".compareTo("b")); // -1
+
+IO.println("b".compareTo("a")); // 1
+
+IO.println("a".compareTo("d")); // -3
+
+IO.println("d".compareTo("a")); // 3
+```
+
+
+> Bei Strings wird mit dem ASCII/Unicode Wert verglichen
+
+<!-- /excalidraw-markdown-image:64e658ace73481c967f0f99d00437a581b75de68 -->
+
+<!-- excalidraw-markdown-image:cf3e2168371b02c9507c1fa3f7da7a58a454fba5 -->
+
+
+| Buchstabe | ASCII-Wert |
+| --------- | ---------- |
+| a         | 97         |
+| b         | 98         |
+| c         | 99         |
+| d         | 100        |
+| e         | 101        |
+| ...       |            |
+
+
+<!-- /excalidraw-markdown-image:cf3e2168371b02c9507c1fa3f7da7a58a454fba5 -->
+
+# Excalidraw Data
+
+## Text Elements
+## Embedded Files
+64e658ace73481c967f0f99d00437a581b75de68: markdown-image
+
+cf3e2168371b02c9507c1fa3f7da7a58a454fba5: markdown-image
+
+%%
+## Drawing
+```compressed-json
+N4KAkARALgngDgUwgLgAQQQDwMYEMA2AlgCYBOuA7hADTgQBuCpAzoQPYB2KqATLZMzYBXUtiRoIACyhQ4zZAHoFAc0JRJQgEYA6bGwC2CgF7N6hbEcK4OCtptbErHALRY8RMpWdx8Q1TdIEfARcZgRmBShcZQUebR4ATm0ARho6IIR9BA4oZm4AbXAwUDBSiBJuCABrADYABQAlCgAGAC0AdjTSyFhESsJ9aKR+MsxuGubmkcgYbmcAZgAOKaLI
+
+ChJ1bgBWSempBEJlaW555IAWPetlYO4V7ohmKFI2KoQAYTZ8NlJKgGJJgHNLplTS4bBVZTPIQcYgfL4/CRPazMOC4QI5YGQABmhHw+AAyrAbhJJGCNIFMQ8ni8EAB1DaSbjJPaPZ6vQkwYnoQQeSlQo4ccJ5NDM1YQNio7BqWYi3ZiqEwwXMYWoDhCPEshAIYjcdoJZI8Gp7RgsdhcNA8Phik2sTgAOU4YiZiwNNQSzUW7SNYqEcGIuCg2qZeq2N
+
+Rd7R47XmHr2hGYABEMoGdWgsQQwntIcI4ABJYgq/IAXT2mmEMIAosEsjkC6tinXIBUJKRlHBlFiAPL4VqYsq9cToNHPKh1gC+03r3TKTfQWIAigAVSRbGCYGq9nrwAcQIdsEdT0erYtiogcKrcNUak9scFB1PphB7LHkLJ5i/q/B7UnMBdYKAAGUIM9uDTfAMzFbBAgDO9UGSEMw2SZIajOM5mgSJ9cQQN8JGQhAai2RYwQQKMzhdbAEhqdosWaL
+
+EEgSYhJjOeZ2lwAjkk0dotmIPDFkpZh3AHQop1FYSjz2SCJXfK97mwIRHgMeMA1wbgSnuQZSCqYg9w4HNBmUAdVPufjJEyXAADUmFtc1YInSAbTNbgLgbB5hFEbcvncDcIHRbiEVQQz7nWYhNjQHY7inSBUWIRwOGUAAhNgZAMJlwqnCAsU4KAADFcH0XEZXQN5QjwRxlNs7FMrhb5Kji/AwXPcqIFLUhfJUhsymyXBNGCFNUFA8CIrKPR4Rqurw
+
+Qgdrx3aiBsGVSoNx6cgOH43wrLawbIE67qYP6x92oqnIcry/ACogIr+NwUqFoOqAqr8iBavq66mu+Vq0ACtKtp6kCH3KobPmqiRHvG/apo2ma5okCbBsPCKwbSnymG1fFCCMAzpqCkLUDCxqTMOY40FOM4G1h7p4bKLSHSgHMOBNKB8TMgBxGnFI0gBZNhuJ+sCEFWcnyhhLBKlwIEinhwzyl6iAACsAEd2kwCgGgADTKsV+36PThjFMYRXOZJtG
+
+aM4wyte4CoWCY9kxxkLR2L8DiOKBuB4LZ5kuWKuVSqk2XeAH7v+QEgRLeqs2hWE/cqJFltRdEnYwvEOS5KQyREbWjOpV56WCm2bLFVkaUT7ceQqPZ+UkJUVREsoJTBaUUq9hViArqTPzzrVer1fVFmNSyHLQBIth7017UdAdjcolCtjtn0/Wg3q4IHhD2lQhJ2m7sU40TYJk25gaylD3N8wKY97lLMPK0ybJcgKOsPslyoWzbTtuy8jWJF3fcyYn
+
+O+Z3Sxdl1XOuWy0AtzC1IMOaGZMxIniAueNAl5W73A8q8Xqu0nwviwr1BBX5Qi/kwABWBu89oySgjvEU8EXTzB4NGJC8dMGVGwFieYCAeBIUWMxdizQeDkR2O0bAyQ0zzCxO0f0LECK4DOFsM4WJQRbD4gJG+wkJzJGgSQyS8CPziTklABSSl1pqTRJpbSukhj6KMtgEygwLLD2slXe49lODbGAYIEQToJAeQIF5RGfkPprAZM7aeg0IBRRivFRK
+
+Oj9ApUahlQ6uV8qVHOiVKwC10qVQjkDMaDVprNTev5faGAOBdW+veHmf0ZrpPQMDc8k1GqzRVBAFJUcVpyT7nk8GX0dq/XyTE7KcSToJOKpdZJZSel3VGk9MpOSmBmIigUopnTSn7UgMNQGlTMmQLhmUup81Jok2Ad45GqN0ZBOtgE1K9w8aOwCfMEmY4JwQEpolGmdMGbMw4KzKoHMuYlLCHzWMgtdaDlSGLEYEtf6P3bF2Hsew36DnAXuSkgKI
+
+xnG0FQ5izQlj4VQskQeYpzbzC2EkZIiwEjRk9OPJiVt/FoDOMS7QKEowenOO0c47D7b4ydmgF02h3SemSM0KMaK17u2uAOL2+dXhjIkL8ZICBZWyspKCcEocYRSvQE0mOV9KQ4gTkSIunwS55wznSalvAWTGsLpUYuOpS7CAFEKW4ewa5SlgPXTMUJD4FhPmUZ8uV6EaOktOAFwseB8jLE3B1706wgL6BaP5bcYLErOHRF0xL172N7o4kUq8h5WQ
+
+dBwNxqBFgTE7ssJy9xN5JgWXvSAZ8KxViviqbBM9/RkNghQuCtKjblqGqQxNHaljkrdjA4CAbEFlGQdW4hZQ4BsCAtfNAQluhLu6OcsAzQ6zetKCu0olp5j0ojJ6Pd1CuEUVsgsfdA8CUJFpQRZoyR5hhhqJuicO6wC0sWPSs4jKXTftZcOiK36eVT0QvhTilpaUqKnIWVRZRHhoigHFICoSZkYAbTkbC6BaiNBaB0XsEB9Cc23EBBwad7g4kwNq
+
+Ooc6MSLobM0eIpFkLLwFT+jFXDbIMeaDUGokYJjFr1LS6MU9N3xvuNkYgSGYRAWUKhjI1ZqZSzlgrJWqt8OEe+egEjJAyM+sIJR4g1H52KKnFx7jJLKJhmaDsZICQ+Xegigx2zkYdiWkWFsFl48XSia/kahDABBeFFATKXRbnsCTgXhwhalh/SkQRSwUCnSCooYKpbziXCuNclJYU7iC4i7g7D90TF46GWzlm0J7HxQRbQxab0Rjs1I4tzEqXZxO
+
+AKnlNR5ir0fTwT0fKANlEuQTVAnX4jtHG8vYtyEp5nrFFcT25qfZqogDKuVa3FUh0bstjVaItXxwJHqq1BqbVGp9lnLGps4MWsOxIa1Ya/Dl0jagL2zq66yi9gfPMXr0F+sw82itwb37zHu4qJ7AUY0Dh4GJuD7dxiEsWNQybubWkGnQtaTNHB82FsNAKnj+FLuNgTFW1BXTT7hovgpptmiW1z2DIvcMXaULiT7fPDt7QmUuj2KeOBqpqdIJvCgo
+
+hexZ3ztrFON9a6N3QdfQ2B9n63R2ejN+lltmDTnpxTyvU1DV4srDMW4m0u6xvujO0DrXWoy8b6yygb3QgOJHcwStC37KJUJ86ULdVIENSZQ1Gz66HFOVGw00NonR7kaeI8tHT+GKNUZo5y1AEv6WUVYS7A0XWCWsPTaZw2yeb3J64QKlC1m3dgH5hJ73Mm5P+8wzLeWisVZqzSuH/okeub3Jj4ZuPJnV2GwL6SzrpKuHOes7NxzKR9S0oSKwte1C
+
+eAoWLSX/m8HSBQEi3uaLYWxQRaCxv9+eXwv4AS0l0osMT47jgHAQk0F9HQEsduf0GlgQMEIAgCgcVNvhu20tFEu2MQjBmiILHDmIGPoISEthUitvKutv/rJOAlfMAZkO/sqlthATtrHE/rAUASAVlLiAdpyPqryDAYAfASAYSOYFUDABwIlAgGATSMtqtlARgcQRhqQcaudpIAANIICnRZCOBCCRJEFwEsGZC0GvBmRohWCaC4hvboB6DLRRB/5F
+
+AAFCHUysE+yWq3bHZMEqEIH6ANB2qPaQzPaCFYGZAdiSgyH8rhTKGmH6BZSZRHTxJoAObLLMGqGZD2E5AoxozOzWGYEkGZB4Kr5EDKDWQQDBBYhxxKH+HCGgFRAr5r7BYhBYJ86uE6EgHlgwiJG75woQImEBH6CJELigLNjhraG2FZQYL6Fcj/YCASR4jKxzCsL7qDphhTxeikrGxZ4PD1H4AACauoEY9KpK7ovG1mCOtCShRgbAyUvuZQ9ABAQg
+
+Yq2gnEnWxKyWQ0bhuh+hYczcpRYcT+kIJA3hkO1hRxxAhICAcATiSh5xXyCAmR8yJOiy+8pAJAaqEsCU+AUsLYoIAAFAvNQO2uhMCUCQxlsAAJSUgNAIDKDqhogPzKD/E8BGxAkokXC8ConPbaCQmQLwzlLwgLgSh1DkEqgSzyZXyiEDi1GbT+5IEQiNyb6nxCC3jZS4FMlXbkEwBUw0HGockCBQBck8n0kqopF4gbE3RElwAknghU6Bo2GUnGrm
+
+GCmcBynjrpRVESZMCV5zGbSFLbS9RPBLHiREDXFoBGnTqQCFJZDcAWlOpCBQCngDh2lijqSvCkB2h+q2mkDGmumGJMCPEGnelLESniiaDSwIDYC5D4iFJwD3GBnFKoAullBgiCmMBEmfBmIQ5WoZBRkORaLyT6DFGxq86BqQCTrPE1oakGD4i5kqnWRoInihCr55npkzH4AtyhmODMDzIfA5B/hszZBCBC5KFSHSaxR1CBBYhIwFrbgdInbTjMBs
+
+wkAi5eGxlwAyYJkwTJm1psCYC1nBB5mcD3EMKZS4BARP5ARwAOmJhmCFo7gOlsDQxgzpSYRkmHijhAA=
+```
+%%

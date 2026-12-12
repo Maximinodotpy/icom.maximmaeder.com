@@ -47,6 +47,19 @@ Wenn `equals()` in einer Klasse **nicht** überschrieben ist, verhält es sich g
 * `String`-Vergleich mit `==`: vergleicht Referenzen, nicht den Textinhalt!
 * Sobald ein Ausdruck auf `null` zugreift (z.B. `null.getTitle()`), bricht das Programm mit einer Exception/Fehler ab.
 
+**ZWEITE HÄLFTE**
+
 %%W08-Collections und Iteratoren%%
+![[W08-Collections und Iteratoren#Inhalte]]
 
 %%W09-Rekursion%%
+![[W09-Rekursion#Inhalte]]
+
+%%W10-Polymorphie & Interfaces%%
+![[W10-Polymorphie & Interfaces]]
+
+%%W11-Standardschnittstellen & Callback%%
+![[W11-Standardschnittstellen & Callback#`Object` type und `equals`, `toString` und `hashCode`]]
+![[W11-Standardschnittstellen & Callback#`instanceof`]]
+![[W11-Standardschnittstellen & Callback#`Comparable.compareTo`]]
+![[W11-Standardschnittstellen & Callback#`TreeSet` und `TreeMap`]]

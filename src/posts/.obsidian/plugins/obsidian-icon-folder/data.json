@@ -6,11 +6,11 @@
     "emojiStyle": "native",
     "iconColor": null,
     "recentlyUsedIcons": [
-      "TiTriangle",
-      "IbDatabse",
-      "RiJavaLine",
-      "OcProjectRoadmap16",
-      "TiUser"
+      "LiTimer",
+      "LiCross",
+      "FasCheck",
+      "RiFloodFill",
+      "LiHouse"
     ],
     "recentlyUsedIconsSize": 5,
     "rules": [],
@@ -42,5 +42,23 @@
   "ipro": "OcProjectRoadmap16",
   "prog2": "RiJavaLine",
   "insy": "IbDatabse",
-  "lag": "TiTriangle"
+  "lag": "TiTriangle",
+  "lean": "FasHourglassStart",
+  "emoba": "RiSmartphoneLine",
+  "gfe": "IbWebsiteWithText",
+  "prpr": "LiKeyboard",
+  "webpr": "IbWebsiteWithImage",
+  "depa": "LiFingerprintPattern",
+  "swa": "LiHouse",
+  "swef": "RiFloodFill",
+  "wswe": "IbWebsiteWithImage",
+  "webeC": "IbWebsiteWithImage",
+  "mgli/Semesterprüfungen/HS25/Semesterpruefung2_HS25_1Ib": {
+    "iconName": "FasCheck",
+    "iconColor": "#04ff00"
+  },
+  "mgli/Semesterprüfungen/HS25/Semesterpruefung2_HS25_1Ibb1": {
+    "iconName": "LiTimer",
+    "iconColor": "#00fffb"
+  }
 }

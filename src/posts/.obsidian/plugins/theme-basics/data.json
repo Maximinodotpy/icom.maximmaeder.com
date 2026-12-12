@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 4,
   "uiProfile": "dark",
   "profiles": {
     "light": {
@@ -7,6 +7,8 @@
       "backgroundSecondary": "",
       "backgroundPrimaryAlt": "",
       "backgroundSecondaryAlt": "",
+      "interactiveBackground": "",
+      "formFieldBackground": "",
       "textNormal": "",
       "textMuted": "",
       "textFaint": "",
@@ -64,6 +66,8 @@
       "backgroundSecondary": "",
       "backgroundPrimaryAlt": "",
       "backgroundSecondaryAlt": "",
+      "interactiveBackground": "",
+      "formFieldBackground": "",
       "textNormal": "",
       "textMuted": "",
       "textFaint": "",
@@ -116,5 +120,47 @@
       "h6Weight": "",
       "h6LineHeight": ""
     }
+  },
+  "palettes": {
+    "light": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "dark": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  "colorAssignments": {
+    "light": {},
+    "dark": {}
   }
 }

@@ -1,0 +1,20 @@
+/* Vergrößert die Icons und Buttons in der Excalidraw-UI */
+.excalidraw .Island
+/* .excalidraw .App-toolbar-container,
+.excalidraw .App-bottom-bar */ {
+  zoom: 1.2; 
+}
+
+/* Top Left */
+.excalidraw .excalidraw-ui-top-left {
+    zoom: 1.15;
+}
+
+/* Bottom Left */
+.excalidraw .layer-ui__wrapper__footer-left {
+    zoom: 1.4;
+}
+
+.excalidraw .mobile-misc-tools-container {
+    zoom: 1.4;
+}

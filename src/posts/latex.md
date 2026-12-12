@@ -97,6 +97,7 @@ which looks like this
 | ------------------------------ | --------------------------------- | --------- |
 | `\sum`<br><br>`\sum_{10}^{11}` | $$\sum$$<br>$$\sum_{10}^{11}x+1$$ | Summe     |
 | `\prod`<br><br>`\prod_{x}^{5}` | $$\prod$$<br>$$\prod_{x}^{5}x$$   | Produkt   |
+
 $$\prod$$
 $$\sum$$
 
@@ -105,6 +106,7 @@ $$\sum$$
 | Befehl        | Beispiel/Symbol | Bedeutung       |     |
 | ------------- | --------------- | --------------- | --- |
 | `\textdegree` | $\textdegree$   | [[Winkel Grad]] |     |
+| `\vec{a}`     | $\vec{a}$       | [[Vektor_(Mathematik)|Vektor]]          |     |
 
 
 ## Sonstiges

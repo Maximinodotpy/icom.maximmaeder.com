@@ -10,7 +10,7 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-[[Semesterpruefung1_HS25_1Ib_Loesungen.pdf]] ^JKcjjdhi
+[[mgli/Semesterprüfungen/HS25/_d/Semesterpruefung1_HS25_1Ib_Loesungen.pdf]] ^JKcjjdhi
 
 ## Embedded Files
 567f2d8d4a19e874db0d7969e4273f719a170616: [[mgli/uebungen/Alte Prüfungen/HS25/Semesterpruefung1_HS25_1Ib.pdf#page=1]]
@@ -35,21 +35,21 @@ fcaf523809ec80a573493d8f9e95af6ee98fae6d: [[mgli/uebungen/Alte Prüfungen/HS25/S
 
 254bfa96e8ed467acbdf94404cf4083439bc374d: [[mgli/uebungen/Alte Prüfungen/HS25/Semesterpruefung1_HS25_1Ib.pdf#page=11]]
 
-35ad5eb6cfb433c9a3a35553819b4d8eca6756b2: [[Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=1]]
+35ad5eb6cfb433c9a3a35553819b4d8eca6756b2: [[mgli/Semesterprüfungen/HS25/_d/Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=1]]
 
-15f42c3cbcd881325fd8f36d1f936edb3bc05809: [[Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=2]]
+15f42c3cbcd881325fd8f36d1f936edb3bc05809: [[mgli/Semesterprüfungen/HS25/_d/Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=2]]
 
-cd934337eb65b6ef3d9885198092f19291d83a41: [[Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=3]]
+cd934337eb65b6ef3d9885198092f19291d83a41: [[mgli/Semesterprüfungen/HS25/_d/Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=3]]
 
-750305de43eb5ef445a2154803e685c7fa571be4: [[Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=4]]
+750305de43eb5ef445a2154803e685c7fa571be4: [[mgli/Semesterprüfungen/HS25/_d/Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=4]]
 
-59fa4d3eaa63fad21975d40f33e12d005826f3d5: [[Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=5]]
+59fa4d3eaa63fad21975d40f33e12d005826f3d5: [[mgli/Semesterprüfungen/HS25/_d/Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=5]]
 
-bfaaa7827130a664dc07b2f8d89101f05498c23a: [[Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=6]]
+bfaaa7827130a664dc07b2f8d89101f05498c23a: [[mgli/Semesterprüfungen/HS25/_d/Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=6]]
 
-3cce3908aff6258328105daea2d89f6b398b6569: [[Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=7]]
+3cce3908aff6258328105daea2d89f6b398b6569: [[mgli/Semesterprüfungen/HS25/_d/Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=7]]
 
-bb60bf240ed80305d5e406e4ba8b24876f0f868a: [[Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=8]]
+bb60bf240ed80305d5e406e4ba8b24876f0f868a: [[mgli/Semesterprüfungen/HS25/_d/Semesterpruefung1_HS25_1Ib_Loesungen.pdf#page=8]]
 
 %%
 ## Drawing

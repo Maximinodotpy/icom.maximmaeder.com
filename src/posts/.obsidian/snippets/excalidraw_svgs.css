@@ -1,0 +1,18 @@
+/* Force Excalidraw embeds and SVGs to scale to 100% width */
+body {
+  --excalidraw-default-width: 100%;
+}
+
+.workspace-leaf-content[data-type="markdown"] .internal-embed[src$=".excalidraw"],
+.workspace-leaf-content[data-type="markdown"] .excalidraw-svg,
+.markdown-rendered .excalidraw-svg,
+.cm-embed-block .excalidraw-svg {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.excalidraw-svg svg {
+  width: 100% !important;
+  height: auto !important;
+}

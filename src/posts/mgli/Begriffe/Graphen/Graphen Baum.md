@@ -33,7 +33,7 @@ aliases:
 
 ## Prüfercode
 
-Der <span style='color: var(--custom-word-green, green)'>Prüfer-Code</span> nach Heinz Prüfer ist eine eindeutige Darstellung eines beschrifteten Baumes mit $n$ Knoten durch eine Folge von $n - 2$ Zahlen.
+Der <span style='color: var(--custom-word-green, green)'>Prüfer-Code</span> nach Heinz Prüfer ist eine eindeutige Darstellung eines beschrifteten Baumes mit $n$ Knoten durch eine Folge von $n - 2$ Zahlen.m
 
 Jeder beschriftete Baum (mit den Knoten $\{1,2,3,...,n\}$) kann eindeutig in eine Zahlenfolge der Länge $n - 2$ umgewandelt werden und umgekehrt kann man aus einer solchen Folge den Baum rekonstruieren.
 

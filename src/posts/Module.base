@@ -1,0 +1,11 @@
+views:
+  - type: table
+    name: View
+    filters:
+      and:
+        - "!modul_drehbuch.isEmpty()"
+    order:
+      - file.name
+      - modul_drehbuch
+    columnSize:
+      file.name: 148

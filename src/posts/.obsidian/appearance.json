@@ -2,6 +2,15 @@
   "cssTheme": "",
   "enabledCssSnippets": [
     "embed",
-    "internal_links"
-  ]
+    "internal_links",
+    "custom_variables",
+    "excalidraw_svgs",
+    "sidebar_animations",
+    "excalidraw_zoom",
+    "excalidraw_properties"
+  ],
+  "showRibbon": true,
+  "baseFontSizeAction": false,
+  "showViewHeader": true,
+  "nativeMenus": false
 }

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Spick MSP – MGLI</title>
+<style>
+@page { size: A4; margin: 7mm 7mm 8mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.9pt; line-height: 1.27; margin: 0; color: #111; }
+.cols { column-count: 2; column-gap: 5mm; column-rule: 0.4pt solid #bbb; }
+h1 { font-size: 11.5pt; margin: 0 0 1.5mm; column-span: all; border-bottom: 1.2pt solid #1d4e89; color: #1d4e89; }
+h2 { font-size: 9.8pt; margin: 2mm 0 0.8mm; padding: 0.4mm 1.2mm; background: #1d4e89; color: #fff; break-after: avoid; }
+h2.alt { background: #777; }
+h3 { font-size: 9.2pt; margin: 1.3mm 0 0.4mm; color: #1d4e89; break-after: avoid; }
+p { margin: 0.4mm 0; }
+ul, ol { margin: 0.3mm 0 0.6mm; padding-left: 4mm; }
+li { margin: 0.1mm 0; }
+table { border-collapse: collapse; width: 100%; margin: 0.6mm 0; break-inside: avoid; }
+td, th { border: 0.4pt solid #999; padding: 0.3mm 0.8mm; vertical-align: top; text-align: left; }
+th { background: #e6edf5; }
+.box { border: 0.5pt solid #1d4e89; background: #f3f7fb; padding: 0.8mm 1.2mm; margin: 0.8mm 0; break-inside: avoid; }
+.ex { border-left: 1.4pt solid #2e8b57; background: #f2faf5; padding: 0.6mm 1.2mm; margin: 0.8mm 0; break-inside: avoid; }
+.warn { border-left: 1.4pt solid #c0392b; background: #fdf2f1; padding: 0.6mm 1.2mm; margin: 0.8mm 0; break-inside: avoid; }
+.m { font-family: "Cambria Math", "Cambria", serif; font-size: 9.6pt; }
+.op { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 0.85; margin: 0 0.3mm; }
+.op small { font-size: 6.3pt; }
+.op b { font-size: 11.5pt; font-weight: normal; }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-size: 8.6pt; }
+.fr > span + span { border-top: 0.5pt solid #111; }
+.k { font-weight: 600; color: #1d4e89; }
+.page { break-before: page; }
+code { font-family: Consolas, monospace; font-size: 8pt; }
+</style>
+</head>
+<body>
+<div class="cols">
+<h1>MGLI Spick Semesterprüfung 2 – Schwerpunkt ab Funktionen</h1>
+
+<h2 class="alt">Aussagenlogik</h2>
+<table class="m">
+<tr><td>Implikation</td><td>a ⇒ b ≡ ¬a ∨ b ≡ ¬b ⇒ ¬a (Kontraposition)</td></tr>
+<tr><td>Äquivalenz</td><td>a ⇔ b ≡ (a ⇒ b) ∧ (b ⇒ a) ≡ (¬a ∧ ¬b) ∨ (a ∧ b)</td></tr>
+<tr><td>De Morgan</td><td>¬(f ∨ g) ≡ ¬f ∧ ¬g &nbsp;&nbsp; ¬(f ∧ g) ≡ ¬f ∨ ¬g</td></tr>
+<tr><td>Distributiv</td><td>f ∨ (g ∧ h) ≡ (f ∨ g) ∧ (f ∨ h) &nbsp; f ∧ (g ∨ h) ≡ (f ∧ g) ∨ (f ∧ h)</td></tr>
+<tr><td>Absorption</td><td>f ∨ (f ∧ g) ≡ f &nbsp;&nbsp; f ∧ (f ∨ g) ≡ f</td></tr>
+<tr><td>Identität/Neg.</td><td>f ∨ 0 ≡ f, f ∨ 1 ≡ 1, f ∧ 0 ≡ 0, f ∧ 1 ≡ f, f ∨ ¬f ≡ 1, f ∧ ¬f ≡ 0, ¬¬f ≡ f</td></tr>
+</table>
+<p><span class="k">DNF:</span> Zeilen mit Ergebnis 1 → Eingänge mit 0 negieren, pro Zeile mit ∧ verknüpfen, Minterme mit ∨ verbinden.<br>
+<span class="k">KNF:</span> Zeilen mit Ergebnis 0 → Eingänge mit 1 negieren, pro Zeile mit ∨ verknüpfen, Klauseln mit ∧ verbinden.<br>
+Tautologie = immer wahr · Kontradiktion = immer falsch · erfüllbar = mind. eine Belegung wahr.</p>
+
+<h2 class="alt">Prädikate &amp; Quantoren</h2>
+<p class="m">¬∀x P(x) ≡ ∃x ¬P(x) &nbsp;·&nbsp; ¬∃x P(x) ≡ ∀x ¬P(x)<br>
+∀x (P ∧ Q) ≡ ∀x P ∧ ∀x Q &nbsp;·&nbsp; ∃x (P ∨ Q) ≡ ∃x P ∨ ∃x Q (∀ nicht über ∨, ∃ nicht über ∧!)<br>
+Genau ein: ∃x ∈ M: (P(x) ∧ ∀y ∈ M: (P(y) ⇒ x = y)) &nbsp;oder&nbsp; ∃x ∀y: (P(y) ⇔ y = x)</p>
+
+<h2 class="alt">Mengen</h2>
+<p>ℕ = {1,2,…} (ohne 0!), ℕ<sub>0</sub>, ℤ, ℚ = {p/q | q ≠ 0}, ℝ, 𝕀 = ℝ \ ℚ. Gleiche Gesetze wie Aussagen (∪ ~ ∨, ∩ ~ ∧, Komplement ~ ¬):
+<span class="m">A ∪ ∅ = A, A ∩ ∅ = ∅, A ∪ G = G, A ∩ G = A, <span style="text-decoration:overline">A ∪ B</span> = A̅ ∩ B̅</span>.<br>
+<span class="m">|A ∪ B| = |A| + |B| − |A ∩ B|</span> · <span class="m">|A × B| = |A|·|B|</span> · <span class="m">|𝒫(A)| = 2<sup>|A|</sup></span> · A \ B, AΔB = (A\B) ∪ (B\A).</p>
+
+<h2 class="alt">Relationen (R ⊆ A × B)</h2>
+<table>
+<tr><th>Eigenschaft</th><th>Formel (R auf M)</th><th>im Graph</th></tr>
+<tr><td>reflexiv</td><td class="m">∀x: xRx</td><td>jeder Knoten hat Schleife</td></tr>
+<tr><td>symmetrisch</td><td class="m">xRy ⇒ yRx</td><td>jede Kante auch zurück</td></tr>
+<tr><td>antisymm.</td><td class="m">xRy ∧ yRx ⇒ x = y</td><td>nie Hin- und Rückpfeil</td></tr>
+<tr><td>transitiv</td><td class="m">xRy ∧ yRz ⇒ xRz</td><td>jeder «Umweg» hat Abkürzung</td></tr>
+</table>
+<p><span class="k">Äquivalenzrelation</span> = reflexiv + symmetrisch + transitiv. Klasse <span class="m">[x] = {y ∈ M | xRy}</span>; die Klassen bilden eine Partition.
+<span class="k">Ordnungsrelation</span> = reflexiv + antisymmetrisch + transitiv (z.B. ≤, ⊆).<br>
+Inverse: <span class="m">bR<sup>−1</sup>a ⇔ aRb</span>. Verknüpfung: <span class="m">a(S∘R)c ⇔ ∃b: aRb ∧ bSc</span> (erst R, dann S).</p>
+<div class="ex"><b>Prüfung HS25:</b> xRy falls f(x) = f(y) mit f(x) = 2(x−1)²+1. [2] = {x | f(x) = f(2)} ⇒ (x−1)² = 1 ⇒ x−1 = ±1 ⇒ <b>[2] = {0, 2}</b>.</div>
+
+<h2>Funktionen</h2>
+<div class="box"><b>Funktion f: A → B</b> = Relation, bei der <b>jedes</b> x ∈ A <b>genau ein</b> y ∈ B zugeordnet hat (<span class="m">∀x ∈ A ∃! y ∈ B: xFy</span>).<br>
+A = Definitionsmenge · B = Wertemenge (Zielmenge) · x = Argument/Urbild · <span class="k">Bildmenge</span> <span class="m">f(A) = {y ∈ B | ∃x ∈ A: f(x) = y} ⊆ B</span> (was wirklich getroffen wird).<br>
+Keine Funktion, wenn: ein x keinen Pfeil hat, oder ein x zwei Pfeile hat (z.B. y² = x: (1,1) und (1,−1)).</div>
+
+<table>
+<tr><th>Eigenschaft</th><th>Definition</th><th>Pfeildiagramm / Graph</th></tr>
+<tr><td><b>injektiv</b></td><td class="m">f(x<sub>1</sub>) = f(x<sub>2</sub>) ⇒ x<sub>1</sub> = x<sub>2</sub></td><td>rechts <b>höchstens</b> 1 Pfeil; jede waagrechte Linie schneidet ≤ 1-mal</td></tr>
+<tr><td><b>surjektiv</b></td><td class="m">∀y ∈ B ∃x ∈ A: f(x) = y</td><td>rechts <b>mindestens</b> 1 Pfeil; Bildmenge = Wertemenge</td></tr>
+<tr><td><b>bijektiv</b></td><td>injektiv + surjektiv</td><td>rechts <b>genau</b> 1 Pfeil; |A| = |B| (endlich)</td></tr>
+<tr><td>streng mon. steigend</td><td class="m">x &lt; y ⇒ f(x) &lt; f(y)</td><td>(monoton: ≤). Streng monoton ⇒ injektiv</td></tr>
+</table>
+<p><b>Vorgehen:</b> <span class="k">injektiv zeigen:</span> f(x<sub>1</sub>) = f(x<sub>2</sub>) annehmen und zu x<sub>1</sub> = x<sub>2</sub> umformen. <span class="k">Nicht injektiv:</span> 1 Gegenbeispiel mit x<sub>1</sub> ≠ x<sub>2</sub>, f(x<sub>1</sub>) = f(x<sub>2</sub>).
+<span class="k">surjektiv zeigen:</span> beliebiges y nehmen, f(x) = y nach x auflösen, prüfen ob x ∈ A. <span class="k">Nicht surjektiv:</span> ein y ∈ B angeben, das nie getroffen wird.<br>
+Endliche Mengen: injektiv ⇒ |A| ≤ |B|, surjektiv ⇒ |A| ≥ |B|. <b>Definitions-/Wertemenge gehört zur Funktion!</b></p>
+<table>
+<tr><th>Funktion</th><th>inj.</th><th>surj.</th><th>Bemerkung</th></tr>
+<tr><td class="m">x² : ℝ → ℝ</td><td>✗</td><td>✗</td><td>(−1)² = 1², −1 nie getroffen</td></tr>
+<tr><td class="m">x² : ℝ<sub>≥0</sub> → ℝ<sub>≥0</sub></td><td>✓</td><td>✓</td><td>bijektiv, f<sup>−1</sup>(y) = √y</td></tr>
+<tr><td class="m">2x : ℕ → ℕ</td><td>✓</td><td>✗</td><td>Bild = gerade Zahlen</td></tr>
+<tr><td class="m">|x| : ℤ → ℤ</td><td>✗</td><td>✗</td><td>Bild = ℕ<sub>0</sub></td></tr>
+<tr><td class="m">g(x,y) = x·y : ℝ×ℝ → ℝ</td><td>✗</td><td>✓</td><td>g(1,2) = g(2,1); g(1,z) = z</td></tr>
+<tr><td class="m">x + y : ℕ×ℕ → ℕ</td><td>✗</td><td>✗</td><td>1+2 = 2+1; 1 nie getroffen</td></tr>
+</table>
+<p><span class="k">Betragsfunktion</span> |x| = x für x ≥ 0, −x für x &lt; 0. <span class="k">Intervalle:</span> [a,b] beide inkl. · (a,b) = ]a,b[ beide exkl. · [a,b[ halboffen · ∞ immer offen: [a,∞).</p>
+
+<h3>Verknüpfung g ∘ f</h3>
+<p><span class="m">f: A → B, g: B → C ⇒ g∘f: A → C, (g∘f)(x) = g(f(x))</span> – <b>rechts zuerst!</b> Existiert nur, wenn Wertemenge von f ⊆ Definitionsmenge von g. <b>Nicht kommutativ.</b><br>
+Bsp. f(x) = x², g(x) = x+1: (g∘f)(x) = x²+1, (f∘g)(x) = (x+1)² ⇒ (g∘f)(3) = 10, (f∘g)(3) = 16.<br>
+Mehrere Parameter: innen 2 Parameter, aussen 1 geht (f(g(x,y)) = 2xy−1); umgekehrt (g∘f mit f: ℝ→ℝ, g: ℝ×ℝ→ℝ) existiert <b>nicht</b>.</p>
+
+<h3>Inverse Funktion (Umkehrfunktion)</h3>
+<p>Existiert genau dann, wenn f <b>bijektiv</b>. <b>Rezept:</b> y = f(x) nach x auflösen, dann x ↔ y umbenennen.
+Bsp. f(x) = 2x − 1 ⇒ x = <span class="fr"><span>y+1</span><span>2</span></span> ⇒ f<sup>−1</sup>(x) = <span class="fr"><span>x+1</span><span>2</span></span>. &nbsp; y = 5x − 2 ⇒ f<sup>−1</sup>(y) = <span class="fr"><span>y+2</span><span>5</span></span>.<br>
+Graph von f<sup>−1</sup> = Spiegelung an der Winkelhalbierenden y = x. <span class="m">(g∘f)<sup>−1</sup> = f<sup>−1</sup>∘g<sup>−1</sup></span>, <span class="m">f∘f<sup>−1</sup> = id</span>.</p>
+
+<h2 class="page">Laufzeit &amp; O-Notation</h2>
+<div class="box">
+<span class="k">f ∈ O(g):</span> ∃c, n<sub>0</sub>: ∀n ≥ n<sub>0</sub>: f(n) ≤ c·g(n) — f wächst <b>nicht schneller</b> als g (obere Schranke).<br>
+<span class="k">f ∈ Ω(g):</span> ∃d, n<sub>0</sub>: ∀n ≥ n<sub>0</sub>: f(n) ≥ <span class="fr"><span>1</span><span>d</span></span>·g(n) — f wächst <b>mindestens</b> so schnell (untere Schranke).<br>
+<span class="k">f ∈ Θ(g):</span> f ∈ O(g) und f ∈ Ω(g) — asymptotisch <b>gleich</b> schnell.</div>
+<p><b>Hierarchie:</b> <span class="m">1 &lt; log n &lt; √n &lt; n &lt; n·log n &lt; n² &lt; n³ &lt; 2<sup>n</sup> &lt; 3<sup>n</sup> &lt; n! &lt; n<sup>n</sup></span></p>
+<p><b>Rechenregeln:</b></p>
+<ul>
+<li>Konstante Faktoren weg: <span class="m">c·f ∈ O(f)</span>; Basis von log egal.</li>
+<li>Summe → grösster Term: <span class="m">f + g ∈ O(max(f,g))</span>, z.B. 10n² + n + 10 ∈ O(n²).</li>
+<li>Produkt: <span class="m">f<sub>1</sub> ∈ O(g<sub>1</sub>), f<sub>2</sub> ∈ O(g<sub>2</sub>) ⇒ f<sub>1</sub>·f<sub>2</sub> ∈ O(g<sub>1</sub>·g<sub>2</sub>)</span>.</li>
+<li>Transitiv: f ∈ O(g), g ∈ O(h) ⇒ f ∈ O(h). Polynom vom Grad k ∈ Θ(n<sup>k</sup>).</li>
+<li><span class="m">O(n²) ⊆ O(n³)</span> ⇒ <span class="m">O(n²) ∩ O(n³) = O(n²)</span> (nicht O(n³)!). O(n²) ∪ O(n³) = O(n³).</li>
+<li>f, g ∈ O(n²) ⇒ f∘g ∈ O(n⁴), <b>nicht</b> O(n²) (z.B. f = g = n² ⇒ f(g(n)) = n⁴).</li>
+</ul>
+<div class="ex"><b>Beweis mit c, n<sub>0</sub>:</b> 7n + 4 ∈ O(n): für n ≥ 4 gilt 7n + 4 ≤ 7n + n = 8n ⇒ c = 8, n<sub>0</sub> = 4.<br>
+½n² + 5n − 4 ≤ n² + 5n² = 6n² für n ≥ 1 ⇒ O(n²). &nbsp; 3n² ∈ O(2n² + 2) ✓ (c = 2).<br>
+n² ∉ O(n): sonst n² ≤ c·n ⇒ n ≤ c für alle n ≥ n<sub>0</sub> — Widerspruch.</div>
+<p><b>Laufzeit von Code:</b> einfache Schleife bis n → O(n) · zwei verschachtelte → O(n²) · Schleife mit i = i·2 oder Halbieren → O(log n) · Schleife in Schleife mit Halbieren → O(n log n). Bsp. Array summieren: f(n) = n + 3 ∈ O(n). Linear Search: T(n) = n. Binary Search: T(n) = T(n/2) + 1 ⇒ O(log n).</p>
+
+<h2>Graphen</h2>
+<p><span class="k">G = (V, E)</span>: ungerichtet E ⊆ {{u,v}}, gerichtet E ⊆ V × V. <span class="k">Multigraph</span>: E ist Multimenge (Mehrfachkanten, {1,2,2,4}). Loop = Kante {v,v}, zählt beim Grad <b>doppelt</b>.
+<span class="k">adjazent</span> = Knoten durch Kante verbunden; Kante <span class="k">inzident</span> zu ihren Endknoten. <span class="k">isoliert</span>: deg = 0.
+<span class="k">Teilgraph</span>: V' ⊆ V, E' ⊆ E. <span class="k">vollständig K<sub>n</sub></span>: jede Knotenpaar verbunden ⇒ <span class="m">n(n−1)/2</span> Kanten, deg = n−1.</p>
+<div class="box"><b>Handschlaglemma:</b> <span class="m">Σ deg(v) = 2·|E|</span> ⇒ Anzahl Knoten mit <b>ungeradem</b> Grad ist immer <b>gerade</b>. Gerichtet: Σ deg<sub>in</sub> = Σ deg<sub>out</sub> = |E|.</div>
+<p><span class="k">zusammenhängend</span>: von jedem Knoten zu jedem anderen ein Weg. Gerichtet <span class="k">schwach zusammenhängend</span>: zusammenhängend, wenn man Richtungen ignoriert. Zusammenhangskomponente = maximaler zusammenhängender Teil.<br>
+<span class="k">Weg</span>: Folge Knoten–Kante–Knoten… · <span class="k">Kreis</span>: Start = Ende.</p>
+
+<h3>Adjazenzmatrix</h3>
+<p>a<sub>ij</sub> = Anzahl Kanten von v<sub>i</sub> nach v<sub>j</sub> (Zeile = von, Spalte = nach). Ungerichtet ⇒ <b>symmetrisch</b>; Zeilensumme = Grad (ohne Loops) bzw. deg<sub>out</sub>; Spaltensumme = deg<sub>in</sub>. <b>Isolierter Knoten: Zeile und Spalte nur 0.</b> Diagonale ≠ 0 ⇒ Loop.</p>
+<div class="ex"><b>HS25:</b> V = {1,2,3,4}, E = {{1,3},{1,4},{2,3},{2,4},{3,4}}. Grade 2,2,3,3 ⇒ Eulerweg ja, Start 3 oder 4.
+A = [0011 / 0011 / 1101 / 1110]. Nicht zusammenhängend ohne isolierte Knoten: z.B. E' = {{1,3},{2,4}}.</div>
+
+<h3>Isomorphie G ≅ G'</h3>
+<p>∃ bijektives φ: V → V' mit {u,v} ∈ E ⇔ {φ(u),φ(v)} ∈ E' (nur umbenannt). <b>Notwendig</b> (Prüfen!): gleiche Anzahl Knoten, Kanten, gleiche <b>Gradfolge</b>, gleiche Anzahl Kreise/Komponenten. Ist eines verschieden ⇒ nicht isomorph. Sonst φ konkret angeben.</p>
+
+<h3>Eulerweg / Eulerkreis (jede Kante genau 1×)</h3>
+<table>
+<tr><th></th><th>Eulerweg (Start ≠ Ende)</th><th>Eulerkreis (Start = Ende)</th></tr>
+<tr><td>ungerichtet</td><td>zusammenhängend (bis auf isolierte K.) + <b>genau 0 oder 2</b> Knoten mit ungeradem Grad (Start/Ende = die ungeraden)</td><td>zusammenhängend + <b>alle</b> Grade gerade</td></tr>
+<tr><td>gerichtet</td><td>schwach zush. + Start: out − in = 1, Ende: in − out = 1, Rest: in = out</td><td>schwach zush. + überall deg<sub>in</sub> = deg<sub>out</sub></td></tr>
+</table>
+<p>Eulergraph = Graph mit Eulerkreis. Königsberg: alle 4 Knoten ungerader Grad ⇒ kein Eulerweg.</p>
+<p><span class="k">Hierholzer:</span> 1. Start v mit ungeradem Grad (falls vorhanden). 2. Unbesuchte Kanten ablaufen bis es nicht mehr geht ⇒ K<sub>0</sub>. 3. Alle Kanten drin? ⇒ fertig. 4. Knoten w auf K mit unbesuchter Kante wählen, von w aus neuen Kreis K<sub>2</sub> laufen (endet in w). 5. Einfügen: K bis w, dann K<sub>2</sub>, dann Rest von K. 6. Zurück zu 3.</p>
+
+<h3>Bäume</h3>
+<div class="box"><b>Baum</b> = zusammenhängend + kreisfrei. Äquivalent: genau 1 Weg zwischen je 2 Knoten ⇔ zusammenhängend und <span class="m">|E| = |V| − 1</span> ⇔ jede Kante entfernen zerstört Zusammenhang ⇔ jede neue Kante erzeugt Kreis.
+<b>Blatt</b>: deg = 1 (jeder Baum mit n ≥ 2 hat ≥ 2 Blätter).<br>
+<b>Cayley:</b> es gibt <span class="m">n<sup>n−2</sup></span> beschriftete Bäume mit n Knoten = Anzahl Spannbäume von K<sub>n</sub> (z.B. n = 3: 3<sup>1</sup> = 3, n = 4: 16).</div>
+
+<h3>Prüfercode (Länge n − 2)</h3>
+<p><b>Baum → Code:</b> solange &gt; 2 Knoten: kleinstes <b>Blatt</b> wählen, dessen <b>Nachbarn</b> notieren, Blatt entfernen.<br>
+<b>Code → Baum:</b> b = [ ]. Für jedes p<sub>i</sub> (links → rechts): kleinste Zahl k, die <b>weder im restlichen p noch in b</b> ist; k mit p<sub>i</sub> verbinden; k in b; p<sub>i</sub> streichen. Am Schluss die 2 Knoten, die nicht in b sind, verbinden.<br>
+<b>Check:</b> Knoten mit Grad d kommt genau <b>d − 1</b> mal im Code vor; Blätter kommen nie vor.</p>
+<div class="ex"><b>Bsp.:</b> Kanten 1–4, 2–4, 3–4, 4–5, 5–6. Blatt 1 → 4; Blatt 2 → 4; Blatt 3 → 4; jetzt ist 4 Blatt → 5; Rest 5–6. <b>Code (4,4,4,5)</b>.<br>
+Zurück: k = 1 → 1–4, k = 2 → 2–4, k = 3 → 3–4, k = 4 (4 nicht mehr in p) → 4–5, b = {1,2,3,4} ⇒ 5–6 verbinden ✓.</div>
+
+<h3>Spannbäume (gewichtet: c: E → ℝ)</h3>
+<p><span class="k">Spannbaum</span> = Teilgraph, der ein Baum ist und <b>alle</b> Knoten enthält (|V|−1 Kanten). <span class="k">Minimaler Spannbaum</span>: Summe der Gewichte minimal — <b>nicht eindeutig</b> (gleiche Gewichte ⇒ mehrere). Ist G schon ein Baum, ist G = sein Spannbaum (also nicht immer weniger Kanten).</p>
+<table>
+<tr><th>Kruskal</th><th>Prim</th></tr>
+<tr><td>T = ∅. Solange |T| &lt; |V| − 1: billigste noch unmarkierte Kante nehmen; falls sie <b>keinen Kreis</b> schliesst → zu T. <br><i>Zwischenstand kann ein Wald (nicht zusammenhängend) sein!</i></td>
+<td>T = ∅, beliebigen Startknoten markieren. Solange unmarkierte Knoten: billigste Kante von <b>markiert → unmarkiert</b> zu T, neuen Knoten markieren.<br><i>Zwischenstand ist immer ein Baum.</i></td></tr>
+</table>
+<p>Kosten = Summe der Gewichte in T angeben. Bei Gleichstand beliebig wählen – Kosten bleiben gleich.</p>
+
+<h2 class="page">Summen- &amp; Produktzeichen</h2>
+<p><span class="op"><small>t</small><b>Σ</b><small>i=s</small></span> a<sub>i</sub> = a<sub>s</sub> + … + a<sub>t</sub>, leere Summe = 0 · <span class="op"><small>t</small><b>Π</b><small>i=s</small></span> a<sub>i</sub> = a<sub>s</sub> · … · a<sub>t</sub>, leeres Produkt = 1 · Doppelsumme = verschachtelte Schleife (innen zuerst!).</p>
+<table>
+<tr><th>Summe</th><th>Produkt</th></tr>
+<tr><td class="m">Σ c·a<sub>i</sub> = c·Σ a<sub>i</sub></td><td class="m">Π c·a<sub>i</sub> = c<sup>|I|</sup>·Π a<sub>i</sub></td></tr>
+<tr><td class="m">Σ (a<sub>i</sub> + b<sub>i</sub>) = Σ a<sub>i</sub> + Σ b<sub>i</sub></td><td class="m">Π (a<sub>i</sub>·b<sub>i</sub>) = Π a<sub>i</sub> · Π b<sub>i</sub></td></tr>
+<tr><td class="m">Σ<sub>i∈I</sub> c = c·|I| &nbsp; (Σ<sub>i=1</sub><sup>n</sup> 1 = n)</td><td class="m">Π<sub>i∈I</sub> c = c<sup>|I|</sup></td></tr>
+<tr><td colspan="2">Aufteilen: Σ<sub>i=1</sub><sup>n+1</sup> a<sub>i</sub> = Σ<sub>i=1</sub><sup>n</sup> a<sub>i</sub> + a<sub>n+1</sub> (Kern jedes Induktionsschritts!) · Indexverschiebung: Σ<sub>i=1</sub><sup>n</sup> a<sub>i+1</sub> = Σ<sub>j=2</sub><sup>n+1</sup> a<sub>j</sub> · Teleskop: Σ (a<sub>i+1</sub> − a<sub>i</sub>) = a<sub>n+1</sub> − a<sub>1</sub></td></tr>
+</table>
+<div class="box"><b>Formeln (dürfen verwendet werden):</b><br>
+Kleiner Gauss: <span class="op"><small>n</small><b>Σ</b><small>i=1</small></span> i = <span class="fr"><span>n(n+1)</span><span>2</span></span> &nbsp;·&nbsp;
+Quadratzahlen: <span class="op"><small>n</small><b>Σ</b><small>i=1</small></span> i² = <span class="fr"><span>n(n+1)(2n+1)</span><span>6</span></span><br>
+Geometrische Summe: <span class="op"><small>n</small><b>Σ</b><small>k=0</small></span> q<sup>k</sup> = <span class="fr"><span>q<sup>n+1</sup> − 1</span><span>q − 1</span></span> (q ≠ 1), speziell <span class="op"><small>n</small><b>Σ</b><small>k=0</small></span> 2<sup>k</sup> = 2<sup>n+1</sup> − 1<br>
+Bernoulli: (1 + x)<sup>n</sup> ≥ 1 + n·x für x &gt; −1, n ∈ ℕ<sub>0</sub> · <span class="op"><small>n</small><b>Π</b><small>i=1</small></span> i = n!</div>
+<div class="ex"><b>HS25 a)</b> <span class="op"><small>n</small><b>Σ</b><small>i=1</small></span>(i+1)² = <span class="op"><small>n+1</small><b>Σ</b><small>j=2</small></span> j² = <span class="fr"><span>(n+1)(n+2)(2n+3)</span><span>6</span></span> − 1 &nbsp; (oder ausmultiplizieren: Σ i² + 2Σ i + Σ 1)<br>
+<b>b)</b> <span class="op"><small>2</small><b>Σ</b><small>i=1</small></span><span class="op"><small>2</small><b>Π</b><small>j=i</small></span>(i·j) = (1·1)(1·2) + (2·2) = 2 + 4 = <b>6</b> &nbsp; (innere Grenze hängt von i ab!)<br>
+<span class="op"><small>2</small><b>Σ</b><small>i=1</small></span><span class="op"><small>3</small><b>Σ</b><small>j=1</small></span> i·j = (1+2+3) + (2+4+6) = 18 · <span class="op"><small>2</small><b>Π</b><small>i=1</small></span><span class="op"><small>3</small><b>Π</b><small>j=1</small></span>(i+j) = (2·3·4)(3·4·5) = 1440</div>
+
+<h2>Vollständige Induktion</h2>
+<div class="box">Beweist <span class="m">∀n ≥ n<sub>0</sub>: A(n)</span>.<br>
+<b>1. Induktionsverankerung:</b> A(n<sub>0</sub>) durch Einsetzen nachrechnen (linke Seite = rechte Seite).<br>
+<b>2. Induktionsschritt n → n+1:</b><br>
+&nbsp;&nbsp;<b>IV:</b> A(n) gilt für ein beliebiges, festes n ≥ n<sub>0</sub>.<br>
+&nbsp;&nbsp;<b>IB:</b> A(n+1) hinschreiben (überall n durch n+1 ersetzen).<br>
+&nbsp;&nbsp;<b>Beweis:</b> A(n+1) so umformen, dass A(n) drin vorkommt → IV einsetzen → zur IB umformen. Stelle markieren: «=<sup>IV</sup>».</div>
+<div class="ex"><b>Kleiner Gauss:</b> Verankerung n = 1: 1 = 1·2/2 ✓.<br>
+Σ<sub>i=1</sub><sup>n+1</sup> i = Σ<sub>i=1</sub><sup>n</sup> i + (n+1) =<sup>IV</sup> <span class="fr"><span>n(n+1)</span><span>2</span></span> + <span class="fr"><span>2(n+1)</span><span>2</span></span> = <span class="fr"><span>(n+1)(n+2)</span><span>2</span></span> ✓ = IB.</div>
+<div class="ex"><b>Teilbarkeit</b> (z.B. 3 | n³ + 2n): (n+1)³ + 2(n+1) = (n³ + 2n) + 3n² + 3n + 3 = <u>(n³+2n)</u><sub>IV: durch 3 teilbar</sub> + 3(n² + n + 1) ✓.<br>
+<b>Ungleichung</b> (z.B. 2<sup>n</sup> ≥ n+1): 2<sup>n+1</sup> = 2·2<sup>n</sup> ≥<sup>IV</sup> 2(n+1) = 2n + 2 ≥ n + 2 ✓.</div>
+<div class="warn"><b>Implikationsketten (HS25):</b> A(1), A(6) wahr, A(5) falsch, A(k) ⇒ A(k+1) für 3 ≤ k ≤ 7.<br>
+A(7): wahr (A(6) ⇒ A(7)). A(4): falsch (sonst A(4) ⇒ A(5) wahr – Widerspruch; Kontraposition). A(2): <b>keine Aussage</b> möglich (k = 1, 2 nicht abgedeckt).</div>
+
+<h2>Rekursion &amp; Folgen</h2>
+<p><span class="k">Folge</span> = Funktion f: ℕ → ℝ, f(n) = n-tes Folgenglied. <span class="k">explizit</span>: f(n) direkt aus n (z.B. f(n) = 2n). <span class="k">rekursiv</span>: Startwert(e) + Vorschrift aus Vorgängern. <span class="k">k-ter Ordnung</span>: k Startwerte f(1..k), f(n) aus f(n−1), …, f(n−k).<br>
+<span class="k">Basisfall</span> (Rekursionsanker) bricht ab. <span class="k">Fibonacci:</span> f(1) = f(2) = 1, f(n) = f(n−1) + f(n−2): 1, 1, 2, 3, 5, 8, 13, 21.</p>
+<p><span class="k">Rekursionsbaum:</span> Wurzel f(n), Kinder = aufgerufene f(n−1), f(n−2) …, Blätter = Basisfälle; Werte von unten nach oben einsetzen. Anzahl Knoten = Anzahl Aufrufe.</p>
+<div class="ex"><b>HS25 Pell-Lucas:</b> f(0) = f(1) = 2, f(n) = 2f(n−1) + f(n−2). f(4) → f(3), f(2); f(3) → f(2), f(1); f(2) → f(1), f(0).<br>
+f(2) = 2·2 + 2 = 6, f(3) = 2·6 + 2 = 14, <b>f(4) = 2·14 + 6 = 34</b>.</div>
+<p><span class="k">Induktives Schliessen</span>: erste Glieder ausrechnen, <b>nicht ausmultiplizieren</b> (Potenzen stehen lassen), Muster raten, dann per Induktion beweisen.</p>
+<table>
+<tr><th>Rekursion</th><th>explizit</th></tr>
+<tr><td class="m">f(n−1) + d</td><td class="m">f(1) + (n−1)·d</td></tr>
+<tr><td class="m">q·f(n−1)</td><td class="m">f(1)·q<sup>n−1</sup></td></tr>
+<tr><td class="m">q·f(n−1) + d</td><td class="m">a·q<sup>n</sup> + b (z.B. 2f(n−1)+1, f(1)=1 → 2<sup>n</sup> − 1)</td></tr>
+<tr><td class="m">f(n−1) + n</td><td class="m">n(n+1)/2 (falls f(1) = 1)</td></tr>
+<tr><td class="m">(f(n−1))<sup>k</sup></td><td class="m">f(1)<sup>k<sup>n−1</sup></sup></td></tr>
+<tr><td class="m">n·f(n−1)</td><td class="m">n! (falls f(1) = 1)</td></tr>
+</table>
+<p>Tipps: Differenzen f(n) − f(n−1) konstant ⇒ linear, wachsen gleichmässig ⇒ quadratisch; Quotient konstant ⇒ q<sup>n</sup>. Vorzeichenwechsel: (−1)<sup>n−1</sup> (startet mit +). Vergleichsfolgen: 2<sup>n</sup>, n², n(n+1)/2, n!. Immer mit n = 1 prüfen.</p>
+<div class="ex"><b>HS25:</b> f(1) = 3, f(n) = 3 − f(n−1): 3, 0, 3, 0, … ⇒ f(n) = <span class="fr"><span>3</span><span>2</span></span>(1 + (−1)<sup>n+1</sup>) bzw. f(n) = 3 für n ungerade, 0 für n gerade.</div>
+<p><span class="k">Zinseszins:</span> K<sub>n</sub> = K<sub>n−1</sub>·(1 + p/100) ⇒ K<sub>n</sub> = K<sub>0</sub>·(1 + p/100)<sup>n</sup>.
+<span class="k">Türme von Hanoi:</span> n−1 Scheiben 1→2, grösste 1→3, n−1 Scheiben 2→3 ⇒ T(n) = 2T(n−1) + 1, T(1) = 1 ⇒ <b>T(n) = 2<sup>n</sup> − 1</b>.</p>
+
+<h2 class="page">Rekursionsgleichungen</h2>
+<p><span class="k">Rekursionsgleichung k-ter Ordnung:</span> f(n) = R(n, f(n−1), …, f(n−k)), hängt wirklich von f(n−k) ab. f(n) = f(n−2) ist 2. Ordnung; f(n) = f(n−1)² + 0·f(n−2) ist 1. Ordnung.
+Hat <b>viele Lösungen</b> (f(n) = 2n und 2n + 10 lösen beide f(n) = f(n−1) + 2); mit <b>k Anfangsbedingungen</b> f(0), …, f(k−1) eindeutig.<br>
+<span class="k">Linear</span>: f(n) = a<sub>1</sub>f(n−1) + … + a<sub>k</sub>f(n−k) + s(n) — kein Produkt/Potenz von Folgengliedern (f(n−1)², f(n−1)·f(n−2) ⇒ nicht linear). a<sub>i</sub> konstant ⇒ <b>konstante Koeffizienten</b>. s(n) = <b>Störterm</b>; s = 0 ⇒ <b>homogen</b>, sonst inhomogen.</p>
+
+<div class="box"><b>Rezept: f(n) = a·f(n−1) + s(n)</b>
+<ol>
+<li><b>Homogene Lösung:</b> f<sub>h</sub>(n) = c·a<sup>n</sup></li>
+<li><b>Spezielle Lösung:</b> Ansatz nach Tabelle wählen, in die <u>ganze</u> Gleichung einsetzen (für f(n−1) überall n → n−1), Koeffizienten vergleichen (n²-, n-, Konstant-Teile einzeln = 0).</li>
+<li><b>Resonanz:</b> steckt der Ansatz schon in c·a<sup>n</sup> (gleiche Basis), Ansatz mit <b>n</b> multiplizieren.</li>
+<li><b>Allgemeine Lösung:</b> f(n) = c·a<sup>n</sup> + f<sub>s</sub>(n)</li>
+<li><b>c bestimmen</b> mit Anfangsbedingung f(0) bzw. f(1) — <b>erst am Schluss!</b></li>
+</ol></div>
+<table>
+<tr><th>Störterm s(n)</th><th>Ansatz f<sub>s</sub>(n)</th></tr>
+<tr><td>Konstante d</td><td>b (Fixpunkt: b = a·b + d)</td></tr>
+<tr><td>n (Polynom Grad 1)</td><td>b<sub>1</sub>n + b<sub>0</sub></td></tr>
+<tr><td>3n² + 1 (Polynom Grad k)</td><td>b<sub>2</sub>n² + b<sub>1</sub>n + b<sub>0</sub> (alle Grade bis k!)</td></tr>
+<tr><td>2<sup>n</sup>, 3·5<sup>n</sup> (Exponential q<sup>n</sup>)</td><td>b·q<sup>n</sup></td></tr>
+<tr><td>n·2<sup>n</sup> (Polynom · Exponential)</td><td>(b<sub>1</sub>n + b<sub>0</sub>)·2<sup>n</sup></td></tr>
+<tr><td><b>Resonanz</b>: q = a (z.B. f(n) = 2f(n−1) + 2<sup>n</sup>)</td><td>b·<b>n</b>·q<sup>n</sup></td></tr>
+<tr><td><b>Resonanz</b>: a = 1 und Polynom (f(n) = f(n−1) + n)</td><td><b>n</b>·(b<sub>1</sub>n + b<sub>0</sub>) (ein Grad höher)</td></tr>
+</table>
+
+<div class="ex"><b>HS25: f(n) = 2f(n−1) + 3n, f(0) = 10</b><br>
+1. hom.: c·2<sup>n</sup>. 2. Ansatz b<sub>1</sub>n + b<sub>0</sub>: b<sub>1</sub>n + b<sub>0</sub> = 2(b<sub>1</sub>(n−1) + b<sub>0</sub>) + 3n<br>
+⇔ 0 = n(b<sub>1</sub> + 3) + (b<sub>0</sub> − 2b<sub>1</sub>) ⇒ b<sub>1</sub> = −3, b<sub>0</sub> = 2b<sub>1</sub> = −6 ⇒ f<sub>s</sub> = −3n − 6.<br>
+4. f(n) = c·2<sup>n</sup> − 3n − 6. 5. f(0) = c − 6 = 10 ⇒ c = 16 ⇒ <b>f(n) = 16·2<sup>n</sup> − 3n − 6</b>. Probe f(1) = 2·10 + 3 = 23 = 32 − 9 ✓</div>
+<div class="ex"><b>Exponential: f(n) = 2f(n−1) + 3<sup>n</sup>, f(0) = 1</b><br>
+Ansatz b·3<sup>n</sup>: b·3<sup>n</sup> = 2b·3<sup>n−1</sup> + 3<sup>n</sup> | : 3<sup>n−1</sup> ⇒ 3b = 2b + 3 ⇒ b = 3 ⇒ f(n) = c·2<sup>n</sup> + 3<sup>n+1</sup>; f(0) = c + 3 = 1 ⇒ c = −2 ⇒ <b>f(n) = 3<sup>n+1</sup> − 2<sup>n+1</sup></b>.</div>
+<div class="ex"><b>Resonanz: f(n) = 2f(n−1) + 2<sup>n</sup>, f(0) = 1</b><br>
+Ansatz b·n·2<sup>n</sup>: bn2<sup>n</sup> = 2b(n−1)2<sup>n−1</sup> + 2<sup>n</sup> | : 2<sup>n</sup> ⇒ bn = b(n−1) + 1 ⇒ b = 1 ⇒ f(n) = c·2<sup>n</sup> + n·2<sup>n</sup>; f(0) = c = 1 ⇒ <b>f(n) = (n + 1)·2<sup>n</sup></b>.</div>
+<div class="ex"><b>Konstante (Darlehen): f(n) = 1.1·f(n−1) − 10'000, f(0) = 50'000</b><br>
+Fixpunkt b = 1.1b − 10'000 ⇒ b = 100'000 ⇒ f(n) = c·1.1<sup>n</sup> + 100'000; f(0): c = −50'000 ⇒ <b>f(n) = 100'000 − 50'000·1.1<sup>n</sup></b>.</div>
+<div class="ex"><b>Hanoi: T(n) = 2T(n−1) + 1, T(1) = 1</b><br>
+c·2<sup>n</sup>; b = 2b + 1 ⇒ b = −1 ⇒ T(n) = c·2<sup>n</sup> − 1; T(1) = 2c − 1 = 1 ⇒ c = 1 ⇒ <b>T(n) = 2<sup>n</sup> − 1</b>.</div>
+
+<h2>Laufzeit-Gleichungen: Substitution n = 2<sup>k</sup></h2>
+<div class="box"><b>Typ T(n) = a·T(n/2) + g(n)</b> (Divide &amp; Conquer)
+<ol>
+<li>n = 2<sup>k</sup> setzen: T(2<sup>k</sup>) = a·T(2<sup>k−1</sup>) + g(2<sup>k</sup>); <b>f(k) := T(2<sup>k</sup>)</b></li>
+<li>⇒ f(k) = a·f(k−1) + g(2<sup>k</sup>), Anfangsbed. T(1) = T(2<sup>0</sup>) ⇒ f(0) = T(1)</li>
+<li>mit Rezept lösen</li>
+<li><b>Rücksubstitution:</b> k = log<sub>2</sub> n, 2<sup>k</sup> = n, a<sup>k</sup> = n<sup>log<sub>2</sub> a</sup> (z.B. 4<sup>k</sup> = n²)</li>
+</ol>
+Bei T(n/3): n = 3<sup>k</sup>, k = log<sub>3</sub> n.</div>
+<div class="ex"><b>HS25: T(n) = T(n/2) + n, T(1) = 10</b> ⇒ f(k) = f(k−1) + 2<sup>k</sup>, f(0) = 10.<br>
+hom.: c·1<sup>k</sup> = c; Ansatz b·2<sup>k</sup>: b2<sup>k</sup> = b2<sup>k−1</sup> + 2<sup>k</sup> ⇒ b = b/2 + 1 ⇒ b = 2 ⇒ f(k) = c + 2<sup>k+1</sup>; f(0) = c + 2 = 10 ⇒ c = 8.<br>
+f(k) = 2<sup>k+1</sup> + 8 ⇒ <b>T(n) = 2n + 8 ∈ O(n)</b>. Probe: T(2) = T(1) + 2 = 12 = 4 + 8 ✓</div>
+<div class="ex"><b>Binary Search: T(n) = T(n/2) + 1, T(1) = 1</b> ⇒ f(k) = f(k−1) + 1, f(0) = 1 (Resonanz a = 1: Ansatz b·k ⇒ b = 1) ⇒ f(k) = k + 1 ⇒ <b>T(n) = log<sub>2</sub> n + 1 ∈ O(log n)</b>.</div>
+<div class="ex"><b>Mergesort-Typ: T(n) = 2T(n/2) + n, T(1) = 0</b> ⇒ f(k) = 2f(k−1) + 2<sup>k</sup> (Resonanz!) ⇒ Ansatz b·k·2<sup>k</sup> ⇒ b = 1 ⇒ f(k) = c·2<sup>k</sup> + k·2<sup>k</sup>, f(0) = c = 0 ⇒ <b>T(n) = n·log<sub>2</sub> n ∈ O(n log n)</b>.</div>
+<div class="ex"><b>T(n) = 4T(n/2) + 1, T(1) = 1</b> ⇒ f(k) = 4f(k−1) + 1 ⇒ b = 4b + 1 ⇒ b = −⅓ ⇒ f(k) = c·4<sup>k</sup> − ⅓; f(0) = 1 ⇒ c = 4/3 ⇒ <b>T(n) = (4n² − 1)/3 ∈ O(n²)</b>.</div>
+
+<h2>Zusatz: Muster &amp; Beispiele</h2>
+<h3>Rekursionsgleichung einordnen</h3>
+<table>
+<tr><th>Gleichung</th><th>Ord.</th><th>linear</th><th>konst. Koeff.</th><th>Störterm</th></tr>
+<tr><td class="m">f(n) = 3f(n−1) + n²</td><td>1</td><td>✓</td><td>✓</td><td>n² (inhomogen)</td></tr>
+<tr><td class="m">f(n) = f(n−1) + f(n−2)</td><td>2</td><td>✓</td><td>✓</td><td>0 (homogen)</td></tr>
+<tr><td class="m">f(n) = 2f(n−3) + 2<sup>n</sup></td><td>3</td><td>✓</td><td>✓</td><td>2<sup>n</sup></td></tr>
+<tr><td class="m">f(n) = n·f(n−1)</td><td>1</td><td>✓</td><td>✗ (n)</td><td>0 (homogen)</td></tr>
+<tr><td class="m">f(n) = f(n−1)² + 1</td><td>1</td><td>✗</td><td>–</td><td>–</td></tr>
+</table>
+
+<h3>Induktives Schliessen + Beweis</h3>
+<div class="ex">f(1) = 1, f(n) = f(n−1) + 2n − 1: 1, 4, 9, 16 ⇒ Vermutung <b>f(n) = n²</b>.<br>
+Verankerung: f(1) = 1 = 1² ✓. Schritt: f(n+1) = f(n) + 2(n+1) − 1 =<sup>IV</sup> n² + 2n + 1 = (n+1)² ✓.</div>
+<div class="ex"><b>Geom. Summe per Induktion:</b> Σ<sub>k=0</sub><sup>n</sup> 2<sup>k</sup> = 2<sup>n+1</sup> − 1. n = 0: 1 = 2 − 1 ✓.<br>
+Σ<sub>k=0</sub><sup>n+1</sup> 2<sup>k</sup> = Σ<sub>k=0</sub><sup>n</sup> 2<sup>k</sup> + 2<sup>n+1</sup> =<sup>IV</sup> 2<sup>n+1</sup> − 1 + 2<sup>n+1</sup> = 2·2<sup>n+1</sup> − 1 = 2<sup>n+2</sup> − 1 ✓.</div>
+
+<h3>Laufzeit von Schleifen</h3>
+<table>
+<tr><th>Code</th><th>Anzahl Schritte</th><th>O</th></tr>
+<tr><td><code>for i=1..n: for j=1..n</code></td><td>n·n</td><td>O(n²)</td></tr>
+<tr><td><code>for i=1..n: for j=1..i</code></td><td>Σ i = n(n+1)/2</td><td>O(n²)</td></tr>
+<tr><td><code>for i=1..n: for k=1..10</code></td><td>10n</td><td>O(n)</td></tr>
+<tr><td><code>i=1; while i&lt;n: i=i*2</code></td><td>log<sub>2</sub> n</td><td>O(log n)</td></tr>
+<tr><td><code>for i=1..n: (j=1; j&lt;n; j*=2)</code></td><td>n·log<sub>2</sub> n</td><td>O(n log n)</td></tr>
+</table>
+
+<h3>Spannbaum-Beispiel</h3>
+<div class="ex">Kanten: AB = 1, AC = 2, BC = 3, CD = 4, BD = 5.<br>
+<b>Kruskal:</b> AB(1) ✓, AC(2) ✓, BC(3) ✗ schliesst Kreis A-B-C, CD(4) ✓ ⇒ 3 = |V|−1 Kanten, fertig. Kosten 7.<br>
+<b>Prim</b> ab D: CD(4) → C markiert; AC(2) → A; AB(1) → B ⇒ dieselben Kanten, Kosten 7.</div>
+
+<h3>Schnelltests Graphen</h3>
+<p>Gradfolge (3,3,3,1,1): Summe 11 ungerade ⇒ <b>kein</b> Graph möglich. Baum mit n Knoten: Σ deg = 2(n−1). K<sub>5</sub>: 10 Kanten, alle Grade 4 ⇒ Eulerkreis ✓; K<sub>4</sub>: Grade 3 ⇒ kein Eulerweg (4 ungerade). Bipartit = Knoten in 2 Gruppen, Kanten nur zwischen den Gruppen (Pfeildiagramme von Funktionen/Relationen).</p>
+
+<div class="warn"><b>Typische Fallen:</b> ℕ ohne 0 · g∘f: <b>f zuerst</b> · Umkehrfunktion nur bei bijektiv · «Spannbaum hat immer weniger Kanten» falsch · MST nicht eindeutig · Kruskal-Zwischenschritt ist kein Baum · Loop zählt doppelt · Anfangsbedingung erst <b>nach</b> der speziellen Lösung einsetzen · Ansatz in <b>beide</b> Seiten einsetzen (auch f(n−1)!) · Resonanz prüfen · beim Prüfercode «weder in p noch in b».</div>
+</div>
+</body>
+</html>

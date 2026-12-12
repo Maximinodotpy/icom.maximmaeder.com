@@ -15,3 +15,7 @@
 > So beschreiben die Zeilen von welchem [[Graphen Knoten|Knoten]] zu welchem [[Graphen Knoten|Knoten]] (die Spalten eine [[Graphen Kanten|Kante]] geht). Wäre der [[Graph]] nun ungerichtet, wäre die Matrix symmetrisch
 
 ^beispiel
+
+> [!info] Isolierte Knoten in der Adjazenzmatrix
+> Einen isolierten Knoten erkennt man daran, dass seine Spalte und Zeile nur $0$ enthält.
+

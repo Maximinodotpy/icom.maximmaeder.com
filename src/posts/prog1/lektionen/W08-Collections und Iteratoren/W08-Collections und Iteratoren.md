@@ -49,7 +49,100 @@ int sumOfPositive (HashSet<Integer> set) {
 
 ==🔴hier wird der iterator immerhin gespeichert aber es wir immer ein wert zur summe dazu getan welcher gar nicht geprüft ist, weil next() geht einen index weiter und gibt gleichzeit den Wert dort mit, daher sollte man next pro schleifen durchgang nur einmal verwenden und den return daraus zwischenspeichern==
 
+## Inhalte
 
+### `Collection.toArray`
+
+Gibt die Werte eine Collection zurück als Array.
+Siehe: [Collection (Java Platform SE 8 )](https://docs.oracle.com/javase/8/docs/api/java/util/Collection.html#toArray--)
+
+### `Iterable.iterate()`
+Collections implementieren [Iterable](https://docs.oracle.com/javase/8/docs/api/java/lang/Iterable.html), damit haben sie ein `iterate`-Methode. Diese gibt ein Iterator Objekt zurück mit dem man über den Inhalt der Collection iterieren kann.
+
+```java
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+public class IteratorBeispiel {
+    public static void main(String[] args) {
+        // List implementiert Iterable<String>
+        List<String> staedte = new ArrayList<>();
+        staedte.add("Zürich");
+        staedte.add("Schaffhausen");
+        staedte.add("Basel");
+
+        // 1. Direkte Nutzung über iterator()
+        Iterator<String> it = staedte.iterator();
+        while (it.hasNext()) {
+            String stadt = it.next();
+            System.out.println(stadt);
+        }
+
+        // 2. Kurzschreibweise (for-each): nutzt intern ebenfalls iterator()
+        for (String stadt : staedte) {
+            System.out.println("Stadt: " + stadt);
+        }
+    }
+}
+```
+
+### for-each von `for`
+Wenn man mit iterierbaren Collections arbeitet kann man auch folgenden Shorthand verwenden.
+
+```java
+// 2. Kurzschreibweise (for-each): nutzt intern ebenfalls iterator()
+for (String stadt : staedte) {
+    System.out.println("Stadt: " + stadt);
+}
+```
+
+Es gibt aber verschiedene Fallstricke und Dinge auf die man achten sollte.
+
+#### Löschen oder Hinzufügen während der Iteration (`ConcurrentModificationException`)
+
+```java
+// FALSCH: führt oft zu ConcurrentModificationException
+for (String stadt : staedte) {
+	if (stadt.equals("Basel")) {
+		staedte.remove(stadt);
+	}
+}
+```
+
+**Besser:** Nutze explizit `Iterator` mit `it.remove()` oder ab Java 8 `staedte.removeIf(...)`.
+
+#### `null` als Collection (`NullPointerException`)
+
+```java
+List<String> staedte = null;
+for (String stadt : staedte) { // NullPointerException!
+    ...
+}
+```
+
+**Besser:** Sicherstellen, dass die Collection initialisiert ist (z. B. `Collections.emptyList()` statt `null` zurückgeben).
+
+#### Kein Zugriff auf den Index
+
+In einer `for`-each-Schleife bekommst du nur das Element selbst, nicht aber dessen Position (Index). Wenn du den Index brauchst (z. B. für Nummerierungen oder um Elemente an einer bestimmten Stelle zu ersetzen), ist eine klassische `for`-Schleife mit Zähler oder `ListIterator` oft passender.
+
+#### Elemente neu zuweisen verändert die Collection nicht
+
+```java
+for (String stadt : staedte) {
+    stadt = stadt.toUpperCase(); // ändert nur die lokale Variable 'stadt', nicht die Liste!
+}
+```
+
+#### Rückwärts oder schrittweise iterieren geht nicht direkt
+
+Die `for`-each-Schleife läuft immer von vorne bis hinten, ein Element nach dem anderen. Rückwärtslaufen, Elemente überspringen oder zwei Collections synchron durchlaufen ist damit nicht direkt möglich.
+#### Ungewolltes Boxing / Unboxing bei Wrapper-Typen
+
+Bei Collections mit Wrapper-Klassen (z. B. `List<Integer>`) findet beim Zugriff ggf. Unboxing zu `int` statt. Enthält die Liste ein `null`-Element und du schreibst `for (int zahl : zahlen)`, entsteht beim Unboxing eine `NullPointerException`.
+
+### `LinkedList`
 
 ## Lernziele
 

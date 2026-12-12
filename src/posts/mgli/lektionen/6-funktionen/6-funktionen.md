@@ -77,6 +77,7 @@ y = 2x
 ![[Bildmenge#^definition]]
 
 ![[Bildmenge#Beispiel]]
+
 ## Definition der [[Betragsfunktion]]
 
 ![[Betragsfunktion#^definition]]
@@ -98,6 +99,7 @@ y = 2x
 ### Definition der [[Bijektivität]]
 
 ![[Bijektivität#^definition]]
+
 ### Beispiel
 
 > [!example]+ Beispiel 1
@@ -152,6 +154,15 @@ Siehe: [[5-relationen#Verknüpfen]]
 
 > [!warning]+ Beispiel
 > Verknüpfungen von [[5-relationen|Relationen]] sind nicht [[kommutativ]]
+
+### Unterschiedliche Parameter anzahl
+
+Wenn die zu verbindenden Funktionen eine Unterschiedliche Anzahl an Parametern hat zb. 1 und 2, dann muss der mit mehr Parametern zuerst angewendet werden. Andersherum funktioniert es nur mit komplizierten Tricks.
+
+Also:
+- Aussen ein Parameter, innen zwei Parameter - <u>geht oft gut</u>.
+- Aussen zwei Parameter, innen ein Parameter - <u>geht nicht direkt ohne Ergänzung</u>.
+
 ## Inverse Funktionen
 
 Betrachten wir folgende [[5-relationen|Relation]]:
@@ -185,6 +196,7 @@ Die ursprüngliche [[1-Einführung Funktionen#^allgemeinedefinitioneinerfunktion
 > [!example]+ Beispiel 2
 > $F: \mathbb{R} \rightarrow \mathbb{R}$ mit $F(x) = 2 * x$ ist [[Bijektivität#^definition|bijektiv]].
 > Es ist $F^{-1}: \mathbb{R} \rightarrow \mathbb{R}$ mit $F^{-1}(y) = \frac{1}{2}y$
+
 ### [[Winkelhalbierende]]
 
 Für eine Funktion $F$, deren [[Definitionsbereich]] und [[Wertebereich]] aus Zahlen bestehen, ergibt sich die Darstellung von $F^{-1}$ im Koordinatensystem aus der von $F$ durch Spiegelung an der ersten Winkelhalbierenden

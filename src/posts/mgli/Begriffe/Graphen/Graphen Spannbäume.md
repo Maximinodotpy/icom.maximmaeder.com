@@ -7,6 +7,8 @@ aliases:
 ---
 > [!abstract] Definition Spannbaum
 > Es sei $G = (V,E)$ ein ungerichteter zusammenhängender [[Graph]]. Ein Teilgraph $T$ heisst <span style='color: var(--custom-word-green, green)'>Spannbaum</span>, falls $T$ ein [[Graphen Baum|Baum]] ist und jeden [[Graphen Knoten|Knoten]] von $G$ enthält.
+>
+> Wenn es sich um einen [[Graphen Vollständigkeit|vollständigen]] Graphen handelt dann können wir die Anzahl an Spannbäumen mit der Formel $n^{n-2}$, wobei n die Anzahl an Knoten ist, herausfinden.
 
 > [!example]+ Beispiel
 > ![[Graphen Spannbäume_beispiel||100%]]
