@@ -1,0 +1,2059 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Lernprogramm - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Lernprogramm">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w03-objekte-klassen/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w03-objekte-klassen/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/" class="active">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/lernprogramm.html" class="active">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Lernprogramm">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w03-objekte-klassen/lernprogramm.html" itemprop="url">Lernprogramm
+</a>
+          </h1>
+          
+    <a href="lernprogramm.pdf"
+       class="pdf-download" download="Lernprogramm.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_motivation">1. Motivation</a></li><li><a href="#real-world-and-software-objects">2. Objekte in der echten Welt und in Software</a><ul><li><a href="#_übung_modellierung_als_objekte">Übung: Modellierung als Objekte</a></li></ul></li><li><a href="#_objekte_und_klassen">3. Objekte und Klassen</a></li><li><a href="#_attribute">4. Attribute</a><ul><li><a href="#_übung_attribute_definieren_und_verwenden">Übung: Attribute definieren und verwenden</a></li></ul></li><li><a href="#_methoden">5. Methoden</a><ul><li><a href="#_objektmethoden">5.1. Objektmethoden</a></li><li><a href="#_exkurs_zu_klassenmethoden_static">5.2. Exkurs zu Klassenmethoden (static)</a></li><li><a href="#_methoden_rufen_methoden_auf">5.3. Methoden rufen Methoden auf</a></li><li><a href="#_übung_programm_mit_objektmethoden_lesen">Übung: Programm mit Objektmethoden lesen</a></li><li><a href="#_übung_objektmethoden_schreiben">Übung: Objektmethoden schreiben</a></li></ul></li><li><a href="#_konstruktoren">6. Konstruktoren</a><ul><li><a href="#_this">6.1. this</a></li><li><a href="#_übung_konstruktoren_lesen">Übung: Konstruktoren lesen</a></li><li><a href="#_initialisierung_von_attributen">6.2. Initialisierung von Attributen</a></li><li><a href="#_default_konstruktor_und_overloading">6.3. Default-Konstruktor und Overloading</a></li></ul></li><li><a href="#_zusammenfassung">7. Zusammenfassung</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_motivation">1. Motivation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>So wie wir bisher programmiert haben, waren Code und Daten immer klar getrennt: Wenn Du Dir z. B. ein Programm zum Verwalten Deiner Module und Noten im Studium vorstellst, könnte darin folgende Methode vorkommen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">print</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="kt">int</span> <span class="n">credits</span><span class="o">,</span>
+                  <span class="kt">double</span> <span class="n">grade1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">grade2</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">average</span> <span class="o">=</span> <span class="o">(</span><span class="n">grade1</span> <span class="o">+</span> <span class="n">grade2</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">finalGrade</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">round</span><span class="o">(</span><span class="n">average</span> <span class="o">*</span> <span class="mi">10</span><span class="o">)</span> <span class="o">/</span> <span class="mf">10.0</span><span class="o">;</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">name</span> <span class="o">+</span> <span class="s">"("</span> <span class="o">+</span> <span class="n">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span> <span class="n">finalGrade</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Diese Methode könnte so verwendet werden:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">String</span><span class="o">[]</span> <span class="n">names</span> <span class="o">=</span> <span class="o">{</span><span class="s">"prog1"</span><span class="o">,</span> <span class="s">"insy"</span><span class="o">,</span> <span class="s">"mgli"</span><span class="o">};</span>
+<span class="kt">int</span><span class="o">[]</span> <span class="n">credits</span> <span class="o">=</span> <span class="o">{</span><span class="mi">6</span><span class="o">,</span> <span class="mi">6</span><span class="o">,</span> <span class="mi">3</span><span class="o">};</span>
+<span class="kt">double</span><span class="o">[]</span> <span class="n">grades1</span> <span class="o">=</span> <span class="o">{</span><span class="mf">4.2</span><span class="o">,</span> <span class="mf">5.1</span><span class="o">,</span> <span class="mf">4.5</span><span class="o">};</span>
+<span class="kt">double</span><span class="o">[]</span> <span class="n">grades2</span> <span class="o">=</span> <span class="o">{</span><span class="mf">5.5</span><span class="o">,</span> <span class="mf">4.7</span><span class="o">,</span> <span class="mf">5.0</span><span class="o">};</span>
+
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">names</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="n">print</span><span class="o">(</span><span class="n">names</span><span class="o">[</span><span class="n">i</span><span class="o">],</span> <span class="n">credits</span><span class="o">[</span><span class="n">i</span><span class="o">],</span> <span class="n">grades1</span><span class="o">[</span><span class="n">i</span><span class="o">],</span> <span class="n">grades2</span><span class="o">[</span><span class="n">i</span><span class="o">]);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die Trennung zwischen Code und Daten siehst Du daran, dass beim Aufruf von <code>print</code> alle Daten als Argumente übergeben werden müssen; ohne diese Argumente hätte <code>print</code> keine Möglichkeit, auf die benötigten Daten zuzugreifen.</p>
+</div>
+<div class="paragraph">
+<p>Zusätzlich zur Trennung zwischen Code und Daten gibt es auch eine missliche Trennung zwischen Eigenschaften, die eigentlich zusammengehören: Name, Credits und die Noten eines Moduls sind auf vier verschiedene Arrays verteilt und nur indirekt über einen gemeinsamen Index <code>i</code> verbunden:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/getrennte-daten.png" alt="getrennte daten" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>In den letzten Wochen hast Du gelernt, dass eine <a href="../w01-programmieren/lernprogramm.html#programming-as-communication">Programmiersprache ein <em>Kommunikationsmittel</em> ist</a>, d. h. dass die Struktur von Deinem Code möglichst genau mit den Ideen und Lösungswegen in Deinem Kopf übereinstimmen sollte.
+Heute lernst Du, wie Du diesen Grundsatz auf die <em>Daten</em> in Deinen Programmen anwendest, indem Du <em>Objekte</em> definierst und verwendest.</p>
+</div>
+<div class="paragraph">
+<p>Objekte erlauben es Dir, Code und Daten zusammenzubringen und auf intuitive Weise zu verwenden.
+Zum Beispiel so:</p>
+</div>
+<div id="module-client-code" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Module</span><span class="o">[]</span> <span class="n">modules</span> <span class="o">=</span> <span class="o">{</span>
+        <span class="k">new</span> <span class="nf">Module</span><span class="o">(</span><span class="s">"prog1"</span><span class="o">,</span> <span class="mi">6</span><span class="o">,</span> <span class="mf">4.2</span><span class="o">,</span> <span class="mf">5.5</span><span class="o">),</span>
+        <span class="k">new</span> <span class="nf">Module</span><span class="o">(</span><span class="s">"insy"</span><span class="o">,</span>  <span class="mi">6</span><span class="o">,</span> <span class="mf">5.1</span><span class="o">,</span> <span class="mf">4.7</span><span class="o">),</span>
+        <span class="k">new</span> <span class="nf">Module</span><span class="o">(</span><span class="s">"mgli"</span><span class="o">,</span>  <span class="mi">3</span><span class="o">,</span> <span class="mf">4.5</span><span class="o">,</span> <span class="mf">5.0</span><span class="o">)};</span>
+
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">modules</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="n">modules</span><span class="o">[</span><span class="n">i</span><span class="o">].</span><span class="na">print</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Zuerst werden drei Objekte von einem neuen Typ <code>Module</code> mit den dazugehörigen Eigenschaften erstellt und dann wird jedes Modul angewiesen, «sich selbst zu printen».
+Jedes Modul-Objekt speichert seine eigenen Daten und den Code für die Methode <code>print</code> gleich mit dazu.
+Wenn die Methode aufgerufen wird, muss man keine Daten mitgeben, denn Objektmethoden können direkt auf die Eigenschaften des Objekts zugreifen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/module-0.png" alt="module 0" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Das ist weniger fehleranfällig und führt tendenziell zu Code, der näher an der Art und Weise ist, wie wir über das Problem und die Lösung nachdenken.</p>
+</div>
+<div class="paragraph">
+<p>Wenn man Daten und Code so zu Objekten zusammenfasst, spricht man von <em>objektorientierter Programmierung</em> (OOP).
+Fast alle modernen Programmiersprachen unterstützen diese Art der Programmierung (oder sind wie Java sogar ausdrücklich dafür ausgelegt).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="real-world-and-software-objects">2. Objekte in der echten Welt und in Software</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Dinge in der echten Welt nennt man manchmal auch Objekte.
+Für viele davon kann man sich vorstellen, dass sie aus <em>Eigenschaften</em> und <em>Verhalten</em> bestehen:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/radio.png" alt="radio" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Die Eigenschaften dieses altmodischen Radios beinhalten die Abmessungen, das Gewicht, usw. aber auch seinen aktuellen Zustand, d. h. der gerade eingestellte Modus, die Frequenz, usw.
+Zum Verhalten gehört, dass das Radio einen Ton produziert, dass man die Lautstärke ändern kann, usw.</p>
+</div>
+<div class="paragraph">
+<p>Die Vorstellung, dass Objekte aus Eigenschaften und Verhalten bestehen, ist für Dinge in der echten Welt ganz natürlich.
+Genauso können wir uns vorstellen, dass <em>Software</em> aus Objekten besteht, die Eigenschaften haben und miteinander interagieren.</p>
+</div>
+<div class="paragraph">
+<p>Zum Beispiel könnten in einem Webshop (unter anderem) folgende Objekte vorkommen:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Produkte:</strong> Bestehen aus einem Namen, einer Beschreibung und einem Preis.</p>
+</li>
+<li>
+<p><strong>Kunden:</strong> Bestehen aus einem Username, einem (gehashten) Passwort und einer E-Mail-Adresse.
+Man kann den Username ändern, das Passwort zurücksetzen oder den Kunden deaktivieren.</p>
+</li>
+<li>
+<p><strong>Warenkörbe:</strong> Bestehen aus einer Liste von Produkten und gehören jeweils zu einem Kunden.
+Man kann Produkte hinzufügen oder entfernen oder den Inhalt des Warenkorbs kaufen.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Die gerade aktiven Objekte im laufenden Webshop-Programm kann man grafisch <code>darstellen</code>.
+Ein Teil davon könnte so aussehen:</p>
+</div>
+<div id="webshop" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/webshop.png" alt="webshop" width="500">
+</div>
+</div>
+<div class="openblock structure-box">
+<div class="content">
+<div class="paragraph">
+<p>Jedes Objekt wird als kleine Tabelle dargestellt, welche die Eigenschaften des Objekts enthält.
+Auf der linken Seite stehen die Namen der Eigenschaften, z. B. «Preis» und auf der rechten der Wert, der für dieses Objekt gilt, z. B. «140.00».
+Werte können einfache Typen wie Zahlen oder Strings sein, aber auch Verweise auf andere Objekte.
+Diese sogenannten <em>Referenzen</em> werden als Pfeile dargestellt.
+Zur Orientierung steht bei jedem Objekt noch dabei, von welcher Art es ist, z. B. «Produkt».
+Das Verhalten der Objekte wird hier nicht dargestellt.</p>
+</div>
+<div class="paragraph">
+<p>Das kleine Objekt in der Mitte hat keine Eigenschaften mit Namen; es könnte sich um ein Array handeln.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_übung_modellierung_als_objekte">Übung: Modellierung als Objekte</h3>
+<div class="paragraph">
+<p>Damit Du Dich an die objektorientierte Denkweise gewöhnst, überlege Dir anhand von folgenden zwei Beispielen, welche Eigenschaften zu den Objekten gehören und, im zweiten Beispiel, wie die Objekte miteinander verbunden sind:</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Kommentare auf <a href="https://www.20min.ch" class="bare" target="_blank" rel="noopener">www.20min.ch</a></p>
+</li>
+<li>
+<p>Serien, Staffeln und Folgen auf einem Streaming-Dienst wie Netflix.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Zeichne jeweils ein paar Beispielobjekte auf.
+Die Zeichnung muss nicht hübsch sein, wichtig ist, dass die wesentlichen Informationen klar erkennbar sind.
+Für das <a href="#webshop">Webshop-Beispiel</a> oben könnte ein handgezeichnetes Diagramm so aussehen:</p>
+</div>
+<div id="object-diagram-hand-drawn" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/webshop-hand-drawn.jpg" alt="webshop hand drawn" width="600">
+</div>
+</div>
+<details>
+<summary class="title"><strong>Mögliche Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><span class="image invert-in-dark"><img src="resources/20-min-solution.jpg" alt="20 min solution" width="600"></span></p>
+</li>
+<li>
+<p><span class="image invert-in-dark"><img src="resources/tv-shows-solution.jpg" alt="tv shows solution" width="444"></span></p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_objekte_und_klassen">3. Objekte und Klassen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Oft verwenden Programme mehrere Objekte der gleichen Art.
+Es kann zwar sein, dass von einer bestimmten Art von Objekt nur ein einziges gebraucht wird; zum Beispiel wird in einer Streaming-App wie YouTube immer nur ein Player-Objekt gebraucht.
+Viele Arten von Objekten, wie Videos, Kanäle, Playlists, usw. kommen aber mehrmals vor.</p>
+</div>
+<div class="paragraph">
+<p>Mehrere Objekte der gleichen Art haben das gleiche Verhalten und die gleichen Eigenschaften, aber jedes hat seine eigenen Werte dafür.
+Im Webshop-Beispiel oben haben alle Produkt-Objekte einen Namen (ein String), eine Beschreibung (ebenfalls ein String) und einen Preis (eine Zahl).
+Man könnte auch sagen, alle Produkt-Objekte haben die gleiche <em>Struktur</em>, aber unterschiedliche <em>Inhalte</em>.</p>
+</div>
+<div class="openblock structure-box">
+<div class="content">
+<div class="paragraph">
+<p>Um die Struktur von Objekten der gleichen Art nicht mehrmals beschreiben zu müssen, verwendet man in Java und in vielen anderen Programmiersprachen sogenannte <em>Klassen</em>, welche eine Art Vorlage für Objekte sind.
+Klassen definieren einerseits das Verhalten und andererseits die Namen und Typen der Eigenschaften der dazugehörigen Objekte, <em>aber nicht die konkreten Werte</em>.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Man kann sich Klassen als Baupläne für Objekte vorstellen.
+Mit dem gleichen Bauplan können beliebig viele Exemplare hergestellt werden:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/objekte-klassen.png" alt="objekte klassen" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>Alle Exemplare, die mit demselben Bauplan erstellt wurden, haben grundsätzlich den gleichen Aufbau und die gleiche Funktionalität, aber sie können sich in der Ausgestaltung unterscheiden, z. B. in Farbe oder Grösse.</p>
+</div>
+<div class="paragraph">
+<p>Die Unterscheidung zwischen einem Objekt und einer Klasse ist grundlegend.
+Kein Mensch, der ein Smartphone kaufen möchte, wäre mit einem Bauplan für ein Smartphone zufrieden.
+Und die <a href="https://www.youtube.com/watch?v=hyg_v54iphY">Schlacht von Hoth</a> wäre anders verlaufen, wenn das Imperium statt fertigen Maschinen nur Baupläne in den Krieg geschickt hätte.</p>
+</div>
+<div class="paragraph">
+<p>In Java braucht es zum Erstellen eines Objekts <em>immer</em> einen Bauplan.
+Als Nächstes lernst Du deshalb, wie Du Klassen schreibst und Objekte davon erstellen kannst.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_attribute">4. Attribute</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Im Folgenden entwickelst Du Schritt für Schritt eine Klasse für Module, die man am Ende so verwenden kann, wie im <a href="#module-client-code">Code-Beispiel ganz oben</a> gezeigt.</p>
+</div>
+<div class="paragraph">
+<p>Eine Klasse enthält drei Arten von Elementen: <em>Attribute</em>, <em>Methoden</em> und <em>Konstruktoren</em>.
+Attribute entsprechen den Eigenschaften der daraus erstellten Objekte, Methoden bestimmen ihr Verhalten und Konstruktoren definieren, wie ein Objekt initialisiert wird.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Dir wird auffallen, dass Klassen und Methoden in den Beispielen mit <code>public</code> markiert sind, Attribute aber nicht.
+Dieser Aspekt — die <em>Sichtbarkeit</em> von Elementen — wird in der nächsten Woche behandelt, wenn wir Objekte kapseln.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Du beginnst mit Attributen.
+Die einfachste Version einer Klasse für Module könnte so aussehen:</p>
+</div>
+<div id="HelloModuleExample" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">credits</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Diese Klasse muss in einer eigenen Datei «Module.java» stehen und enthält zwei Attribute.
+In einer anderen Datei (z.B. <code>HelloModules.java</code>) kannst Du die Klasse <code>Module</code> nun verwenden:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="nc">Module</span> <span class="n">insy</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+    <span class="n">insy</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"insy"</span><span class="o">;</span>
+    <span class="n">insy</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">6</span><span class="o">;</span>
+
+    <span class="nc">Module</span> <span class="n">mgli</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+    <span class="n">mgli</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"mgli"</span><span class="o">;</span>
+    <span class="n">mgli</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">3</span><span class="o">;</span>
+
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">insy</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">insy</span><span class="o">.</span><span class="na">credits</span> <span class="o">+</span> <span class="s">")"</span><span class="o">);</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">mgli</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">mgli</span><span class="o">.</span><span class="na">credits</span> <span class="o">+</span> <span class="s">")"</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Dieses Programm produziert folgende Ausgabe:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">insy (6)
+mgli (3)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Du siehst, dass jedes Objekt eigene Werte für seine Attribute speichert.
+Man kann den Zustand des Programms am Ende der <code>main</code>-Methode wie folgt darstellen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/module-1.png" alt="module 1" width="350">
+</div>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Den Zustand eines laufenden Java-Programms kannst Du auch interaktiv mit dem <a href="https://pythontutor.com/java.html" target="_blank" rel="noopener">Java Visualizer</a> erkunden.
+Er zeigt Dir Schritt für Schritt, wie Variablen und Objekte im Speicher aussehen — ähnlich wie die Diagramme hier.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Beachte folgende Details im Programm oben:</p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Objekte werden erzeugt, indem man <code>new</code>, den Klassennamen und <code>()</code> schreibt. (Beispiel: <code>new Module();</code>)</p>
+</li>
+<li>
+<p>Ein Objekt der Klasse <code>Module</code> speichert man in einer Variable vom Typ <code>Module</code>. (Beispiel: <code>Module = new Module();</code>)
+Eine Klasse definiert also nicht nur einen Bauplan, sondern auch einen eigenen Datentyp!
+Überall, wo bisher vordefinierte Typen <code>int</code>, <code>double</code> oder <code>String</code> vorgekommen sind, können auch eigene Typen wie <code>Module</code> verwendet werden, z. B. als Methodenparameter oder Rückgabetyp.</p>
+</li>
+<li>
+<p>Um auf die Eigenschaften eines Objekts zuzugreifen, schreibt man den Namen der Variable, in der das Objekt gespeichert ist, einen <code>.</code> («dot») und den Namen des Attributs.
+Man spricht auch von «Dot-Notation».</p>
+</li>
+<li>
+<p>Bei einem Attributzugriff wie <code>mgli.credits</code> prüft bereits der Java-Compiler, dass das Objekt in <code>mgli</code> ein Attribut namens <code>credits</code> hat.
+Das bedeutet, dass ein Programm, das auf nicht-existierende Attribute zugreift, gar nicht erst kompiliert und ausgeführt werden kann.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Der Compiler führt folgende Schritte durch:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Finde den Typ der Variable <code>mgli</code>.
+→ <code>Module</code></p>
+</li>
+<li>
+<p>Finde die Klasse, die diesem Typ entspricht. → <code>public class Module { &#8230;&#8203; }</code></p>
+</li>
+<li>
+<p>Prüfe, ob die Klasse ein Attribut namens <code>credits</code> enthält.
+→ ✅</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Du mal unsicher bist, ob ein Attributzugriff gültig ist, kannst Du das ebenfalls so prüfen.</p>
+</div>
+<div class="sect2">
+<h3 id="_übung_attribute_definieren_und_verwenden">Übung: Attribute definieren und verwenden</h3>
+<div class="paragraph">
+<p>Kopiere die beiden Klassen <code>Module</code> und <code>HelloModules</code> <a href="#HelloModuleExample">von oben</a> in Deine Entwicklungsumgebung und erweitere sie so, dass der Programmzustand am Ende der <code>main</code>-Methode so aussieht:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/module-2.png" alt="module 2" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Das Programm soll zudem folgende Ausgabe erzeugen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">prog1 (6): 4.2, 5.5
+insy (6): 5.1, 4.7
+mgli (3): 4.5, 5.0</pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade2</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="nc">Module</span> <span class="n">prog1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+    <span class="n">prog1</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"prog1"</span><span class="o">;</span>
+    <span class="n">prog1</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">6</span><span class="o">;</span>
+    <span class="n">prog1</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="mf">4.2</span><span class="o">;</span>
+    <span class="n">prog1</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="mf">5.5</span><span class="o">;</span>
+
+    <span class="nc">Module</span> <span class="n">insy</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+    <span class="n">insy</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"insy"</span><span class="o">;</span>
+    <span class="n">insy</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">6</span><span class="o">;</span>
+    <span class="n">insy</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="mf">5.1</span><span class="o">;</span>
+    <span class="n">insy</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="mf">4.7</span><span class="o">;</span>
+
+    <span class="nc">Module</span> <span class="n">mgli</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+    <span class="n">mgli</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"mgli"</span><span class="o">;</span>
+    <span class="n">mgli</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">3</span><span class="o">;</span>
+    <span class="n">mgli</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="mf">4.5</span><span class="o">;</span>
+    <span class="n">mgli</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="mf">5.0</span><span class="o">;</span>
+
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">prog1</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">prog1</span><span class="o">.</span><span class="na">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span>
+            <span class="n">prog1</span><span class="o">.</span><span class="na">grade1</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">prog1</span><span class="o">.</span><span class="na">grade2</span><span class="o">);</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">insy</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">insy</span><span class="o">.</span><span class="na">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span>
+            <span class="n">insy</span><span class="o">.</span><span class="na">grade1</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">insy</span><span class="o">.</span><span class="na">grade2</span><span class="o">);</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">mgli</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">mgli</span><span class="o">.</span><span class="na">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span>
+            <span class="n">mgli</span><span class="o">.</span><span class="na">grade1</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">mgli</span><span class="o">.</span><span class="na">grade2</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_methoden">5. Methoden</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Die Lösung für die obige Aufgabe ist nicht ganz zufriedenstellend; die drei letzten Anweisungen enthalten einiges an dupliziertem und fehleranfälligen Code.</p>
+</div>
+<div class="paragraph">
+<p>Hier nochmals die gleichen drei Anweisungen mit einem kleinen Fehler.
+Findest Du ihn?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">prog1</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">prog1</span><span class="o">.</span><span class="na">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span>
+        <span class="n">prog1</span><span class="o">.</span><span class="na">grade1</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">prog2</span><span class="o">.</span><span class="na">grade2</span><span class="o">);</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">insy</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">insy</span><span class="o">.</span><span class="na">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span>
+        <span class="n">insy</span><span class="o">.</span><span class="na">grade1</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">insy</span><span class="o">.</span><span class="na">grade2</span><span class="o">);</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">mgli</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">mgli</span><span class="o">.</span><span class="na">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span>
+        <span class="n">insy</span><span class="o">.</span><span class="na">grade1</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">mgli</span><span class="o">.</span><span class="na">grade2</span><span class="o">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn man bereits weiss, dass ein Fehler da ist, ist es nicht allzu schwierig, ihn zu finden.
+Aber meistens ist das nicht der Fall.
+Tatsächlich ist oben noch ein zweiter Fehler vorhanden.
+Hast Du ihn sofort gesehen oder erst jetzt?😉</p>
+</div>
+<div class="sect2">
+<h3 id="_objektmethoden">5.1. Objektmethoden</h3>
+<div class="paragraph">
+<p>Diese Probleme kann man lösen, indem man solchen Code direkt zu den Objekten dazu packt, zu denen er gehört.
+Das geht mit sogenannten <em>Objektmethoden</em> (oder <em>Instanzmethoden</em>), die man zur entsprechenden Klasse hinzufügt:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade2</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">print</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span>
+                <span class="n">grade1</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">grade2</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Mit dieser Version von <code>Module</code> lautet der Code in der <code>main</code>-Methode neu:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="nc">Module</span> <span class="n">prog1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+    <span class="n">prog1</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"prog1"</span><span class="o">;</span>
+    <span class="n">prog1</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">6</span><span class="o">;</span>
+    <span class="n">prog1</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="mf">4.2</span><span class="o">;</span>
+    <span class="n">prog1</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="mf">5.5</span><span class="o">;</span>
+
+    <span class="c1">// &lt;Definition der anderen Module, wie oben&gt;</span>
+
+    <span class="n">prog1</span><span class="o">.</span><span class="na">print</span><span class="o">();</span>
+    <span class="n">insy</span><span class="o">.</span><span class="na">print</span><span class="o">();</span>
+    <span class="n">mgli</span><span class="o">.</span><span class="na">print</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Dieses Programm produziert wieder die gleiche Ausgabe wie die vorherige Version.</p>
+</div>
+<div class="paragraph">
+<p>Jetzt siehst Du die Vorteile davon, wenn man Eigenschaften und Verhalten zusammen in Objekte packt: Man muss nur einmal definieren, welche Werte jedes Modul hat, und danach kann es keine Verwechslung zwischen den Eigenschaften der verschiedenen Module mehr geben.</p>
+</div>
+<div class="paragraph">
+<p>Beachte folgende Details im Programm oben:</p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Eine Objektmethode wird immer «auf» einem bestimmten Objekt aufgerufen, wieder mit der Dot-Notation: <code>prog1.print()</code>.
+Wie bei Attributen prüft bereits der Compiler, ob die entsprechende Methode in der Klasse des Objekts existiert.</p>
+</li>
+<li>
+<p>Der Code in einer Objektmethode kann direkt auf die Attribute des Objekts zugreifen, auf das die Methode aufgerufen wurde: In <code>print</code> steht einfach nur <code>name</code>, <code>credits</code>, usw., ohne dass Du angeben musst, welches Objekt gemeint ist.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Der letzte Punkt ist zentral und entspricht der Vorstellung von Objekten in der echten Welt: Wenn Du bei Deinem Smartphone eine Lautstärketaste drückst, ist klar, dass die Lautstärke von <em>Deinem</em> Smartphone geändert wird (und nicht die eines anderen Smartphones).
+Genauso verhält es sich mit Objektmethoden: Wenn Du <code>print</code> auf das <code>prog1</code>-Objekt aufrufst, werden die Eigenschaften von <code>prog1</code> verwendet; wenn Du <code>print</code> auf ein anderes Objekt aufrufst, kommen dessen Eigenschaften zum Zug.</p>
+</div>
+<div class="paragraph">
+<p>Du kannst Dir das auch so vorstellen, dass jedes <code>Modul</code>-Objekt eine <em>Kopie</em> der Methode <code>print</code> hat, die mit den Eigenschaften dieses Objekts arbeitet:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/object-methods.png" alt="object methods" width="800">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_exkurs_zu_klassenmethoden_static">5.2. Exkurs zu Klassenmethoden (<code>static</code>)</h3>
+<div class="paragraph">
+<p>Für die grundlegenden Konzepte der objektorientierten Programmierung sind Objektmethoden und Attribute (Instanzvariablen) zentral.
+Die meisten Programmiersprachen (Java natürlich auch) bieten darüber hinaus auch <em>Klassenmethoden</em> und an die Klasse gebundene Variablen an.</p>
+</div>
+<div class="paragraph">
+<p>Objektmethoden sind ein wichtiges neues Konzept, aber tatsächlich hast Du solche seit der ersten Woche eingesetzt! Auch die <code>void main()</code>-Methode ist eine Objektmethode. Sie wird auf ein vordefiniertes, sozusagen unsichtbares Objekt aufgerufen, das zu Beginn des Programms im Hintergrund erzeugt wird und typischerweise keine interessanten Eigenschaften hat.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Du selbst eine Klasse programmierst, kannst Du darin neben Objektmethoden auch <em>Klassenmethoden</em> und sogar <em>Klassenattribute</em> programmieren.
+Diese Methoden und Attribute existieren dann nicht für jedes Objekt separat, sondern nur genau einmal.
+Klassenmethoden haben deswegen auch keinen Zugriff auf die Attribute einzelner Objekte.</p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Möchtest Du, dass eine Methode oder ein Attribut nicht <em>dynamisch</em> einzelnen Objekten zugeordnet wird, sondern <em>statisch</em> einer ganzen Klasse, dann deklarierst Du das in Java mit dem Schlüsselwort <code>static</code>.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Man könnte das Problem mit der fehleranfälligen Duplikation von <code>print</code>-Anweisungen auch mit einer <em>Klassenmethode</em> oder <em>statischen Methode</em> lösen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">static</span> <span class="kt">void</span> <span class="nf">print</span><span class="o">(</span><span class="nc">Module</span> <span class="n">m</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">m</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="na">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span>
+            <span class="n">m</span><span class="o">.</span><span class="na">grade1</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="na">grade2</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Der Aufruf wäre dann <code>print(prog1)</code> statt <code>prog1.print()</code>.
+Technisch gesehen löst das die Duplikation genauso.
+Der Unterschied ist konzeptueller Natur: Bei <code>prog1.print()</code> ist klar, <em>wem</em> das Verhalten gehört — dem Objekt <code>prog1</code>.
+Das Drucken ist Teil von dem, was ein <code>Module</code>-Objekt kann; es gehört zum Objekt, nicht zu einem Hilfsprogramm daneben.</p>
+</div>
+<div class="paragraph">
+<p>Statische Methoden (wie <code>IO.println</code> oder <code>Math.round</code>) gehören zur <em>Klasse</em>, nicht zu einem bestimmten Objekt.
+Deshalb gibst Du beim Aufruf auch den Namen einer <em>Klasse</em> an.</p>
+</div>
+<div class="paragraph">
+<p>Umgekehrt ist es möglich, die <code>main</code>-Methode <code>static</code> zu definieren, um auszudrücken, dass sie auf keinen Objekt-spezifischen Zustand zugreift:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">class</span> <span class="nc">Hello</span> <span class="o">{</span>
+    <span class="kd">static</span> <span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Hello World"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn im gleichen Programm aber weitere Methoden definiert sind, müssen diese ebenfalls <code>static</code> sein, damit sie ohne Weiteres von der <code>main</code>-Methode direkt aufgerufen werden können:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">class</span> <span class="nc">Hello</span> <span class="o">{</span>
+    <span class="kd">static</span> <span class="nc">String</span> <span class="nf">name</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"Hello World"</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">static</span> <span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">name</span><span class="o">());</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">class</span> <span class="nc">Hello</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="nf">name</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"Hello World"</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">static</span> <span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+        <span class="nc">Hello</span> <span class="n">hello</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Hello</span><span class="o">();</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">hello</span><span class="o">.</span><span class="na">name</span><span class="o">());</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Du wirst in der Praxis alle diese Varianten antreffen. Wenn Du selbst programmierst, solltest jeweils die wählen, die am besten zu dem passt, was die Objekte modellieren.</p>
+</div>
+<div class="paragraph">
+<p>Von Klassenattributen sehen alle Objekte der Klasse denselben Wert.
+Wenn ein Objekt diesen Wert ändert, ist diese Änderung in allen Objekten sichtbar.
+Das steht etwas im Widerspruch zum Grundgedanken der objektorientierten Programmierung.
+Du solltest das deswegen nur in speziellen Fällen verwenden.
+So ein Fall ist die Definition fixer, unveränderlicher Werte.
+Sie werden oft auch <em>Konstanten</em> genannt.</p>
+</div>
+<div class="paragraph">
+<p>Beispiele dafür sind:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="no">WINDOW_WIDTH</span> <span class="o">=</span> <span class="mi">1280</span><span class="o">;</span>
+<span class="kd">static</span> <span class="kd">final</span> <span class="nc">String</span> <span class="no">WELCOME_MESSAGE</span> <span class="o">=</span> <span class="s">"Hello User"</span><span class="o">;</span></code></pre>
+</div>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Das Java-Schlüsselwort <code>final</code> sagt aus, dass diese Werte nicht verändert werden dürfen.
+Der Compiler lässt dann keine Zuweisung an diese Attribute mehr zu.
+In Java ist es üblich, die Namen solcher Attribute nur mit Grossbuchstaben und <code>_</code> als Trennsymbol zwischen Wörtern zu schreiben.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_methoden_rufen_methoden_auf">5.3. Methoden rufen Methoden auf</h3>
+<div class="paragraph">
+<p>Wenn Du mehrere Objektmethoden in einer Klasse definierst, können sich diese gegenseitig aufrufen.
+Ebenfalls, ohne anzugeben, auf welches Objekt.
+Als Beispiel wurde die Klasse <code>Module</code> nochmals erweitert; die Methode <code>print</code> ruft nun <code>finalGrade()</code> auf, welche oberhalb definiert ist:</p>
+</div>
+<div id="module-final-grade" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade2</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">finalGrade</span><span class="o">()</span> <span class="o">{</span>
+        <span class="kt">double</span> <span class="n">average</span> <span class="o">=</span> <span class="o">(</span><span class="n">grade1</span> <span class="o">+</span> <span class="n">grade2</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="k">return</span> <span class="nc">Math</span><span class="o">.</span><span class="na">round</span><span class="o">(</span><span class="n">average</span> <span class="o">*</span> <span class="mi">10</span><span class="o">)</span> <span class="o">/</span> <span class="mf">10.0</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">print</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">name</span> <span class="o">+</span> <span class="s">"("</span> <span class="o">+</span> <span class="n">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span> <span class="n">finalGrade</span><span class="o">());</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Du z. B. folgenden Code hast, der ein <code>Module</code>-Objekt verwendet:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Module</span> <span class="n">prog1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"prog1"</span><span class="o">;</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">6</span><span class="o">;</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="mf">4.2</span><span class="o">;</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="mf">5.5</span><span class="o">;</span>
+
+<span class="n">prog1</span><span class="o">.</span><span class="na">print</span><span class="o">();</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>kannst Du Dir das Programmverhalten so vorstellen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/method-calls-method.png" alt="method calls method" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Man nennt solchen Code, der Objekte einer Klasse verwendet, übrigens <em>Client-Code</em>.
+Du kannst Dir das so vorstellen, dass die Klasse <code>Module</code> «Dienstleistungen» zur Verfügung stellt, z. B. die Methode <code>print</code>, und der Client-Code ist der «Kunde», der eine dieser Dienstleistung in Anspruch nimmt.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_übung_programm_mit_objektmethoden_lesen">Übung: Programm mit Objektmethoden lesen</h3>
+<div class="paragraph">
+<p>Überprüfe Dein Verständnis von Attributen und Objektmethoden anhand von folgendem Programm, das aus der Klasse <code>Product</code> und dem Client-Code unten besteht:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Product</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">price</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">reduction</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">finalPrice</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">price</span> <span class="o">*</span> <span class="o">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">reduction</span> <span class="o">/</span> <span class="mi">100</span><span class="o">);</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">display</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">name</span> <span class="o">+</span> <span class="s">": "</span> <span class="o">+</span> <span class="n">finalPrice</span><span class="o">()</span> <span class="o">+</span> <span class="s">" CHF"</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Product</span> <span class="n">cheese</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Product</span><span class="o">();</span>
+<span class="n">cheese</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"Cheese"</span><span class="o">;</span>
+<span class="n">cheese</span><span class="o">.</span><span class="na">price</span> <span class="o">=</span> <span class="mf">3.50</span><span class="o">;</span>
+<span class="n">cheese</span><span class="o">.</span><span class="na">reduction</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+
+<span class="nc">Product</span> <span class="n">butter</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Product</span><span class="o">();</span>
+<span class="n">butter</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"Butter"</span><span class="o">;</span>
+<span class="n">butter</span><span class="o">.</span><span class="na">price</span> <span class="o">=</span> <span class="mf">2.00</span><span class="o">;</span>
+<span class="n">butter</span><span class="o">.</span><span class="na">reduction</span> <span class="o">=</span> <span class="mi">20</span><span class="o">;</span>
+
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">cheese</span><span class="o">.</span><span class="na">display</span><span class="o">());</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">butter</span><span class="o">.</span><span class="na">display</span><span class="o">());</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Welche Ausgabe produziert das Programm?</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">Cheese: 3.5 CHF
+Butter: 1.6 CHF</pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_übung_objektmethoden_schreiben">Übung: Objektmethoden schreiben</h3>
+<div class="paragraph">
+<p>Kopiere die <a href="#module-final-grade">letzte Version</a> der Klasse <code>Module</code> in Deine IDE und erweitere sie um eine Methode <code>passed</code>, welche <code>true</code> oder <code>false</code> zurückgibt, je nachdem, ob das Modul bestanden ist.
+An der Hochschule für Informatik ist ein Modul bestanden, wenn die Endnote grösser oder gleich 3.8 ist.</p>
+</div>
+<div class="paragraph">
+<p>Verwende folgenden Client-Code um zu überprüfen, ob Deine Methode funktioniert:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Module</span> <span class="n">prog1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"prog1"</span><span class="o">;</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">6</span><span class="o">;</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="mf">4.2</span><span class="o">;</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="mf">5.5</span><span class="o">;</span>
+
+<span class="nc">Module</span> <span class="n">insy</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+<span class="n">insy</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"insy"</span><span class="o">;</span>
+<span class="n">insy</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">6</span><span class="o">;</span>
+<span class="n">insy</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="mf">3.5</span><span class="o">;</span>
+<span class="n">insy</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="mf">3.9</span><span class="o">;</span>
+
+<span class="nc">Module</span> <span class="n">mgli</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+<span class="n">mgli</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"mgli"</span><span class="o">;</span>
+<span class="n">mgli</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">3</span><span class="o">;</span>
+<span class="n">mgli</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="mf">5.1</span><span class="o">;</span>
+<span class="n">mgli</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="mf">4.7</span><span class="o">;</span>
+
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">prog1</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" passed: "</span> <span class="o">+</span> <span class="n">prog1</span><span class="o">.</span><span class="na">passed</span><span class="o">());</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">insy</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" passed:  "</span> <span class="o">+</span> <span class="n">insy</span><span class="o">.</span><span class="na">passed</span><span class="o">());</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">mgli</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" passed:  "</span> <span class="o">+</span> <span class="n">mgli</span><span class="o">.</span><span class="na">passed</span><span class="o">());</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das Programm soll folgende Ausgabe produzieren:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">prog1 passed: true
+insy passed:  false
+mgli passed:  true</pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade2</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">finalGrade</span><span class="o">()</span> <span class="o">{</span>
+        <span class="kt">double</span> <span class="n">average</span> <span class="o">=</span> <span class="o">(</span><span class="n">grade1</span> <span class="o">+</span> <span class="n">grade2</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="k">return</span> <span class="nc">Math</span><span class="o">.</span><span class="na">round</span><span class="o">(</span><span class="n">average</span> <span class="o">*</span> <span class="mi">10</span><span class="o">)</span> <span class="o">/</span> <span class="mf">10.0</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">passed</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="nf">finalGrade</span><span class="o">()</span> <span class="o">&gt;=</span> <span class="mf">3.8</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">print</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">name</span> <span class="o">+</span> <span class="s">"("</span> <span class="o">+</span> <span class="n">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span> <span class="n">finalGrade</span><span class="o">());</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_konstruktoren">6. Konstruktoren</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Das Initialisieren von <code>Module</code>-Objekten ist bisher umständlich:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Module</span> <span class="n">prog1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="s">"prog1"</span><span class="o">;</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="mi">6</span><span class="o">;</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="mf">4.2</span><span class="o">;</span>
+<span class="n">prog1</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="mf">5.5</span><span class="o">;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Jedes Attribut einzeln zu initialisieren macht es auch einfach, etwas zu vergessen.
+Besser ist, die Werte für die Attribute gleich alle beim Erstellen des Objekts anzugeben (oder zumindest einen Teil davon):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Module</span> <span class="n">prog1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">(</span><span class="s">"prog1"</span><span class="o">,</span> <span class="mi">6</span><span class="o">,</span> <span class="mf">4.2</span><span class="o">,</span> <span class="mf">5.5</span><span class="o">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Dafür braucht es einen <em>Konstruktor</em> in der <code>Module</code>-Klasse, der so aussehen könnte:</p>
+</div>
+<div id="awkward-constructor" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade2</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Module</span><span class="o">(</span><span class="nc">String</span> <span class="n">initialName</span><span class="o">,</span> <span class="kt">int</span> <span class="n">initialCredits</span><span class="o">,</span>
+                  <span class="kt">double</span> <span class="n">initialGrade1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">initialGrade2</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">initialName</span><span class="o">;</span>
+        <span class="n">credits</span> <span class="o">=</span> <span class="n">initialCredits</span><span class="o">;</span>
+        <span class="n">grade1</span> <span class="o">=</span> <span class="n">initialGrade1</span><span class="o">;</span>
+        <span class="n">grade2</span> <span class="o">=</span> <span class="n">initialGrade2</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Ein Konstruktor sieht aus wie eine Methode, es gibt aber zwei Unterschiede:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Es fehlt ein Rückgabetyp.
+Ein Konstruktor gibt kein Resultat zurück, sondern initialisiert ein frisch erstelltes Objekt.</p>
+</li>
+<li>
+<p>Statt eines Methodennamens steht zwischen <code>public</code> und <code>(&#8230;&#8203;)</code> nochmals der Name der Klasse.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Wenn Du nun z. B. mit <code>new Module("prog1", 6, 4.2, 5.5)</code> ein <code>Modul</code>-Objekt erstellst, geschehen bei der Ausführung folgende Dinge:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Das Java-Laufzeitsystem reserviert Speicher für ein neues <code>Module</code>-Objekt, mit genügend Platz für alle Attribute.</p>
+</li>
+<li>
+<p>Der Konstruktor wird aufgerufen, mit den in den Klammern angegebenen Argumenten.
+Der Konstruktor initialisiert die Attribute des Objekts so, wie Du es definiert hast: Jedem Attribut wird das entsprechende Argument zugewiesen.</p>
+</li>
+<li>
+<p>Es wird eine Referenz auf das frisch erstellte Objekt zurückgegeben.
+Diese kann dann z. B. in einer Variable gespeichert werden, wie oben gezeigt.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_this">6.1. <code>this</code></h3>
+<div class="paragraph">
+<p>Die <a href="#awkward-constructor">letzte Version</a> der <code>Modul</code>-Klasse verwendet unterschiedliche Namen für die Attribute und die Konstruktor-Parameter, z. B. <code>name</code> und <code>initialName</code>.
+Der Grund ist einfach: Wenn Du den Konstruktor so schreiben würdest:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="nf">Module</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="kt">int</span> <span class="n">credits</span><span class="o">,</span>
+              <span class="kt">double</span> <span class="n">grade1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">grade2</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+    <span class="n">credits</span> <span class="o">=</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="n">grade1</span> <span class="o">=</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="n">grade2</span> <span class="o">=</span> <span class="n">grade2</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>würde der Compiler das so interpretieren, dass Du dem Parameter <code>name</code> seinen eigenen Wert zuweist, und ebenso für <code>credits</code>, usw.
+Das ist ein Programmierfehler — allerdings aus Sicht vom Compiler kein Fehler; so funktionieren Variablen in Java (und in vielen anderen Sprachen) nun mal.
+Man sagt, dass die Parameter die Attribute <em>überschatten</em> oder <em>shadowen</em>; d. h. innerhalb des Konstruktors sind nur die Parameter sichtbar, nicht die Attribute.</p>
+</div>
+<div class="paragraph">
+<p>Andere (längere) Namen für die Parameter zu verwenden, ist aber umständlich.
+Praktischerweise gibt es eine Möglichkeit, auf Attribute zuzugreifen, auch wenn sie von Parametern (oder sonstigen lokalen Variablen) geshadowt werden.
+Dazu gibt es in Java das Schlüsselwort <code>this</code>:</p>
+</div>
+<div id="nice-constructor" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="nf">Module</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="kt">int</span> <span class="n">credits</span><span class="o">,</span>
+              <span class="kt">double</span> <span class="n">grade1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">grade2</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+    <span class="k">this</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="k">this</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="k">this</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="n">grade2</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Du kannst Dir <code>this</code> wie eine Variable vorstellen, die immer auf das Objekt zeigt, das gerade initialisiert wird. <code>this</code> kann übrigens auch in Objektmethoden verwendet werden, um auf das aktuelle Objekt zuzugreifen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">void</span> <span class="nf">print</span><span class="o">()</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">": "</span> <span class="o">+</span> <span class="k">this</span><span class="o">.</span><span class="na">finalGrade</span><span class="o">());</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Auch hier bezeichnet <code>this</code> das Objekt, auf dem die Methode aufgerufen wurde.
+In diesem Beispiel gibt es allerdings kein Shadowing, deshalb kann <code>this</code> weggelassen werden:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">void</span> <span class="nf">print</span><span class="o">()</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">name</span> <span class="o">+</span> <span class="s">": "</span> <span class="o">+</span> <span class="n">finalGrade</span><span class="o">());</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="this-self-etc" class="paragraph">
+<p>Das Konzept, mittels einer speziellen Variable auf das «aktuelle» Objekt zugreifen zu können, gibt es in den meisten objektorientierten Programmiersprachen.
+Zum Teil wird ein anderer Name verwendet, z. B. <code>self</code> in <em>Python</em> oder <em>Rust</em>, aber die Idee ist die gleiche.
+Du wirst in den kommenden Wochen weitere Beispiele sehen, wo <code>this</code> nützlich oder sogar notwendig ist.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Es gibt viele Orte in Programmen, an denen <code>this</code> stehen kann aber nicht muss.
+Das ist bei jeder Verwendung eines Attributs und oder Aufruf einer Methode des eigenen Objekts der Fall, solange der entsprechende Name nicht überschattet wird.
+Möchtest Du das rasche Verstehen Deiner Programme erleichtern, solltest Du <em>einheitlich</em> an solchen Stellen entweder immer oder nie <code>this</code> schreiben.
+Uneinheitliche Verwendung kann irritieren.
+Es ist übrigens einfacher, in diesen Fällen <code>this</code> nie zu verwenden, als es immer hinzuschreiben.
+Ein vergessenes <code>this</code> bleibt schnell unentdeckt.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_übung_konstruktoren_lesen">Übung: Konstruktoren lesen</h3>
+<div class="paragraph">
+<p>Einige der folgenden Klassen enthalten Fehler.
+Manche davon erkennt der Compiler, manche nicht.
+Finde und erkläre sie:</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Land</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">einwohner</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Land</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="kt">int</span> <span class="n">einw</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+        <span class="n">einwohner</span> <span class="o">=</span> <span class="n">einw</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Color</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">red</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">blue</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">green</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Color</span><span class="o">(</span><span class="kt">int</span> <span class="n">r</span><span class="o">,</span> <span class="kt">int</span> <span class="n">g</span><span class="o">,</span> <span class="kt">int</span> <span class="n">b</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">red</span><span class="o">;</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">blue</span><span class="o">;</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">green</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Point2D</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">x</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">y</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Point</span><span class="o">(</span><span class="kt">int</span> <span class="n">x</span><span class="o">,</span> <span class="kt">int</span> <span class="n">y</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">y</span> <span class="o">=</span> <span class="n">y</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Line</span> <span class="o">{</span>
+    <span class="nc">Point2D</span> <span class="n">start</span><span class="o">;</span>
+    <span class="nc">Point2D</span> <span class="n">end</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">Line</span><span class="o">(</span><span class="nc">Point2D</span> <span class="n">start</span><span class="o">,</span> <span class="nc">Point2D</span> <span class="n">end</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">start</span> <span class="o">=</span> <span class="n">start</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">end</span> <span class="o">=</span> <span class="n">end</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Fehlerfrei (aber mit inkonsistenter Verwendung von <code>this</code>, was verwirrend ist).</p>
+</li>
+<li>
+<p>Fehler im Konstruktor: Statt <code>r = red</code> sollte es <code>red = r</code> heissen, usw.
+Ähnlich wie beim Shadowing-Problem weiter oben erkennt der Compiler diesen Fehler nicht, aber die Initialisierung funktioniert nicht wie gewollt.</p>
+</li>
+<li>
+<p>Der Compiler erkennt diesen Fehler: Falscher Name für den Konstruktor; es sollte <code>Point2D</code> nicht <code>Point</code> heissen, da der Name mit dem Klassennamen übereinstimmen muss.</p>
+</li>
+<li>
+<p>Fehler: <code>public void Line(&#8230;&#8203;)</code> sieht aus wie ein Konstruktor, ist aber eine Methode, da ein Rückgabetyp (<code>void</code>) da steht.
+Das heisst, folgender Code würde nicht kompilieren:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Line</span> <span class="n">line</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Line</span><span class="o">(</span><span class="n">start</span><span class="o">,</span> <span class="n">end</span><span class="o">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>dafür dieser hier:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Line</span> <span class="n">line</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Line</span><span class="o">();</span>
+<span class="n">line</span><span class="o">.</span><span class="na">Line</span><span class="o">(</span><span class="n">start</span><span class="o">,</span> <span class="n">end</span><span class="o">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>was aber höchst verwirrend wäre.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_initialisierung_von_attributen">6.2. Initialisierung von Attributen</h3>
+<div class="paragraph">
+<p>Welche Werte haben die Attribute eines frisch erstellten Objekts eigentlich, wenn <em>kein</em> Konstruktor definiert ist oder die Attribute im Konstruktor nicht initialisiert werden?
+Finde es heraus, indem Du folgende beiden Klassen in Deine IDE kopierst und das Programm ausführst:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Product</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">price</span><span class="o">;</span>
+    <span class="kt">boolean</span> <span class="n">expired</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="nc">Product</span> <span class="n">cheese</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Product</span><span class="o">();</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">cheese</span><span class="o">.</span><span class="na">name</span><span class="o">);</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">cheese</span><span class="o">.</span><span class="na">price</span><span class="o">);</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">cheese</span><span class="o">.</span><span class="na">expired</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Jeder Typ in Java hat einen Default-Wert, der verwendet wird, wenn ein Attribut dieses Typs nicht explizit initialisiert wird.
+Die Default-Werte je nach Typ:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Ganzzahlige Typen (<code>int</code>, <code>long</code>, usw.): <code>0</code></p>
+</li>
+<li>
+<p>Gleitkommazahlen (<code>double</code>, <code>float</code>): <code>0.0</code></p>
+</li>
+<li>
+<p><code>char</code>: das Zeichen mit dem Code <code>0</code> (nicht die Ziffer <code>'0'</code>)</p>
+</li>
+<li>
+<p><code>boolean</code>: <code>false</code> — in Java ist das <em>kein</em> numerischer Wert, anders als z. B. in C oder Python</p>
+</li>
+<li>
+<p>Objekttypen (wie <code>String</code>): <code>null</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Die genaue Definition ist in der <em>Java Language Specification</em> (<a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.12.5" target="<em>blank">4.12.5. Initial Values of Variables</a>) zu finden.
+(Attribute werden dort _instance variables</em> genannt.)</p>
+</div>
+<div class="paragraph">
+<p>In Java braucht es übrigens nicht unbedingt einen Konstruktor, um Attribute zu initialisieren; es ist auch möglich, sie direkt bei der Deklaration zu setzen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Gutschein</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">betrag</span> <span class="o">=</span> <span class="mf">100.0</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">verwendet</span> <span class="o">=</span> <span class="mf">0.0</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das funktioniert direkt bei der Deklaration, solange kein Konstruktor-Parameter benötigt wird — der Ausdruck rechts kann auch dynamisch sein, z. B. <code>new Random().nextInt()</code>.
+(Das <code>= 0.0</code> könnte man hier übrigens auch weglassen, da der Default-Wert für <code>double</code> sowieso <code>0.0</code> ist.)</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_default_konstruktor_und_overloading">6.3. Default-Konstruktor und Overloading</h3>
+<div class="paragraph">
+<p>Beachte folgende Stolperfalle: Wenn Du in einer Klasse einen Konstruktor mit Parametern definierst, so wie in <a href="#nice-constructor">der letzten Version</a> der <code>Module</code>-Klasse, dann können Objekte dieser Klasse nur noch durch diesen Konstruktor erstellt werden; folgendes wäre nicht mehr möglich:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Module</span> <span class="n">prog1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">();</span> <span class="c1">// nicht mehr erlaubt</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das ist in vielen Fällen auch sinnvoll, denn damit wird verhindert, dass ein Objekt verwendet wird, bevor es vollständig initialisiert wurde.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Du aber trotzdem eine Klasse willst, von der man sowohl mit als auch ohne Parameter Objekte erstellen kann, dann musst Du beide Konstruktoren explizit definieren.
+Für die <code>Module</code>-Klasse macht das wenig Sinn, aber für die <code>Gutschein</code>-Klasse vielleicht schon:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Gutschein</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">betrag</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">verwendet</span> <span class="o">=</span> <span class="mf">0.0</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Gutschein</span><span class="o">()</span> <span class="o">{</span>
+        <span class="n">betrag</span> <span class="o">=</span> <span class="mf">100.0</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nf">Gutschein</span><span class="o">(</span><span class="kt">double</span> <span class="n">betrag</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">betrag</span> <span class="o">=</span> <span class="n">betrag</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Du nun <code>new Gutschein()</code> oder <code>new Gutschein(50.0)</code> schreibst, findet der Compiler automatisch den passenden Konstruktor, aufgrund der Anzahl der Argumente.
+Bei Bedarf kann der Compiler sogar die <em>Typen</em> der Argumente berücksichtigen, um den richtigen Konstruktor zu finden.
+Das nennt man <em>Überladen</em> oder <em>Overloading</em> und funktioniert auch bei Methoden mit dem gleichen Namen.
+Ein Beispiel für eine überladene Methode ist <code>println</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">();</span>        <span class="c1">// leere Zeile</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="mi">42</span><span class="o">);</span>      <span class="c1">// gibt int aus</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="mf">3.1415</span><span class="o">);</span>  <span class="c1">// gibt double aus</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"prog1"</span><span class="o">);</span> <span class="c1">// gibt String aus</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_zusammenfassung">7. Zusammenfassung</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Objekte packen Daten (Eigenschaften) und Code (Verhalten) zusammen in eine natürliche Einheit.</p>
+</li>
+<li>
+<p>Um in Java Objekte zu erstellen, braucht es immer eine Klasse, die als Bauplan für alle Objekte einer Art dient.
+Die Objekte einer Klasse haben die gleiche Struktur, aber können unterschiedliche Inhalte haben.</p>
+</li>
+<li>
+<p>Klassen enthalten Attribute, welche die Eigenschaften der Objekte beschreiben, und Methoden, welche das Verhalten der Objekte definieren.</p>
+</li>
+<li>
+<p>Konstruktoren dienen dazu, Objekte kompakt und sicher zu initialisieren.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Die vollständige <code>Module</code>-Klasse, die Du in diesem Lernprogramm entwickelt hast, sieht so aus:</p>
+</div>
+<div id="module-complete" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade2</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Module</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="kt">int</span> <span class="n">credits</span><span class="o">,</span>
+                  <span class="kt">double</span> <span class="n">grade1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">grade2</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="n">credits</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="n">grade1</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="n">grade2</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">finalGrade</span><span class="o">()</span> <span class="o">{</span>
+        <span class="kt">double</span> <span class="n">average</span> <span class="o">=</span> <span class="o">(</span><span class="n">grade1</span> <span class="o">+</span> <span class="n">grade2</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="k">return</span> <span class="nc">Math</span><span class="o">.</span><span class="na">round</span><span class="o">(</span><span class="n">average</span> <span class="o">*</span> <span class="mi">10</span><span class="o">)</span> <span class="o">/</span> <span class="mf">10.0</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">passed</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="nf">finalGrade</span><span class="o">()</span> <span class="o">&gt;=</span> <span class="mf">3.8</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">print</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">credits</span> <span class="o">+</span> <span class="s">"): "</span> <span class="o">+</span> <span class="n">finalGrade</span><span class="o">());</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

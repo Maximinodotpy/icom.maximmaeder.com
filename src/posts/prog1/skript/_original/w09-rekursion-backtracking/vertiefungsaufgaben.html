@@ -1,0 +1,1005 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Vertiefungsaufgaben - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Vertiefungsaufgaben">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w09-rekursion-backtracking/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w09-rekursion-backtracking/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/" class="active">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w09-rekursion-backtracking/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w09-rekursion-backtracking/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w09-rekursion-backtracking/vertiefungsaufgaben.html" class="active">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w09-rekursion-backtracking/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Vertiefungsaufgaben">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w09-rekursion-backtracking/vertiefungsaufgaben.html" itemprop="url">Vertiefungsaufgaben
+</a>
+          </h1>
+          
+    <a href="vertiefungsaufgaben.pdf"
+       class="pdf-download" download="Vertiefungsaufgaben.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_türme_von_hanoi">1. Türme von Hanoi</a></li><li><a href="#mergesort">2. Mergesort Top-Down</a></li><li><a href="#fractals">3. Rekursive Figuren zeichnen</a></li><li><a href="#_knapsack_n_gleiche_gegenstände_zur_auswahl">4. Knapsack: n gleiche Gegenstände zur Auswahl</a></li><li><a href="#_sudoku">5. Sudoku</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_türme_von_hanoi">1. Türme von Hanoi</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><em>Türme von Hanoi</em> ist eine klassische Aufgabe, um einen rekursiven Lösungsansatz zu studieren.</p>
+</div>
+<div class="paragraph">
+<p>Es gibt drei Stapel (im Bild Stäbe): <em>A</em>, <em>B</em> und <em>C</em>.
+Auf dem Stapel <em>A</em> liegen <code>n</code> Scheiben, die von unten nach oben immer kleiner werden.
+Ziel ist es, alle Scheiben von <em>A</em> nach <em>C</em> zu bewegen&#8201;&#8212;&#8201;unter Verwendung von <em>B</em> als Hilfsstapelplatz.</p>
+</div>
+<div class="paragraph">
+<p>Dabei gelten diese Regeln:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Es darf immer nur eine Scheibe gleichzeitig bewegt werden.</p>
+</li>
+<li>
+<p>Es darf nur die oberste Scheibe eines Stapels bewegt werden.</p>
+</li>
+<li>
+<p>Es darf nie eine grössere Scheibe auf einer kleineren liegen.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/toh.png" alt="toh" width="50%">
+</div>
+</div>
+<div class="paragraph">
+<p>Überlege Dir zunächst einen <em>rekursiven Lösungsansatz</em> bevor Du anfängst zu programmieren. Vielleicht helfen Dir dabei diese Anregungen:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Die Aufgabe ist einfach lösbar, wenn <code>n</code>=1, also der zu verschiebende "Stapel" nur aus einer Scheibe besteht. Wie würdest Du die auszuführenden Tätigkeiten dann beschreiben?</p>
+</li>
+<li>
+<p>Betrachte nun die Situation für eine beliebige Anzahl von Scheiben. Irgendwann muss einmal die grösste und unterste Scheibe bewegt werden. Vergleiche das mit Deinen Überlegungen für den Fall <code>n</code>=1. Unter welcher Vorbedingung lassen sich diese beiden Situationen direkt vergleichen?</p>
+</li>
+<li>
+<p>Dein Ziel ist es, eine Methode zu haben, die <code>n</code> Scheiben von einem <em>Start-Stapel</em> auf einen <em>Ziel-Stapel</em> unter Verwendung eines <em>Hilfs-Stapels</em> umplatziert. Wie könnte das funktionieren? (Denke an das Konzept <em>Rekursion</em>!)</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Wenn Du einen kurzen Lösungsansatz gefunden hast, der Dich überzeugt, kannst Du Deine Lösung mit diesen beiden Klassen programmieren.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="listingblock">
+<div class="title">Klasse <code>Tower</code>: Objekte repräsentieren je einen Stapel und sichern die Regeln</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kn">import</span> <span class="nn">java.util.Stack</span><span class="o">;</span>
+
+<span class="kd">class</span> <span class="nc">Tower</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="nc">Stack</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span> <span class="n">stack</span><span class="o">;</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Tower</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">stack</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Stack</span><span class="o">&lt;&gt;();</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">push</span><span class="o">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(!</span><span class="n">stack</span><span class="o">.</span><span class="na">empty</span><span class="o">()</span> <span class="o">&amp;&amp;</span> <span class="o">(</span><span class="n">stack</span><span class="o">.</span><span class="na">peek</span><span class="o">()</span> <span class="o">&lt;=</span> <span class="n">i</span><span class="o">))</span> <span class="o">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalStateException</span><span class="o">(</span><span class="s">"rule broken!"</span><span class="o">);</span>    <span class="c1">// rule check</span>
+        <span class="o">}</span>
+        <span class="n">stack</span><span class="o">.</span><span class="na">push</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">pop</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">stack</span><span class="o">.</span><span class="na">pop</span><span class="o">();</span>
+    <span class="o">}</span>
+
+    <span class="nd">@Override</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">toString</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">name</span> <span class="o">+</span> <span class="s">": "</span> <span class="o">+</span> <span class="n">stack</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Klasse <code>TowersOfHanoi</code>: Aufrufbare Klasse. Programmiere Deine Lösung in der Methode <code>hanoi</code>.</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">TowersOfHanoi</span> <span class="o">{</span>
+    <span class="nc">Tower</span><span class="o">[]</span> <span class="n">towers</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Tower</span><span class="o">[</span><span class="mi">3</span><span class="o">];</span>
+
+    <span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+        <span class="n">towers</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Tower</span><span class="o">(</span><span class="s">"A"</span><span class="o">);</span>
+        <span class="n">towers</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Tower</span><span class="o">(</span><span class="s">"B"</span><span class="o">);</span>
+        <span class="n">towers</span><span class="o">[</span><span class="mi">2</span><span class="o">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Tower</span><span class="o">(</span><span class="s">"C"</span><span class="o">);</span>
+
+        <span class="kt">int</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">5</span><span class="o">;</span> <span class="c1">// Anzahl der Scheiben</span>
+        <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="o">++</span><span class="n">i</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">towers</span><span class="o">[</span><span class="mi">0</span><span class="o">].</span><span class="na">push</span><span class="o">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">i</span><span class="o">);</span>
+        <span class="o">}</span>
+
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Before the algorithm"</span><span class="o">);</span>
+        <span class="n">printState</span><span class="o">();</span>
+
+        <span class="c1">// size, A, C, B</span>
+        <span class="n">hanoi</span><span class="o">(</span><span class="n">n</span><span class="o">,</span> <span class="n">towers</span><span class="o">[</span><span class="mi">0</span><span class="o">],</span> <span class="n">towers</span><span class="o">[</span><span class="mi">2</span><span class="o">],</span> <span class="n">towers</span><span class="o">[</span><span class="mi">1</span><span class="o">]);</span>
+
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"After the algorithm"</span><span class="o">);</span>
+        <span class="n">printState</span><span class="o">();</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">hanoi</span><span class="o">(</span><span class="kt">int</span> <span class="n">n</span><span class="o">,</span> <span class="nc">Tower</span> <span class="n">from</span><span class="o">,</span> <span class="nc">Tower</span> <span class="n">to</span><span class="o">,</span> <span class="nc">Tower</span> <span class="n">helper</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// TODO: implement</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">printState</span><span class="o">()</span> <span class="o">{</span>           <span class="c1">// use this function to see the current state</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">towers</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">towers</span><span class="o">[</span><span class="mi">1</span><span class="o">]);</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">towers</span><span class="o">[</span><span class="mi">2</span><span class="o">]);</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"-------------------"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="mergesort">2. Mergesort Top-Down</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Programmiere ein rekursives <em>Top-Down</em>-Verfahren von Mergesort, das so abläuft, wie im Abschnitt <a href="lernprogramm.html#_motivation">Motivation</a> im Lernprogramm beschrieben. Ergänze dazu zur Rekapitulation dieses Bild:</p>
+</div>
+<div class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/mergesort.png" alt="mergesort">
+</div>
+</div>
+<div class="paragraph">
+<p>In Woche 2 hast Du bereits eine <code>merge</code>-Methode programmiert, die Du für diese Aufgabe unverändert verwenden kannst, und eventuell auch Bottom-Up-Mergesort.
+Da das Verhalten der beiden Varianten von <em>Mergesort</em> von aussen betrachtet identisch ist, kannst Du das Programmierprojekt aus Woche 2 und auch die Tests darin wiederverwenden. Du findest den Link darauf auf der <a href="../w02-dekomposition_und_invarianten/index.html">Index-Seite von Woche 2</a>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Analysiere die Speicher- und Laufzeitkomplexität von Mergesort.</p>
+</li>
+<li>
+<p>Mini-Challenge: Kommst Du auf ein smartes Verfahren, um den aufgewendeten Zusatzspeicher auf die Hälfte zu verkleinern?</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="fractals">3. Rekursive Figuren zeichnen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In dieser Aufgabe geht es darum, rekursiv Figuren zu zeichnen.
+Es gibt diese sogenannten <a href="https://de.wikipedia.org/wiki/Fraktal">Fraktale</a> in allen möglichen Formen.</p>
+</div>
+<div class="paragraph">
+<p>Ziel ist es, folgende Formen zu zeichnen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/fractal.gif" alt="fractal" width="60%">
+</div>
+</div>
+<div class="paragraph">
+<p>Im Package ….fractal in der Code-Vorlage für diese Woche findest Du die Vorlage für diese Applikation.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Schaue Dir zunächst die Klasse <code>Fractal</code> an und mache Dich vertraut mit dem Code in der <code>main</code>-Methode.</p>
+</li>
+<li>
+<p>Implementiere die beiden <code>draw</code>-Methoden in den Klassen <code>Boxes</code> und <code>Triangles</code>.
+Die Fassade für beide Implementationen ist bereits mit Werten, welche auf eine Fenstergrösse von 800&nbsp;×&nbsp;800 Pixel passen, vorgegeben.
+Falls Du die Fenstergrösse verändern möchtest, denke daran, diese Werte auch anzupassen.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_knapsack_n_gleiche_gegenstände_zur_auswahl">4. Knapsack: n gleiche Gegenstände zur Auswahl</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Im Lernmaterial hast Du das Rucksack-Problem gesehen und programmiert. Diese Aufgabe ist eine erweiternde Variante davon: Jeder Gegenstand ist nicht nur einmal, sondern in <code>n</code> Exemplaren vorhanden, kann also auch bis zu <code>n</code>-mal eingepackt werden.</p>
+</div>
+<div class="paragraph">
+<p>Im Package ….knapsack in der Code-Vorlage für diese Woche findest Du die Vorlage für diese Applikation.</p>
+</div>
+<div class="paragraph">
+<p>In welche Komplexitätsklasse fällt diese Variante des Knapsack-Problems?</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_sudoku">5. Sudoku</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In der letzten Vertiefungsaufgabe geht es darum, ein Sudoku mit einem Backtracking-Algorithmus zu lösen.</p>
+</div>
+<div class="paragraph">
+<p>Im Package ….sudoku in der Code-Vorlage für diese Woche findest Du die Vorlage für diese Applikation.</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/sudoku.gif" alt="sudoku" width="60%">
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Falls Du Sudoku nicht kennst, mach Dich vertraut mit den <a href="https://sudoku.com/de/wie-man-spielt/sudoku-regeln-fur-komplette-anfanger/">Regeln</a></p>
+</li>
+<li>
+<p>Implementiere die Methode <code>solved</code> in ….sudoku/solver/SudokuSolverImpl.java</p>
+</li>
+<li>
+<p>Überlege Dir, wie Du statt das Sudoku "nur" zu lösen, die Anzahl Lösungen zählen kannst.</p>
+</li>
+<li>
+<p>Implementiere Deine Überlegungen in der Methode <code>nofSolutions</code>.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

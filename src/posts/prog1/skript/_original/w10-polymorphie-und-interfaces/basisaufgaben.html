@@ -1,0 +1,1240 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Basisaufgaben - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Basisaufgaben">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w10-polymorphie-und-interfaces/basisaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w10-polymorphie-und-interfaces/basisaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/" class="active">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/basisaufgaben.html" class="active">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Basisaufgaben">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w10-polymorphie-und-interfaces/basisaufgaben.html" itemprop="url">Basisaufgaben
+</a>
+          </h1>
+          
+    <a href="basisaufgaben.pdf"
+       class="pdf-download" download="Basisaufgaben.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_klasse_vervollständigen">1. Klasse vervollständigen</a></li><li><a href="#_interfaces_implementieren">2. Interfaces implementieren</a></li><li><a href="#_typ_hierarchie_implementieren">3. Typ-Hierarchie implementieren</a></li><li><a href="#polymorphism">4. Polymorphie</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_klasse_vervollständigen">1. Klasse vervollständigen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Gegeben sei das Interface <code>Shape</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Shape</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="nf">area</span><span class="o">();</span>
+    <span class="kt">double</span> <span class="nf">circumference</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Eine Klasse <code>Circle</code> soll dieses Interface implementieren. Ergänze den Programmtext bei den Platzhaltern <code><em>__</em></code> (ohne Hilfe einer IDE).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Circle</span> <span class="n">____</span> <span class="nc">Shape</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">radius</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Circle</span><span class="o">(</span><span class="kt">double</span> <span class="n">radius</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">radius</span> <span class="o">=</span> <span class="n">radius</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nf">____</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">*</span> <span class="nc">Math</span><span class="o">.</span><span class="na">PI</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nf">____</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">radius</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="nc">Math</span><span class="o">.</span><span class="na">PI</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Circle</span> <span class="kd">implements</span> <span class="nc">Shape</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">radius</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Circle</span><span class="o">(</span><span class="kt">double</span> <span class="n">radius</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">radius</span> <span class="o">=</span> <span class="n">radius</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">area</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">*</span> <span class="nc">Math</span><span class="o">.</span><span class="na">PI</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">circumference</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">radius</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="nc">Math</span><span class="o">.</span><span class="na">PI</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interfaces_implementieren">2. Interfaces implementieren</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Gegeben seien folgende Interfaces:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Hangable</span> <span class="o">{</span>
+    <span class="kt">void</span> <span class="nf">hangUp</span><span class="o">();</span>
+    <span class="kt">void</span> <span class="nf">takeDown</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Movable</span> <span class="o">{</span>
+    <span class="kt">void</span> <span class="nf">move</span><span class="o">(</span><span class="kt">double</span> <span class="n">x</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Rotatable</span> <span class="o">{</span>
+    <span class="kt">void</span> <span class="nf">rotate</span><span class="o">(</span><span class="kt">double</span> <span class="n">degrees</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Folgende Klassen implementieren ein oder mehrere dieser Interfaces. Gib für jede an, ob sie kompiliert, d. h. ob sie alle nötigen Methoden implementiert. Achte auch auf die Parameter.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">ClothesHanger</span> <span class="kd">implements</span> <span class="nc">Hangable</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">hangUp</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Clink!"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Picture</span> <span class="kd">implements</span> <span class="nc">Hangable</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">hangUp</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Nice touch."</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">takeDown</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Doesn't really fit after all..."</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">OldPhone</span> <span class="kd">implements</span> <span class="nc">Rotatable</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">rotate</span><span class="o">(</span><span class="kt">double</span> <span class="n">deg</span><span class="o">)</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Dialing "</span> <span class="o">+</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span> <span class="o">(</span><span class="n">deg</span> <span class="o">/</span> <span class="mi">36</span><span class="o">));</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Car</span> <span class="kd">implements</span> <span class="nc">Movable</span><span class="o">,</span> <span class="nc">Rotatable</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">move</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"That's how we roll."</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">rotate</span><span class="o">(</span><span class="kt">double</span> <span class="n">degrees</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">degrees</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+            <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Turning left"</span><span class="o">);</span>
+        <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+            <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Turning right"</span><span class="o">);</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><strong>Kompiliert nicht:</strong> Methode <code>takeDown()</code> fehlt</p>
+</li>
+<li>
+<p><strong>Kompiliert</strong></p>
+</li>
+<li>
+<p><strong>Kompiliert</strong></p>
+</li>
+<li>
+<p><strong>Kompiliert nicht:</strong> Die Methode <code>move(double, double)</code> fehlt. <code>move()</code> ohne Parameter stellt eine separate Methode dar (Overloading).</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_typ_hierarchie_implementieren">3. Typ-Hierarchie implementieren</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Programmiere eine Typ-Hierarchie für geometrische Formen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/formen.png" alt="formen" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Erstelle ein Interface <code>Shape</code> mit Methoden <code>name</code>, <code>area</code> und <code>circumference</code>, dann drei Klassen <code>Rectangle</code>, <code>Circle</code> und <code>Triangle</code>, die <code>Shape</code> implementieren. Folgender Client-Code sollte funktionieren:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Shape</span><span class="o">[]</span> <span class="n">shapes</span> <span class="o">=</span> <span class="o">{</span>
+        <span class="k">new</span> <span class="nf">Rectangle</span><span class="o">(</span><span class="mf">10.0</span><span class="o">,</span> <span class="mf">5.5</span><span class="o">),</span>       <span class="c1">// width, height</span>
+        <span class="k">new</span> <span class="nf">Circle</span><span class="o">(</span><span class="mf">3.0</span><span class="o">),</span>                <span class="c1">// radius</span>
+        <span class="k">new</span> <span class="nf">Triangle</span><span class="o">(</span><span class="mf">3.0</span><span class="o">,</span> <span class="mf">4.0</span><span class="o">,</span> <span class="mf">5.0</span><span class="o">)};</span>   <span class="c1">// a, b, c</span>
+
+<span class="k">for</span> <span class="o">(</span><span class="nc">Shape</span> <span class="n">s</span> <span class="o">:</span> <span class="n">shapes</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">area</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">round</span><span class="o">(</span><span class="n">s</span><span class="o">.</span><span class="na">area</span><span class="o">()</span> <span class="o">*</span> <span class="mi">10</span><span class="o">)</span> <span class="o">/</span> <span class="mf">10.0</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">circ</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">round</span><span class="o">(</span><span class="n">s</span><span class="o">.</span><span class="na">circumference</span><span class="o">()</span> <span class="o">*</span> <span class="mi">10</span><span class="o">)</span> <span class="o">/</span> <span class="mf">10.0</span><span class="o">;</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">s</span><span class="o">.</span><span class="na">name</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span> <span class="o">+</span> <span class="s">"area="</span> <span class="o">+</span> <span class="n">area</span> <span class="o">+</span> <span class="s">", circ="</span> <span class="o">+</span> <span class="n">circ</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>und folgende Ausgabe produzieren:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">Rectangle: area=55.0, circ=31.0
+Circle: area=28.3, circ=18.8
+Triangle: area=6.0, circ=12.0</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Versuche, das Interface und die Klassen möglichst ohne Hilfe der IDE zu implementieren. Falls Du dennoch eine Starthilfe brauchst, kannst Du auf dem Interface <code>Shape</code> und der Klasse <code>Circle</code> aus der Aufgabe <a href="#_klasse_vervollständigen">Klasse vervollständigen</a> aufbauen.</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Shape</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="nf">name</span><span class="o">();</span>
+    <span class="kt">double</span> <span class="nf">area</span><span class="o">();</span>
+    <span class="kt">double</span> <span class="nf">circumference</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Rectangle</span> <span class="kd">implements</span> <span class="nc">Shape</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">width</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">height</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Rectangle</span><span class="o">(</span><span class="kt">double</span> <span class="n">width</span><span class="o">,</span> <span class="kt">double</span> <span class="n">height</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">width</span> <span class="o">=</span> <span class="n">width</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">height</span> <span class="o">=</span> <span class="n">height</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">name</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"Rectangle"</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">area</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">width</span> <span class="o">*</span> <span class="n">height</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">circumference</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="o">(</span><span class="n">width</span> <span class="o">+</span> <span class="n">height</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Circle</span> <span class="kd">implements</span> <span class="nc">Shape</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">radius</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Circle</span><span class="o">(</span><span class="kt">double</span> <span class="n">radius</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">radius</span> <span class="o">=</span> <span class="n">radius</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">name</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"Circle"</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">area</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">*</span> <span class="nc">Math</span><span class="o">.</span><span class="na">PI</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">circumference</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">radius</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="nc">Math</span><span class="o">.</span><span class="na">PI</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Triangle</span> <span class="kd">implements</span> <span class="nc">Shape</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">a</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">b</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">c</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Triangle</span><span class="o">(</span><span class="kt">double</span> <span class="n">a</span><span class="o">,</span> <span class="kt">double</span> <span class="n">b</span><span class="o">,</span> <span class="kt">double</span> <span class="n">c</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">b</span> <span class="o">=</span> <span class="n">b</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">c</span> <span class="o">=</span> <span class="n">c</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">name</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"Triangle"</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">area</span><span class="o">()</span> <span class="o">{</span>
+        <span class="kt">double</span> <span class="n">s</span> <span class="o">=</span> <span class="o">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="k">return</span> <span class="nc">Math</span><span class="o">.</span><span class="na">sqrt</span><span class="o">(</span><span class="n">s</span> <span class="o">*</span> <span class="o">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">a</span><span class="o">)</span> <span class="o">*</span> <span class="o">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">b</span><span class="o">)</span> <span class="o">*</span> <span class="o">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">c</span><span class="o">));</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">circumference</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="polymorphism">4. Polymorphie</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Gegeben seien folgende Interfaces und Klassen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Magical</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="nf">name</span><span class="o">();</span>
+    <span class="kt">int</span> <span class="nf">power</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Wizard</span> <span class="kd">extends</span> <span class="nc">Magical</span> <span class="o">{</span>
+    <span class="kt">void</span> <span class="nf">printSlogan</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Gandalf</span> <span class="kd">implements</span> <span class="nc">Wizard</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">name</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"Gandalf the Grey"</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">power</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="mi">9001</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">printSlogan</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"You shall not pass!"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Balrog</span> <span class="kd">implements</span> <span class="nc">Magical</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">name</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"Durin's Bane"</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">power</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="mi">9000</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">makeSound</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"GROAR!"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Zeichne als Erstes die Typ-Hierarchie auf, so wie im Unterricht gezeigt. Bestimme dann für jedes folgende Programmsegment, ob es fehlerfrei kompiliert und ausgeführt werden kann und, falls ja, welche Ausgabe es produziert.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Wizard</span> <span class="n">w</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gandalf</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="n">w</span><span class="o">.</span><span class="na">name</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span><span class="o">);</span>
+<span class="n">w</span><span class="o">.</span><span class="na">printSlogan</span><span class="o">();</span>
+<span class="nc">Magical</span> <span class="n">m</span> <span class="o">=</span> <span class="n">w</span><span class="o">;</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="s">"Magical: "</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="na">power</span><span class="o">());</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Magical</span> <span class="n">m</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Wizard</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">m</span><span class="o">.</span><span class="na">name</span><span class="o">());</span>
+<span class="n">m</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gandalf</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">m</span><span class="o">.</span><span class="na">name</span><span class="o">());</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Balrog</span> <span class="n">b</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Balrog</span><span class="o">();</span>
+<span class="nc">Magical</span> <span class="n">m</span> <span class="o">=</span> <span class="n">b</span><span class="o">;</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">m</span><span class="o">.</span><span class="na">name</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="na">power</span><span class="o">());</span>
+<span class="n">b</span><span class="o">.</span><span class="na">makeSound</span><span class="o">();</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Balrog</span> <span class="n">b</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Balrog</span><span class="o">();</span>
+<span class="nc">Wizard</span> <span class="n">w</span> <span class="o">=</span> <span class="n">b</span><span class="o">;</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Name: "</span> <span class="o">+</span> <span class="n">w</span><span class="o">.</span><span class="na">name</span><span class="o">());</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Power: "</span> <span class="o">+</span> <span class="n">w</span><span class="o">.</span><span class="na">power</span><span class="o">());</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Gandalf</span> <span class="n">g</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gandalf</span><span class="o">();</span>
+<span class="nc">Wizard</span> <span class="n">w</span> <span class="o">=</span> <span class="n">g</span><span class="o">;</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="n">w</span><span class="o">.</span><span class="na">name</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span><span class="o">);</span>
+<span class="nc">Magical</span> <span class="n">m</span> <span class="o">=</span> <span class="n">w</span><span class="o">;</span>
+<span class="n">m</span><span class="o">.</span><span class="na">printSlogan</span><span class="o">();</span>
+<span class="n">g</span><span class="o">.</span><span class="na">printSlogan</span><span class="o">();</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Typ-Hierarchie: <code>Gandalf</code> implementiert <code>Wizard</code>, <code>Wizard</code> erweitert <code>Magical</code>, und <code>Balrog</code> implementiert <code>Magical</code> direkt.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">Gandalf the Grey: You shall not pass!
+Magical: 9001</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Kompilierfehler auf Zeile 1: <code>Wizard</code> ist ein Interface, daraus kann man nicht direkt ein Objekt erzeugen.</p>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">Durin's Bane: 9000
+GROAR!</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Kompilierfehler auf Zeile 2: <code>Balrog</code> implementiert nicht <code>Wizard</code>, deshalb kann man <code>b</code> vom Typ <code>Balrog</code> nicht der Variable <code>w</code> vom Typ <code>Wizard</code> zuweisen.</p>
+</li>
+<li>
+<p>Kompilierfehler auf Zeile 5: Die Variable <code>m</code> hat den Typ <code>Magical</code>; dieses Interface hat keine Methode <code>printSlogan</code>, deshalb kann man diese Methode nicht aufrufen. Dabei ist es egal, dass <code>m</code> zur Laufzeit ein Objekt vom Typ <code>Gandalf</code> ist, das <code>printSlogan</code> implementiert; der Compiler schaut nur auf den Variablentyp.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

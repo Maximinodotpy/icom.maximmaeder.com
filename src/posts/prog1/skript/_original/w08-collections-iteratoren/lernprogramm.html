@@ -1,0 +1,1683 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Lernprogramm - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Lernprogramm">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w08-collections-iteratoren/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w08-collections-iteratoren/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/" class="active">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w08-collections-iteratoren/lernprogramm.html" class="active">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w08-collections-iteratoren/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w08-collections-iteratoren/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w08-collections-iteratoren/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Lernprogramm">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w08-collections-iteratoren/lernprogramm.html" itemprop="url">Lernprogramm
+</a>
+          </h1>
+          
+    <a href="lernprogramm.pdf"
+       class="pdf-download" download="Lernprogramm.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_operationen_mit_allen_elementen_einer_collection">1. Operationen mit allen Elementen einer Collection</a><ul><li><a href="#_toarray">1.1. toArray</a></li><li><a href="#iterators">1.2. Iteratoren</a></li><li><a href="#_for_each_anweisung">1.3. for-each-Anweisung</a></li></ul></li><li><a href="#_konfliktpotenzial_lesen_und_ändern">2. Konfliktpotenzial: Lesen und Ändern</a><ul><li><a href="#_concurrentmodificationexception">2.1. ConcurrentModificationException</a></li><li><a href="#_remove_methode_im_iterator">2.2. Remove-Methode im Iterator</a></li></ul></li><li><a href="#linked-list">3. Linked List</a></li><li><a href="#_wann_welchen_collection_typ_verwenden">4. Wann welchen Collection-Typ verwenden?</a><ul><li><a href="#_zusammenfassende_übersicht">4.1. Zusammenfassende Übersicht</a></li><li><a href="#_das_josephus_problem">4.2. Das Josephus-Problem</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_operationen_mit_allen_elementen_einer_collection">1. Operationen mit allen Elementen einer Collection</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Viele Anwendungen von <em>Sammlungsobjekten</em> oder <em>Collections</em> müssen irgendwann etwas mit jedem einzelnen Objekt in der Sammlung machen oder zumindest mit einem Teil davon.
+In diesen Fällen braucht es eine Möglichkeit, die Elemente eines nach dem anderen herauszuholen.
+Sei das, um ein Element mit einer bestimmten Eigenschaft zu suchen, alle (oder z.B. die ersten 100) Elemente in einer Benutzerschnittstelle darzustellen oder eine Berechnung damit zu machen (z.B. den gesamten Stromverbrauch im Smart Home zu berechnen) etc.</p>
+</div>
+<div class="paragraph">
+<p>Bei einer Liste kann man das selbst programmieren, indem man die Elemente einzeln über ihren Index mit der <code>get</code>-Methode bezieht.
+Bei Mengen besteht diese Möglichkeit aber nicht.</p>
+</div>
+<div class="paragraph">
+<p>Im Java Collection Framework gibt es zwei grundsätzliche Lösungsansätze, die für alle <em>Collection</em>-Objekte funktionieren:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>toArray</code>-Methode</p>
+</li>
+<li>
+<p><code>Iterator</code>-Objekte</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="_toarray">1.1. <code>toArray</code></h3>
+<div class="paragraph">
+<p>Die Methode <code>toArray</code> tut, was der Name sagt: Sie kopiert alle Elemente einer Collection in ein Array.
+Bei Listen werden Reihenfolge und Positionen der Elemente beibehalten.
+Bei Mengen werden die Elemente in einer nicht festgelegten Reihenfolge im Array abgelegt.</p>
+</div>
+<div class="paragraph">
+<p>Bei grossen Datenmengen muss man sich gut überlegen, ob man tatsächlich eine komplette Kopie der <em>Collection</em> herstellen möchte.
+Andererseits, wenn man sowieso eine Kopie braucht, kann <code>toArray</code> eine gute Möglichkeit dafür sein, gerade wegen der Einfachheit und Effizienz von Arrays.</p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>An dieser Stelle ist Java ein wenig umständlich zu benutzen.
+Am einfachsten hältst Du Dich konsequent an folgendes Muster:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">MyBaseType</span><span class="o">[]</span> <span class="n">myArray</span> <span class="o">=</span> <span class="n">myCollection</span><span class="o">.</span><span class="na">toArray</span><span class="o">(</span><span class="nc">MyBaseType</span><span class="o">[]::</span><span class="k">new</span><span class="o">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Dabei steht</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>MyBaseType</code> für den Element-Typ</p>
+</li>
+<li>
+<p>der Collection <code>myCollection</code>,</p>
+</li>
+<li>
+<p>deren Werte in das Array <code>myArray</code> mit Basistyp <code>MyBaseType</code> kopiert werden sollen.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Verwende die Schreibweise <code>MyBaseType[]::new</code>, auch wenn Du sie jetzt noch nicht genau verstehst.
+Sie ist Teil der Java-Mechanismen für <em>funktionales Programmieren</em>.
+Im Modul <em>Programmieren 2</em> lernst Du damit allgemein umzugehen.</p>
+</div>
+<div class="paragraph">
+<p>Es braucht ein solches Argument in der <code>toArray</code>-Methode nur, weil die Java-Bibliothek von sich aus kein Array mit dem richtigen Basistyp erzeugen kann.
+Das Problem ist, dass die Collection-Objekte in Java nicht auf den Typ-Parameter zugreifen können.
+Der einfache Aufruf von <code>toArray()</code> ohne Parameter liefert daher nur ein Array mit dem unspezifischen Basistyp <code>Object</code>.
+Damit lässt sich nur wenig anfangen.</p>
+</div>
+<div class="paragraph">
+<p>Eine ältere (nicht mehr empfohlene) Variante ist, dass Du der <code>toArray</code>-Methode bereits ein Array mit dem richtigen Basistyp mitgibst.</p>
+</div>
+<div class="paragraph">
+<p>Wenn das mitgegebene Array zu klein für alle Elemente der Collection ist, erzeugt <code>toArray</code> ein neues Array mit demselben Basistyp.
+Wenn das mitgegebene Array genug Platz bietet für alle Elemente, wird es direkt benutzt, d.h. mit den Elementen aus der <em>Collection</em> gefüllt.
+Wenn das Array mehr Plätze enthält, wird an der ersten unbenutzten Stelle <code>null</code> eingesetzt und der Rest bleibt unverändert:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span> <span class="n">list</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;();</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">7</span><span class="o">);</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">7</span><span class="o">);</span>
+<span class="nc">Integer</span><span class="o">[]</span> <span class="n">arr</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Integer</span><span class="o">[]{</span><span class="mi">1</span><span class="o">,</span><span class="mi">1</span><span class="o">,</span><span class="mi">1</span><span class="o">,</span><span class="mi">1</span><span class="o">,</span><span class="mi">1</span><span class="o">};</span>
+<span class="n">list</span><span class="o">.</span><span class="na">toArray</span><span class="o">(</span><span class="n">arr</span><span class="o">);</span> <span class="c1">// führt dazu, dass arr = {7, 7, null, 1, 1}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Es empfiehlt sich, diese Situation zu vermeiden und entweder ein Array der Grösse 0 als Argument anzugeben oder eines in der genau passenden Grösse.</p>
+</div>
+<div class="paragraph">
+<p>Empfohlen ist aber die am Anfang gezeigte Variante.</p>
+</div>
+</div>
+</details>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Betrachte als konkretes Beispiel die Klasse <code>Room</code> aus der <a href="../w04-objekte-verbinden-kapseln/vertiefungsaufgaben.html#_smart_home" target="_blank" rel="noopener">Smart Homes Aufgabe</a>.
+Ändere darin den Typ der Instanzvariablen <code>lamps</code> von <code>Lamp[]</code> zu einer <code>ArrayList</code> oder zu einem <code>HashSet</code>.
+Spielt es für diese Anwendung eine Rolle, was für eine <em>Collection</em>-Klasse Du verwendest?</p>
+</div>
+<div class="paragraph">
+<p>Sorge nun dafür, dass die <code>Room</code>-Klasse wieder funktioniert, ohne dass Du sonst etwas an den Klassen aus der Aufgabe zu verändern brauchst.
+Dazu musst Du an drei Stellen etwas ändern.
+Deine Entwicklungsumgebung (bzw. der Compiler) zeigt Dir mit Fehlermeldungen an, wo das ist.</p>
+</div>
+<div class="paragraph">
+<p>Verwende in der Methode <code>getLamps</code> die <code>toArray</code>-Methode nach dem gezeigten Muster.</p>
+</div>
+<div class="paragraph">
+<p>Diese Änderung führt gegenüber der vorherigen Version zwei zusätzliche Kopierschritte ein.
+Das braucht etwas Laufzeit.
+Hat dieser Zusatzaufwand einen Vorteil, der ihn ggf. rechtfertigt?</p>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">class</span> <span class="nc">Room</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">Lamp</span><span class="o">&gt;</span> <span class="n">lamps</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Room</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="nc">Lamp</span><span class="o">[]</span> <span class="n">lamps</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">lamps</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;(</span><span class="n">lamps</span><span class="o">.</span><span class="na">length</span><span class="o">);</span>
+        <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">lamps</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+            <span class="k">this</span><span class="o">.</span><span class="na">lamps</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">lamps</span><span class="o">[</span><span class="n">i</span><span class="o">]);</span>
+        <span class="o">}</span>
+        <span class="c1">// Alternative: this.lamps = new ArrayList&lt;&gt;(Arrays.asList(lamps));</span>
+    <span class="o">}</span>
+    <span class="o">...</span>
+    <span class="kd">public</span> <span class="nc">Lamp</span><span class="o">[]</span> <span class="nf">getLamps</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">lamps</span><span class="o">.</span><span class="na">toArray</span><span class="o">(</span><span class="nc">Lamp</span><span class="o">[]::</span><span class="k">new</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="o">...</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">toString</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">name</span> <span class="o">+</span> <span class="s">" ("</span> <span class="o">+</span> <span class="n">lamps</span><span class="o">.</span><span class="na">size</span><span class="o">()</span> <span class="o">+</span> <span class="s">" lamps)"</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Für diese Anwendung spielt die Wahl der <em>Collection</em>-Klasse kaum eine Rolle: Die Reihenfolge der Lampen ist unwichtig und es wird nicht über einen Index auf einzelne Lampen zugegriffen.
+Ein <code>HashSet</code> hätte den Vorteil, dass dieselbe Lampe nicht versehentlich mehrfach im Raum enthalten sein kann.</p>
+</div>
+<div class="paragraph">
+<p>Dass der Konstruktor und die <code>getLamps</code>-Methode jeweils eine Kopie machen, hat nebenbei den Vorteil, dass die Originalliste im <code>Room</code>-Objekt versteckt bleibt und so vor versehentlicher unbemerkter Veränderung durch Client Code geschützt ist.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p><strong><code>toArray</code> und Wrapper-Klassen</strong><br>
+<code>toArray</code> bietet leider keine Unterstützung beim Umgang mit den Wrapper-Klassen der elementaren Datentypen.
+Du kannst also nicht einfach ein <code>int[]</code> aus einer <code>ArrayList&lt;Integer&gt;</code> bekommen, sondern nur ein <code>Integer[]</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="iterators">1.2. Iteratoren</h3>
+<div class="paragraph">
+<p>Vor allem bei grossen Collections möchte man nicht immer, dass der ganze Inhalt im Speicher kopiert wird, wenn man einfach ein Element nach dem anderen "herausholen" und verarbeiten will.</p>
+</div>
+<div class="paragraph">
+<p>Dazu müsste man den Collection-Objekten beispielsweise eine Methode <code>nextElement()</code> hinzufügen.
+Die könnte dann immer wieder aufgerufen werden und würde jedes Mal ein anderes Element der Collection als Resultat liefern.</p>
+</div>
+<div class="paragraph">
+<p>Damit das funktioniert, muss die Collection in einer Instanzvariable speichern, welche Elemente schon zurückgegeben wurden.
+Bei einer Liste könnte das einfach ein Index in die Liste sein (s. <a href="#collection_nextelement">Abbildung 1</a>).</p>
+</div>
+<div id="collection_nextelement" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/collection_nextelement.png" alt="collection nextelement">
+</div>
+<div class="title">Abbildung 1. <strong>Client einer Collection mit Methode <code>nextElement</code></strong></div>
+</div>
+<div class="paragraph">
+<p>Ein wesentlicher Vorteil eines solchen <em>elementweisen</em> Lesens wäre, dass man je nach Anwendungszweck auch gar nicht alle Elemente zu lesen braucht.
+Eine einfache Suche könnte (und sollte) ja enden, sobald das Ergebnis feststeht, also beispielsweise ein gesuchter Wert gefunden wurde.
+Für eine spätere neue Suche müsste dann die interne Variable <code>nextElem</code> der Collection explizit zurückgesetzt werden.
+Sonst würde diese neue Suche an der Stelle fortgesetzt, an der ein früherer Lese-Prozess zufällig aufgehört hat.</p>
+</div>
+<div class="paragraph">
+<p>Eine Fehlerquelle ist dann, dass das Zurücksetzen vergessen werden kann.
+<a href="#collection_two_clients">Abbildung 2</a> zeigt eine weitere Gefahr: Mehrere Clients stören sich gegenseitig beim Lesen, falls sie wechselweise Elemente aus der Collection lesen.
+Dann erhalten sie jeweils nur einen Teil der Elemente.</p>
+</div>
+<div id="collection_two_clients" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/collection_two_clients.png" alt="collection two clients">
+</div>
+<div class="title">Abbildung 2. <strong>Mehrere (kooperierende) Clients einer Collection mit Methode <code>nextElement</code></strong></div>
+</div>
+<div class="paragraph">
+<p>Die Situation ist vergleichbar mit mehreren Personen, die versuchen alle ein und dasselbe Buch zu lesen, wobei immer eine Person das Buch weglegt, nachdem sie einige Seiten gelesen hat und dann jemand anderes einige Seiten liest, bevor die erste Person weiterlesen möchte.</p>
+</div>
+<div class="paragraph">
+<p>Mit einer <code>nextElement</code>-Methode, wie oben skizziert, wäre das dann so, als ob jede Person die gelesenen Seiten aus dem Buch herausreisst, um später jeweils einfach die verbliebenen Seiten weiterlesen zu können.
+Wenn da nun zwischenzeitlich Andere weitergelesen haben, werden einige Seiten fehlen.</p>
+</div>
+<div class="paragraph">
+<p>Um solche Probleme zu vermeiden, hat man für Bücher auf Papier <em>Lesezeichen</em>, die man zwischen die Buchseiten legen kann, dort wo man später weiterlesen möchte.
+Jede Person kann ein eigenes solches Lesezeichen haben, oder sogar mehrere.</p>
+</div>
+<div class="paragraph">
+<p>Übertragen auf unsere Datenstrukturen heisst das, dass wir die <em>Collection</em>, welche die Daten enthält (das <em>Buch</em>) und die jeweils <em>aktuelle Leseposition</em> (das <em>Lesezeichen</em>) auf separate Objekte aufteilen müssen.
+Da so ein <em>Lesezeichenobjekt</em> meist dazu verwendet wird, über die Elemente der <em>Collection</em> zu <em>iterieren</em>, heissen diese zusätzlichen Objekte meist <em>Iterator</em>.
+Jeder Client kann dann einen eigenen Iterator benutzen (s. <a href="#iterator_two_clients">Abbildung 3</a>).</p>
+</div>
+<div id="iterator_two_clients" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/iterator_two_clients.png" alt="iterator two clients">
+</div>
+<div class="title">Abbildung 3. <strong>Clients mit je einem eigenen <code>Iterator</code></strong></div>
+</div>
+<div class="openblock lib-box">
+<div class="content">
+<div class="paragraph">
+<p>Iterator-Objekte sind über ihre Klasseninvarianten mit der Collection verbunden, über die sie iterieren.
+Einen neuen Iterator erhält man deswegen von der jeweiligen Collection über die Methode <code>iterator()</code>.</p>
+</div>
+<div class="paragraph">
+<p>Iterator-Objekte selbst implementieren eine Methode <code>next()</code>, die jeweils das <em>nächste</em> Element aus der zugrundeliegenden <em>Collection</em> zurückgibt.</p>
+</div>
+<div class="paragraph">
+<p>Wurden bereits alle Elemente mit einem Iterator abgeholt, funktioniert der nicht mehr.
+Weitere Aufrufe von <code>next()</code> führen dann zu einer <em>Exception</em> (<code>NoSuchElementException</code>).</p>
+</div>
+<div class="paragraph">
+<p>Um diese Exception zu vermeiden, sollte vor einem Aufruf von <code>next()</code> mit der Methode <code>hasNext()</code> getestet werden, ob noch ein weiteres Element vorhanden ist, das der Iterator lesen kann.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Betrachte als Beispiel eine neue Methode <code>getActualPowerConsumption</code>, die den aktuellen Stromverbrauch aller eingeschalteten Lampen in einem <code>Room</code> berechnet.
+Mit einem <code>Iterator</code> programmiert, funktioniert das, egal ob die Lampen des Raums in einer <code>ArrayList</code> oder in einem <code>HashSet</code> gespeichert sind.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">double</span> <span class="nf">getActualPowerConsumption</span><span class="o">()</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">p</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="kt">var</span> <span class="n">it</span> <span class="o">=</span> <span class="n">lamps</span><span class="o">.</span><span class="na">iterator</span><span class="o">();</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">it</span><span class="o">.</span><span class="na">hasNext</span><span class="o">())</span> <span class="o">{</span>
+        <span class="nc">Lamp</span> <span class="n">l</span> <span class="o">=</span> <span class="n">it</span><span class="o">.</span><span class="na">next</span><span class="o">();</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">l</span><span class="o">.</span><span class="na">isOn</span><span class="o">())</span> <span class="o">{</span>
+            <span class="n">p</span> <span class="o">+=</span> <span class="n">l</span><span class="o">.</span><span class="na">getPowerConsumption</span><span class="o">()</span> <span class="o">*</span> <span class="n">l</span><span class="o">.</span><span class="na">getBrightness</span><span class="o">();</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">p</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Programmiere für Deine <code>Room</code>-Klasse eine neue Methode <code>Lamp&nbsp;energySavingLamp()</code>, welche die Lampe des Raums zurückgibt, die den geringsten Stromverbrauch hat.
+Der aktuelle Zustand (eingeschaltet, Helligkeit) spielt dabei keine Rolle.</p>
+</div>
+<div class="paragraph">
+<p>Für Räume ganz ohne Lampen soll das Resultat <code>null</code> sein.</p>
+</div>
+<div class="paragraph">
+<p>Verwende einen <code>Iterator</code> für Deine Lösung.</p>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="nc">Lamp</span> <span class="nf">energySavingLamp</span><span class="o">()</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">lamps</span><span class="o">.</span><span class="na">isEmpty</span><span class="o">())</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="kc">null</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="kt">var</span> <span class="n">it</span> <span class="o">=</span> <span class="n">lamps</span><span class="o">.</span><span class="na">iterator</span><span class="o">();</span>
+        <span class="nc">Lamp</span> <span class="n">minLamp</span> <span class="o">=</span> <span class="n">it</span><span class="o">.</span><span class="na">next</span><span class="o">();</span>
+        <span class="k">while</span> <span class="o">(</span><span class="n">it</span><span class="o">.</span><span class="na">hasNext</span><span class="o">())</span> <span class="o">{</span>
+            <span class="nc">Lamp</span> <span class="n">l</span> <span class="o">=</span> <span class="n">it</span><span class="o">.</span><span class="na">next</span><span class="o">();</span>
+            <span class="k">if</span> <span class="o">(</span><span class="n">l</span><span class="o">.</span><span class="na">getPowerConsumption</span><span class="o">()</span> <span class="o">&lt;</span> <span class="n">minLamp</span><span class="o">.</span><span class="na">getPowerConsumption</span><span class="o">())</span> <span class="o">{</span>
+                <span class="n">minLamp</span> <span class="o">=</span> <span class="n">l</span><span class="o">;</span>
+            <span class="o">}</span>
+        <span class="o">}</span>
+        <span class="k">return</span> <span class="n">minLamp</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_for_each_anweisung">1.3. <code>for</code>-each-Anweisung</h3>
+<div class="paragraph">
+<p>Iteratoren kannst Du wie gezeigt direkt benutzen.
+Die <code>iterator()</code>-Methode eines Sammlungsobjekts liefert immer wieder ein neues <code>Iterator</code>-Objekt.
+Jeder <code>Iterator</code> liefert dann mit der Methode <code>next()</code> schrittweise die einzelnen Elemente.</p>
+</div>
+<div class="paragraph">
+<p>Diese Möglichkeit ist vor allem dann interessant, wenn Dein Programm genaue Kontrolle darüber braucht, wann jeweils das nächste Element verarbeitet werden muss oder wann es keine weiteren Elemente mehr benötigt.</p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Wird aber nur eine einfache Iteration über <em>alle</em> Elemente einer Sammlung benötigt, kannst Du anstelle der <code>while</code>-Anweisung auch eine spezielle Form der <code>for</code>-Anweisung verwenden, die auch als <em>for-each-Anweisung</em> bezeichnet wird.
+Die versteckt einfach den aber trotzdem vorhandenen <code>Iterator</code> und die Operationen darauf.</p>
+</div>
+<div class="paragraph">
+<p>Anstelle von:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">var</span> <span class="n">it</span> <span class="o">=</span> <span class="n">collection</span><span class="o">.</span><span class="na">iterator</span><span class="o">();</span>  <span class="c1">// instead of `it` some anonymous name is used</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">it</span><span class="o">.</span><span class="na">hasNext</span><span class="o">())</span> <span class="o">{</span>
+    <span class="kt">var</span> <span class="n">x</span> <span class="o">=</span> <span class="n">it</span><span class="o">.</span><span class="na">next</span><span class="o">();</span>
+    <span class="c1">// do something with `x`</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>schreibst Du dann:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">for</span> <span class="o">(</span><span class="kt">var</span> <span class="n">x</span> <span class="o">:</span> <span class="n">collection</span><span class="o">)</span> <span class="o">{</span>
+    <span class="c1">// do something with `x`</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Tatsächlich passiert im Hintergrund genau das, was das obere Programm mit der <code>while</code>-Anweisung zeigt, denn der Compiler übersetzt die <code>for-each</code>-Anweisung intern in diese Form.
+Das wird nachher noch wichtig werden.</p>
+</div>
+<div class="paragraph">
+<p>Die Programmiersprache ist an dieser Stelle quasi erweiterbar: Objekte irgendwelcher Sammlungsklassen, die einen <code>Iterator</code> bereitstellen, können mit der <code>for-each</code>-Anweisung verwendet werden.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Die Methode <code>getActualPowerConsumption</code> in <code>Room</code> lässt sich so verkürzen zu:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">double</span> <span class="nf">getActualPowerConsumption</span><span class="o">()</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">p</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">for</span> <span class="o">(</span><span class="nc">Lamp</span> <span class="n">l</span> <span class="o">:</span> <span class="n">lamps</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">l</span><span class="o">.</span><span class="na">isOn</span><span class="o">())</span> <span class="o">{</span>
+            <span class="n">p</span> <span class="o">+=</span> <span class="n">l</span><span class="o">.</span><span class="na">getPowerConsumption</span><span class="o">()</span> <span class="o">*</span> <span class="n">l</span><span class="o">.</span><span class="na">getBrightness</span><span class="o">();</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">p</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Wie schon bei den dreiteiligen <code>for</code>-Anweisungen wie <code>for&nbsp;(int&nbsp;i&nbsp;=&nbsp;0;&nbsp;i&nbsp;&lt;&nbsp;n;&nbsp;i++)</code> gilt auch für die <em>for-each-Anweisung</em>, dass sie in Java keinerlei technischen Vor- oder Nachteil gegenüber dem ausformulierten gleichwertigen Programm mit <code>while</code> hat.
+Der Java-Compiler generiert jeweils identischen Byte-Code.
+Du kannst Dich also ohne Rücksicht auf Performance-Überlegungen für die Schreibweise entscheiden, die Deinem Lösungsansatz entspricht.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Die <em>for-each-Anweisung</em> lässt sich auch zusammen mit Arrays verwenden.
+Dabei ist dann ebenfalls<br>
+<code>for&nbsp;(var&nbsp;x&nbsp;:&nbsp;arr)&nbsp;{&nbsp;&#8230;&#8203;&nbsp;}</code> eine Kurzfassung für<br>
+<code>for&nbsp;(int&nbsp;i&nbsp;=&nbsp;0;&nbsp;i&nbsp;&lt;&nbsp;arr.length;&nbsp;i++)&nbsp;{&nbsp;var&nbsp;x&nbsp;=&nbsp;arr[i];&nbsp;&#8230;&#8203;&nbsp;}</code>.<br>
+Auch hier ist der erzeugte Byte-Code in beiden Varianten praktisch identisch, wobei allerdings die Indexvariable einen versteckten Namen hat und deswegen für Dein Programm nicht sichtbar ist.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Syntactic Sugar</strong></p>
+</div>
+<div class="paragraph">
+<p>Derartige Sprachkonstrukte, die es ermöglichen, ein häufig benötigtes Muster auf eine kürzere Art zu notieren, ohne dass sich deswegen etwas am ausgeführten Programm verändert, nennt man <em>Syntactic Sugar</em>.
+(Syntax-Elemente, die das Programmieren etwas versüssen sollen.) Meist sind sie durch eine Übersetzung in ein gleichwertiges ausführlicheres Programm definiert, so wie die verschiedenen Varianten der <code>for</code>-Anweisungen in der Sprache Java.</p>
+</div>
+<div class="paragraph">
+<p>Würde es diese Anweisungen in der Sprache nicht geben, wäre Java immer noch genauso mächtig, was die formulierbaren Programme angeht. <em>Syntactic Sugar</em> kann aber helfen, den Lösungsansatz direkter und kompakter zu beschreiben.
+Umgekehrt sollte man darauf verzichten, wenn das Programm Elemente der ausführlichen Form braucht, um zu funktionieren.</p>
+</div>
+<div class="paragraph">
+<p>Es ist also <em>keine</em> gute Idee, auch wenn man es oft sieht, zu schreiben:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span><span class="o">[]</span> <span class="n">arr</span> <span class="o">=</span> <span class="o">...;</span>
+<span class="kt">int</span> <span class="n">value</span> <span class="o">=</span> <span class="o">...;</span>
+<span class="o">...</span>
+<span class="kt">int</span> <span class="n">index</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">var</span> <span class="n">x</span> <span class="o">:</span> <span class="n">arr</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">==</span> <span class="n">value</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">break</span><span class="o">;</span>  <span class="c1">// bad style anyway</span>
+    <span class="o">}</span>
+    <span class="n">index</span><span class="o">++;</span>
+<span class="o">}</span>
+<span class="c1">// do something with index</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Dieses Programm berechnet die Indexvariable zweimal parallel: Einmal explizit programmiert und einmal versteckt in der <em>for-each-Anweisung</em>.
+Es macht daher mehr Rechenschritte als das gleichwertige explizit formulierte Programm:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span><span class="o">[]</span> <span class="n">arr</span> <span class="o">=</span> <span class="o">...;</span>
+<span class="kt">int</span> <span class="n">value</span> <span class="o">=</span> <span class="o">...;</span>
+<span class="o">...</span>
+<span class="kt">int</span> <span class="n">index</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">index</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="o">.</span><span class="na">length</span> <span class="o">&amp;&amp;</span> <span class="n">arr</span><span class="o">[</span><span class="n">index</span><span class="o">]</span> <span class="o">!=</span> <span class="n">value</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">index</span><span class="o">++;</span>
+<span class="o">}</span>
+<span class="c1">// do something with index</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_konfliktpotenzial_lesen_und_ändern">2. Konfliktpotenzial: Lesen und Ändern</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_concurrentmodificationexception">2.1. ConcurrentModificationException</h3>
+<div class="paragraph">
+<p>Wie könntest Du ein Programm schreiben, das aus einer Collection <code>numbers</code> mit ganzen Zahlen all jene entfernt, die durch 2 teilbar sind?</p>
+</div>
+<div class="paragraph">
+<p>Eine naheliegende Lösung wäre:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">for</span> <span class="o">(</span><span class="nc">Integer</span> <span class="n">x</span> <span class="o">:</span> <span class="n">numbers</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">numbers</span><span class="o">.</span><span class="na">remove</span><span class="o">(</span><span class="n">x</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Was passiert?</p>
+</div>
+<div class="paragraph">
+<p>Um genauer zu verstehen, worin das Problem liegt, schau Dir die <em>ausführlich geschriebene</em> Version dieses Programms an:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">var</span> <span class="n">it</span> <span class="o">=</span> <span class="n">numbers</span><span class="o">.</span><span class="na">iterator</span><span class="o">();</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">it</span><span class="o">.</span><span class="na">hasNext</span><span class="o">())</span> <span class="o">{</span>
+    <span class="nc">Integer</span> <span class="n">x</span> <span class="o">=</span> <span class="n">it</span><span class="o">.</span><span class="na">next</span><span class="o">();</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">numbers</span><span class="o">.</span><span class="na">remove</span><span class="o">(</span><span class="n">x</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div id="iterator_remove_failure" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/iterator_remove_failure.png" alt="iterator remove failure" width="60%">
+</div>
+<div class="title">Abbildung 4. <strong><code>Iterator</code> auf <code>ArrayList</code>, die blauen Pfeile zeigen die Wirkung des <code>remove</code>-Aufrufs mit dem Element 4</strong></div>
+</div>
+<div class="paragraph">
+<p><a href="#iterator_remove_failure">Abbildung 4</a> zeigt, was im Speicher passiert, wenn man das Programm mit einer Liste ausführt, welche die Zahlen [1,&nbsp;3,&nbsp;4,&nbsp;6,&nbsp;5,&nbsp;9] enthält.</p>
+</div>
+<div class="paragraph">
+<p>Die erste gerade Zahl ist die 4 an Indexposition 2. Wird die aus der Liste per Aufruf von <code>remove</code> entfernt, rutschen alle Elemente dahinter um einen Platz nach vorne.
+Die 6 von Platz 3 landet dabei auf Platz 2 und die 5 von Platz 4 auf Platz 3.</p>
+</div>
+<div class="paragraph">
+<p>Würde der Iterator diese Veränderung nicht bemerken, gäbe der nächste Aufruf von <code>next()</code> das Element 5 zurück.
+Die (gerade) 6 wird einfach ausgelassen (und deswegen auch nicht aus der Liste entfernt).</p>
+</div>
+<div class="paragraph">
+<p>Durch die Veränderung der Liste wird die Klasseninvariante des Iterators zerstört.
+Dessen Variable <code>nextIndex</code> bezeichnet nicht mehr das nächste zurückzugebende Element, sondern das übernächste.</p>
+</div>
+<div class="paragraph">
+<p>Abhilfe wäre möglich, wenn die Liste alle auf ihr aktiven Iteratoren über den Aufruf der <code>remove</code>-Operation informieren würde.
+Das würde voraussetzen, dass die Liste alle aktiven Iteratoren "kennt", was aber nicht der Fall ist.</p>
+</div>
+<div class="paragraph">
+<p>Grundsätzlich ist nicht garantiert, dass ein Iterator weiterhin korrekt funktionieren wird, nachdem die zugrundeliegende Collection verändert wurde.
+In den meisten Fällen wird ein Iterator solche Veränderungen seit dem letzten Iterator-Aufruf bemerken und daraufhin den Betrieb einstellen.
+Das wird dann durch eine <code>ConcurrentModificationException</code> signalisiert.
+Die Aussage davon: Zwischen zwei Aufrufen des Iterators wurde seine Grundlage, die Datenstruktur, <em>über die er iteriert</em>, verändert.</p>
+</div>
+<div class="paragraph">
+<p>Die <code>ArrayList</code> aus dem Beispiel wirft diese Exception tatsächlich schon beim nächsten Aufruf von <code>next()</code>.
+Verlass Dich aber nicht darauf, dass der Fehler immer so auffällt:
+Wird z.B. aus der Liste [1,&nbsp;3,&nbsp;4,&nbsp;6] die 4 entfernt, liefert <code>hasNext()</code> gleich danach <code>false</code>.
+Die Schleife endet dann ohne Exception und die 6 bleibt einfach in der Liste.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_remove_methode_im_iterator">2.2. Remove-Methode im Iterator</h3>
+<div class="paragraph">
+<p>Lässt sich also die Aufgabe, alle geraden Zahlen aus einer Sammlung zu entfernen gar nicht mit einem Iterator lösen?</p>
+</div>
+<div class="paragraph">
+<p>Um solche Abläufe doch programmieren zu können, hat man den <code>Iterator</code>-Objekten eine eigene Methode <code>remove()</code> hinzugefügt.
+Damit kann man jeweils genau das zuletzt mit <code>next()</code> bezogene Element aus der Sammlung entfernen, über die dieser Iterator gerade läuft.</p>
+</div>
+<div class="paragraph">
+<p>Falls es gleichzeitig auch noch andere Iteratoren auf derselben Collection gibt: Die haben Pech und merken wieder nur, dass der Inhalt der Collection verändert wurde und hören auf zu funktionieren.</p>
+</div>
+<div class="paragraph">
+<p>Die oben gestellte Aufgabe lässt sich so aber lösen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Iterator</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span> <span class="n">it</span> <span class="o">=</span> <span class="n">numbers</span><span class="o">.</span><span class="na">iterator</span><span class="o">();</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">it</span><span class="o">.</span><span class="na">hasNext</span><span class="o">())</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">it</span><span class="o">.</span><span class="na">next</span><span class="o">()</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">it</span><span class="o">.</span><span class="na">remove</span><span class="o">();</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Beachte, dass sich die Funktionsweise von <code>remove</code> eindeutig auf den vorangegangenen Aufruf von <code>next</code> bezieht (Aufrufe von <code>hasNext</code> dazwischen sind erlaubt).
+Du darfst also <code>remove</code> nicht aufrufen, bevor überhaupt einmal <code>next</code> aufgerufen wurde.
+Genauso ist es nicht erlaubt, zweimal hintereinander <code>remove</code> aufzurufen, ohne einen Aufruf von <code>next</code> dazwischen. <a href="#iterator_remove_states">Abbildung 5</a> zeigt das in einem Zustandsdiagramm.</p>
+</div>
+<div id="iterator_remove_states" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/iterator_remove_states.png" alt="iterator remove states" width="40%">
+</div>
+<div class="title">Abbildung 5. <strong>Zustandsdiagramm: Wann darf <code>remove</code> auf einem Iterator aufgerufen werden?</strong></div>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Die hier beschriebenen <code>Iterator</code>-Methoden gibt es sowohl für Mengen als auch für Listen.
+Iteratoren auf Listen (vom Typ <code>ListIterator</code>) können jedoch noch mehr.
+Unter anderem kann man sie nicht nur vorwärts bewegen, sondern auch rückwärts.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="linked-list">3. Linked List</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Listen kann man auf verschiedene Arten im Speicher ablegen.
+Ausser Arrays als Basis zu verwenden, kann man auch einzelne Knoten zu einer <em>verlinkten Liste</em> zusammenhängen. <a href="#simply_linked_list">Abbildung 6</a> zeigt ein Beispiel für so eine Liste mit 6 Elementen sowie einem Iterator, der bereits die ersten beiden Elemente der Liste zurückgegeben hat.</p>
+</div>
+<div id="simply_linked_list" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/simply_linked_list.png" alt="simply linked list">
+</div>
+<div class="title">Abbildung 6. <strong>Verkettete Liste mit sechs Elementen und einem Iterator</strong></div>
+</div>
+<div class="paragraph">
+<p>Eine solche Liste findet sich ebenfalls im <em>Java Collection Framework</em> als <code>LinkedList</code>.
+Tatsächlich sind dort die Knoten in beiden Richtungen miteinander verlinkt, wie das <a href="#double_linked_list">Abbildung 7</a> andeutet.</p>
+</div>
+<div id="double_linked_list" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/double_linked_list.png" alt="double linked list" width="80%">
+</div>
+<div class="title">Abbildung 7. <strong>Struktur einer doppelt verketteten Liste</strong></div>
+</div>
+<div class="paragraph">
+<p><em>Linked Lists</em> lassen sich genauso benutzen wie Listen auf Array-Basis.
+In beiden Fällen haben die enthaltenen Elemente eine erkennbare und beeinflussbare Reihenfolge und es kann per Index auf die Plätze zugegriffen werden.</p>
+</div>
+<div class="paragraph">
+<p>Allerdings gibt es Unterschiede im Laufzeitverhalten.
+Überlege, wie Du die einzelnen Operationen implementieren würdest und ergänze die nachfolgende Tabelle.</p>
+</div>
+<div class="openblock lib-box">
+<div class="content">
+<div class="paragraph">
+<p>Für die Beispiele setze jeweils frisch folgende Liste <code>lst</code> voraus mit den Werten [1, 2, 3, 2].</p>
+</div>
+<table id="tab_listoperations" class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 12.5%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Methode</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Beschreibung</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Beispiel &#8594; lst wird zu …</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Laufzeit</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>E&nbsp;get(int&nbsp;index)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lies das Element an der Stelle <code>index</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.get(2)</code> &#8594; <code>3</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>E&nbsp;set(int&nbsp;index,&nbsp;E&nbsp;element)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ersetze Element an Position <code>index</code>. Gibt das bisherige Element zurück.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.set(2,&nbsp;0)</code> &#8594; <code>3</code><br>
+lst &#8594; [1, 2, 0, 2]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean&nbsp;add(E&nbsp;element)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hänge <code>element</code> am Ende der Liste an.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.add(0)</code> &#8594; <code>true</code><br>
+lst &#8594; [1, 2, 3, 2, 0]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void&nbsp;add(int&nbsp;index,&nbsp;E&nbsp;element)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Füge <code>element</code> an Position <code>index</code> der Liste hinzu. Verschiebe die Elemente dahinter entsprechend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.add(1,&nbsp;9)</code><br>
+lst &#8594; [1, 9, 2, 3, 2]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>E&nbsp;remove(int&nbsp;index)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entferne das Element an der Stelle <code>index</code> aus der Liste und gib es zurück. Verschiebe die Elemente dahinter entsprechend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.remove(1)</code> &#8594; <code>2</code><br>
+lst &#8594; [1, 3, 2]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean&nbsp;remove(Object&nbsp;o)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entferne das erste Element gleich <code>o</code> aus der Liste. Verschiebe die Elemente dahinter entsprechend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.remove(
+&nbsp;&nbsp;Integer.valueOf(1)
+ )</code> &#8594; <code>true</code><br>
+lst &#8594; [2, 3, 2]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean&nbsp;contains(Object&nbsp;o)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prüft, ob <code>o</code> in der Liste enthalten ist.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.contains(2)</code> &#8594; <code>true</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int&nbsp;indexOf(Object&nbsp;o)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sucht ersten Index, an dem <code>o</code> in der Liste enthalten ist.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.indexOf(2)</code> &#8594; <code>1</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int&nbsp;size()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anzahl aktuell in der Liste enthaltener Elemente.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.size()</code> &#8594; <code>4</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean&nbsp;isEmpty()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Testet, ob die Liste keine Elemente enthält.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.isEmpty()</code> &#8594; <code>false</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void&nbsp;clear()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entfernt sämtliche Elemente aus der Liste.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.clear()</code><br>
+lst &#8594; [ ]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p><code>get(index)</code>, <code>set(index, element)</code>: \(O(n)\)<br>
+<code>add(element)</code>, <code>add(0, element)</code>, <code>remove(0)</code>: \(O(1)\)<br>
+<code>add(index, element)</code>, <code>remove(index)</code>, <code>remove(o)</code>, <code>contains(o)</code>, <code>indexOf(o)</code>: \(O(n)\)<br>
+<code>size()</code>, <code>isEmpty()</code>, <code>clear()</code>: \(O(1)\)</p>
+</div>
+<div class="paragraph">
+<p>Bei <code>clear()</code> wäre konzeptionell \(O(1)\) möglich, indem einfach <code>first</code> und <code>last</code> auf <code>null</code> gesetzt werden.
+Die Implementierung im <em>Java Collection Framework</em> hängt aber alle Knoten einzeln ab und braucht deshalb \(O(n)\).</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="paragraph">
+<p>Die üblichen Index-basierten Listen-Operationen brauchen mit einer <code>LinkedList</code> eher mehr Zeit als mit einer <code>ArrayList</code>, weil der sehr schnelle Speicherzugriff anhand des Index nicht mehr möglich ist.
+Stattdessen müssen die Elemente "abgezählt" werden, was im Allgemeinen in \(O(n)\) fällt.</p>
+</div>
+<div class="paragraph">
+<p>Andererseits sind die Manipulationen der Datenstruktur beim Einfügen oder Entfernen eines Elements mit \(O(1)\) möglich, sobald die betreffende Stelle in der Liste gefunden ist, denn im Gegensatz zur <code>ArrayList</code> müssen dabei keine Elemente verschoben werden.
+Dies gilt nicht nur für Einfügen und Entfernen am Ende der Liste, wie bei der <code>ArrayList</code>, sondern auch am Anfang (Index 0).</p>
+</div>
+<div class="paragraph">
+<p>Ausserdem kann ein <code>Iterator</code> das zuletzt zurückgegebene Element in \(O(1)\) Zeit entfernen.
+Die <code>remove</code>-Operation des Iterators ist also auf einer <code>LinkedList</code> schneller als auf einer <code>ArrayList</code>.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Was bedeutet das für die Gesamtlaufzeit des Programms, das mit einem Iterator aus einer Liste alle geraden Zahlen entfernt im Vergleich zwischen <code>ArrayList</code> und <code>LinkedList</code>?</p>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Bei einer <code>ArrayList</code> müssen bei jedem <code>remove</code> des Iterators alle Elemente dahinter um einen Platz verschoben werden.
+Das braucht \(O(n)\) pro entferntem Element.
+Sind viele der \(n\) Zahlen gerade, ergibt das insgesamt \(O(n^2)\).</p>
+</div>
+<div class="paragraph">
+<p>Bei einer <code>LinkedList</code> braucht jedes <code>remove</code> des Iterators nur \(O(1)\).
+Zusammen mit dem einmaligen Durchlauf über alle Elemente ergibt das insgesamt \(O(n)\).</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_wann_welchen_collection_typ_verwenden">4. Wann welchen Collection-Typ verwenden?</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_zusammenfassende_übersicht">4.1. Zusammenfassende Übersicht</h3>
+<div class="paragraph">
+<p>Eine grundsätzliche Entscheidung ist, ob Dein Datenmodell einer Liste oder einer Menge entspricht.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p><strong>Mengen</strong> können jedes Element nur einmal enthalten und kennen keine Anordnung bzw.
+Reihenfolge von Elementen.
+Wenn das für Deine Aufgabe genügt oder die Garantie, dass mehrfach eingefügte Elemente nur einmal enthalten sind, sogar Vorteile bietet, solltest Du Dich für eine Menge entscheiden.
+Diese Datenstrukturen sind auf schnelles Finden von Elementen optimiert.
+Die Operationen <code>add</code>, <code>remove</code> und <code>contains</code> laufen in <code>HashSet</code> im Mittel in \(O(1)\) Zeit ab.</p>
+</div>
+<div class="paragraph">
+<p><strong>Bags</strong> sind ähnlich wie Mengen.
+Sie enthalten Elemente ohne Anordnung bzw.
+Reihenfolge.
+Jedoch können Elemente mehr als einmal vorhanden sein.
+Die Anzahl, wie oft ein Element in einem Bag enthalten ist, nennt man auch "Multiplizität".
+Dafür verwendest Du am besten eine <code>HashMap</code>.
+Die einzelnen Elemente verwendest Du als Schlüssel (key) und speicherst dazu als Werte (value) die jeweilige Anzahl der Elemente.</p>
+</div>
+<div class="paragraph">
+<p><strong>Listen</strong> brauchst Du, wenn Deine Aufgabe eine definierte Reihenfolge oder Positionsangaben von Elementen voraussetzt.
+Dafür muss die Datenstruktur mehr Information speichern als für eine Menge.</p>
+</div>
+<div class="paragraph">
+<p><strong>Array-basierte Listen</strong> sind für die meisten Zwecke gut geeignet.
+Zugriffe über Index sind schnell \(O(1)\).
+Einfügen und Entfernen am Ende der Liste ebenfalls.
+Die Datenstruktur ist leichtgewichtig und der gelegentliche Aufwand für das Umkopieren in ein neues Array wird amortisiert.</p>
+</div>
+<div class="paragraph">
+<p><strong>Verlinkte Listen</strong> können Elemente einfügen oder entfernen ohne alle anderen Elemente im Speicher zu verschieben.
+Müssen oft Elemente am Anfang oder – während eines Durchlaufs mit einem Iterator – mitten in der Liste eingefügt oder entfernt werden, solltest Du eine <code>LinkedList</code> verwenden.
+Allerdings sind damit die Index-Zugriffe (<code>get</code>, <code>set</code>) teurer (\(O(n)\)) als bei <code>ArrayList</code> (ausser an Anfang oder Ende der Liste).</p>
+</div>
+<div class="paragraph">
+<p>Der <strong>Trade-Off</strong> zwischen <code>ArrayList</code> und <code>LinkedList</code> ist nicht immer offensichtlich.
+Auch hier spielt allerdings der Effekt eine Rolle, dass die asymptotische Komplexitätsklasse von einzelnen Operationen nur etwas für lange Listen, also eine grosse Anzahl von Elementen, aussagt.
+Für Listen mit nur wenigen Elementen ist eine <code>ArrayList</code> praktisch immer schnell genug und spart den Aufwand für die Organisation der Listen-Knoten-Objekte.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_das_josephus_problem">4.2. Das Josephus-Problem</h3>
+<div class="paragraph">
+<p>Nach <a href="https://de.wikipedia.org/wiki/Flavius_Josephus" target="_blank" rel="noopener">Flavius Josephus</a> wurde folgende Aufgabe als <a href="https://de.wikipedia.org/wiki/Josephus-Problem" target="_blank" rel="noopener">Josephus-Problem</a> benannt:</p>
+</div>
+<div class="paragraph">
+<p>Stelle Dir aufsteigend in einem Ring angeordnete Zahlen \(1\) bis \(n\) vor.
+Nach \(n\) folgt wieder die \(1\).
+Für eine feste Schrittweite \(k\) wird nun jede \(k\)-te Zahl entfernt.
+D.h., es werden immer \(k-1\) Zahlen übersprungen, und dann wieder eine gestrichen.</p>
+</div>
+<div id="josephus_problem_12_3" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/josephus_problem_12_3.png" alt="josephus problem 12 3" width="60%">
+</div>
+<div class="title">Abbildung 8. <strong>Josephus-Problem für \(n=12\) und \(k=3\). Links erste "Runde", restlicher Ablauf rechts.</strong></div>
+</div>
+<div class="paragraph">
+<p>Da die Zahlen ringförmig angeordnet sind, wird, bei der letzten Zahl angekommen, vom Anfang weg weitergezählt. <a href="#josephus_problem_12_3">Abbildung 8</a> zeigt diesen Ablauf für \(n=12\) Werte mit Schrittweite \(k=3\), bis nur noch die beiden Elemente \(5\) und \(10\) übrig bleiben.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Programmiere zum Vergleich je mit <code>ArrayList</code> und <code>LinkedList</code> eine Simulation, die das <em>Josephus-Problem</em> löst.
+Nutze die verschiedenen Zugriffsmöglichkeiten auf die Listen geeignet aus.</p>
+</div>
+<div class="paragraph">
+<p>Teste mit den Zahlen \(1\) bis (einschliesslich) \(41\) und Schrittweite \(k=3\).
+Lasse die Simulation laufen, bis nur noch 2 Zahlen übrig sind.
+Wenn Du keinen Fehler gemacht hast, sollten das \(16\) und \(31\) sein.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie beurteilst Du die Laufzeit dieser beiden Varianten?</p>
+</li>
+<li>
+<p>Schätze die asymptotische Komplexität der beiden Varianten ab.</p>
+</li>
+<li>
+<p>Teste beide Varianten mit \(1'000'000\) anstelle von \(41\) Elementen.
+Das Ergebnis sollten jetzt die Zahlen \(265'157\)
+und \(637'798\) sein.
+Was stellst Du fest?</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Bei der <code>ArrayList</code> lässt sich die Position der nächsten zu entfernenden Zahl direkt als Index berechnen.
+Bei der <code>LinkedList</code> läuft dagegen ein Iterator im Kreis und entfernt jedes \(k\)-te Element.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span> <span class="nf">josephusWithArrayList</span><span class="o">(</span><span class="kt">int</span> <span class="n">n</span><span class="o">,</span> <span class="kt">int</span> <span class="n">k</span><span class="o">)</span> <span class="o">{</span>
+    <span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span> <span class="n">list</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;();</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="kt">int</span> <span class="n">pos</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">list</span><span class="o">.</span><span class="na">size</span><span class="o">()</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="o">(</span><span class="n">pos</span> <span class="o">+</span> <span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="o">)</span> <span class="o">%</span> <span class="n">list</span><span class="o">.</span><span class="na">size</span><span class="o">();</span>
+        <span class="n">list</span><span class="o">.</span><span class="na">remove</span><span class="o">(</span><span class="n">pos</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">list</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="nc">LinkedList</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span> <span class="nf">josephusWithLinkedList</span><span class="o">(</span><span class="kt">int</span> <span class="n">n</span><span class="o">,</span> <span class="kt">int</span> <span class="n">k</span><span class="o">)</span> <span class="o">{</span>
+    <span class="nc">LinkedList</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span> <span class="n">list</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">LinkedList</span><span class="o">&lt;&gt;();</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="kt">var</span> <span class="n">it</span> <span class="o">=</span> <span class="n">list</span><span class="o">.</span><span class="na">iterator</span><span class="o">();</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">list</span><span class="o">.</span><span class="na">size</span><span class="o">()</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">k</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+            <span class="k">if</span> <span class="o">(!</span><span class="n">it</span><span class="o">.</span><span class="na">hasNext</span><span class="o">())</span> <span class="o">{</span>
+                <span class="n">it</span> <span class="o">=</span> <span class="n">list</span><span class="o">.</span><span class="na">iterator</span><span class="o">();</span>  <span class="c1">// end of ring reached: start again</span>
+            <span class="o">}</span>
+            <span class="n">it</span><span class="o">.</span><span class="na">next</span><span class="o">();</span>
+        <span class="o">}</span>
+        <span class="n">it</span><span class="o">.</span><span class="na">remove</span><span class="o">();</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">list</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Mit \(41\) Zahlen sind beide Varianten praktisch sofort fertig.</p>
+</li>
+<li>
+<p>Die <code>ArrayList</code>-Variante entfernt \(n-2\) Elemente mit je bis zu \(O(n)\) Verschiebeaufwand, insgesamt also \(O(n^2)\).
+Die <code>LinkedList</code>-Variante macht pro entferntem Element \(k\) Iterator-Schritte und ein <code>remove</code> in \(O(1)\), insgesamt also \(O(k \cdot n)\), d.h. \(O(n)\) für festes \(k\).</p>
+</li>
+<li>
+<p>Mit \(1'000'000\) Zahlen wird der Unterschied deutlich: Die <code>LinkedList</code>-Variante braucht Sekundenbruchteile, die <code>ArrayList</code>-Variante dagegen deutlich länger (auf einem typischen Laptop eher Dutzende Sekunden).</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

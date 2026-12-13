@@ -1,0 +1,656 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Woche 3: Objekte &amp; Klassen - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Woche 3: Objekte &amp; Klassen">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w03-objekte-klassen/">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w03-objekte-klassen/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    
+</head>
+
+<body class="layout--single wide" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/" class="active">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Woche 3: Objekte &amp; Klassen">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w03-objekte-klassen/" itemprop="url">Woche 3: Objekte &amp; Klassen
+</a>
+          </h1>
+          
+    <a href="index.pdf"
+       class="pdf-download" download="Woche 3 - Objekte &amp; Klassen.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+        <div>
+          <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://en.wikipedia.org/wiki/Algorithms_%2B_Data_Structures_%3D_Programs">Programme bestehen aus Algorithmen und Daten</a>. In den letzten beiden Wochen ging es hauptsächlich um Algorithmen, in den nächsten beiden fokussieren wir auf die Daten. Als Erstes lernst Du, wie Du <em>Objekte</em> verwenden kannst, um Daten und dazugehörige Operationen zu strukturieren. In Java werden Objekte immer durch <em>Klassen</em> erstellt, also musst Du erstmal wissen, wie Du eigene Klassen definierst und verwendest. Du wirst sehen, dass Du mit dieser <em>objektorientierten Programmierung</em> (OOP) viele Probleme auf eine natürliche Weise lösen kannst.</p>
+</div>
+<div class="paragraph">
+<p>Diese Woche dient als Einführung in OOP; wenn Du Dich in Java bereits gut damit auskennst, kannst Du direkt zu den <a href="vertiefungsaufgaben.html">Vertiefungsaufgaben</a> springen. Und wenn Dir diese ebenfalls zu einfach sind, gibt es noch eine witzige <a href="challenge-aufgaben.html">Challenge-Aufgabe</a>. Nächste Woche kommen dann fortgeschrittene Konzepte wie <em>Komposition</em>, <em>Aliasing</em> und <em>uuKlasseninvarianten</em>, bei denen Du sicherlich wieder etwas Neues lernst.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_lernziele">Lernziele</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Nachdem Du das <a href="lernprogramm.html">Lernprogramm</a>, die <a href="basisaufgaben.html">Basisaufgaben</a> und die <a href="vertiefungsaufgaben.html">Vertiefungsaufgaben</a> dieser Woche bearbeitet hast, solltest Du &#8230;&#8203;</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>&#8230;&#8203; verstehen und erläutern können, was <em>Objekte</em> auszeichnet in der echten Welt wie in Software.</p>
+</li>
+<li>
+<p>&#8230;&#8203; Eigenschaften und Operationen von konkreten Objekten sowie die Beziehungen untereinander mit einfachen Diagrammen darstellen und kommunizieren.</p>
+</li>
+<li>
+<p>&#8230;&#8203; einfache Anwendungsfälle wo sinnvoll mit Objekten modellieren.</p>
+</li>
+<li>
+<p>&#8230;&#8203; zwischen <em>Objekten</em> und <em>Klassen</em> klar unterscheiden.</p>
+</li>
+<li>
+<p>&#8230;&#8203; <em>Klassen</em> samt <em>Attributen</em>, <em>Methoden</em> und <em>Konstruktoren</em> in der Programmiersprache Java lesen und selbst programmieren können.</p>
+</li>
+<li>
+<p>&#8230;&#8203; <em>Overloading</em> in der Programmiersprache Java verstehen und anwenden können.</p>
+</li>
+<li>
+<p>&#8230;&#8203; den Unterschied verstehen zwischen Methoden und Attributen, die zu Objekten gehören und solchen, die zu Klassen gehören.</p>
+</li>
+<li>
+<p>&#8230;&#8203; Objekte sinnvoll einsetzen, um in Programmen inhaltlich zusammengehörige Daten zu gruppieren.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_plan_für_den_gruppenanlass">Plan für den Gruppenanlass</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Quiz zum Inhalt des Lernprogramms und Restklärungen</p>
+</li>
+<li>
+<p>Kurze Rekapitulation zur <a href="../w02-dekomposition_und_invarianten/vertiefungsaufgaben.html#merge-methode">Merge-Methode aus Woche 2</a></p>
+</li>
+<li>
+<p>Individuelles Arbeiten an <a href="basisaufgaben.html">Basisaufgaben</a> und <a href="vertiefungsaufgaben.html">Vertiefungsaufgaben</a></p>
+</li>
+<li>
+<p>Gemeinsame Diskussion von Lösungsansätzen zur <a href="vertiefungsaufgaben.html#_von_prozedural_zu_objektorientiert">Vertiefungsaufgabe 1 "Von prozedural zu objektorientiert"</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_zusätzliches_material">Zusätzliches Material</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://classrooms.autofeedback.apps.hsi.fhnw.ch/assignments/34edd8ba-1163-4827-9c5b-b8512132a961/accept" target="_blank" rel="noopener">Java-Projekt <em>Objects and Classes</em> auf GitLab</a></p>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

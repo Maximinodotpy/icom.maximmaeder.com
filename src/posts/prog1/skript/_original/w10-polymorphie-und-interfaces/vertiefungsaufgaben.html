@@ -1,0 +1,1012 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Vertiefungsaufgaben - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Vertiefungsaufgaben">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w10-polymorphie-und-interfaces/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w10-polymorphie-und-interfaces/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/" class="active">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/vertiefungsaufgaben.html" class="active">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Vertiefungsaufgaben">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w10-polymorphie-und-interfaces/vertiefungsaufgaben.html" itemprop="url">Vertiefungsaufgaben
+</a>
+          </h1>
+          
+    <a href="vertiefungsaufgaben.pdf"
+       class="pdf-download" download="Vertiefungsaufgaben.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#swiss-map">1. Swiss Map</a></li><li><a href="#labyrinth">2. Labyrinth-Algorithmen implementieren</a></li><li><a href="#_schnittstelle_für_datenvisualisierung_entwerfen">3. Schnittstelle für Datenvisualisierung entwerfen</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="swiss-map">1. Swiss Map</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In dieser Aufgabe setzt Du die Maps-Applikation um, für welche Du im Lernprogramm bereits eine <a href="lernprogramm.html#maps-app-exercise">Schnittstelle entworfen</a> hast. Die GUI-Bibliothek schreibst Du allerdings nicht selbst und wirst deshalb eine vorgegebene Schnittstelle verwenden müssen, nicht Deine eigene.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/map.png" alt="map" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Als GUI-Bibliothek setzt Du jene ein, die schon in <a href="../w03-objekte-klassen/challenge-aufgaben.html#pong">verschiedenen</a> <a href="../w04-objekte-verbinden-kapseln/vertiefungsaufgaben.html#_smart_home">Aufgaben</a> <a href="../w04-objekte-verbinden-kapseln/challenge-aufgaben.html#asteroids">zum Zug</a> gekommen ist.
+Eine vollständige Schnittstellen-Dokumentation der GUI-Bibliothek findest Du unter <a href="https://gui.pages.fhnw.ch/gui/apidocs/" class="bare" target="_blank" rel="noopener">https://gui.pages.fhnw.ch/gui/apidocs/</a>.
+In diesen Programmen wurde eine einfache Schnittstelle verwendet, mit welcher die Applikation mittels einer Hauptschleife an einem zentralen Ort sämtliche User-Eingaben verarbeitet und alle Dinge gezeichnet hat.</p>
+</div>
+<div class="paragraph">
+<p>Die <code>Gui</code>-Bibliothek bietet jedoch noch eine zweite Schnittstelle im Package <code>ch.trick17.gui.component</code>, die es Dir erlaubt, einzelne GUI-Komponenten zu registrieren, welche sich selbstständig zeichnen und auf User-Eingaben reagieren. Dazu ist eine kleine Hierarchie von Interfaces vorgegeben:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/interfaces.svg" alt="interfaces" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Es gibt z. B. ein <code>Drawable</code>-Interface; eine Klasse, welche dieses Interface implementiert, muss eine <code>draw</code>-Methode haben, welche das entsprechende Objekt ins Fenster zeichnet. Die Interfaces <code>Clickable</code> und <code>Hoverable</code> erweitern beide das Interface <code>Interactive</code> und fügen weitere Methoden hinzu, welche aufgerufen werden, wenn man etwas mit der Maus macht. (Das <code>Component</code>-Interface enthält selber keine Methoden und dient nur als gemeinsamer Supertyp.)</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Führe das <code>SwissMapApp</code>-Programm im Package <code>….swissmap</code> einmal aus. Das Fenster bleibt leer, weil noch keine <code>Component</code>-Objekte hinzugefügt wurden. Erstelle in der <code>main</code>-Methode ein <code>SwissMap</code>-Objekt und füge es mittels <code>gui.addComponent(…)</code> hinzu. Jetzt sollte die Karte angezeigt werden. Du kannst das Fenster grösser und kleiner machen; die <code>draw</code>-Methode von <code>SwissMap</code> wird laufend aufgerufen und sorgt dafür, dass die Karte skaliert wird.</p>
+</li>
+<li>
+<p>Als Nächstes erweiterst Du die Klassen <code>City</code>, <code>Lake</code> und <code>Mountain</code> so, dass die entsprechenden Objekte auf der Karte angezeigt werden. Ändere die Klassen erst mal so ab, dass sie <code>Drawable</code> implementieren. Die <code>draw</code>-Methoden sollen das entsprechende Objekt auf das übergebene <code>Gui</code> zeichnen. Versuche, die Objekte wie oben dargestellt darzustellen.</p>
+<details>
+<summary class="title"><strong>Tipps</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Für Seen und Berge kannst Du die Bilder im «resources»-Ordner mit <code>drawImage(…)</code> verwenden (siehe als Beispiel die <code>draw</code>-Methode von <code>SwissMap</code>). Um ein Objekt an der richtigen Position darzustellen, verwendest Du die <code>toGuiX</code>- und <code>toGuiY</code>-Methoden des <code>Coordinate</code>-Objekts, das in jedem der Objekte als Attribut vorhanden ist. (Da das Kartenfenster skalierbar ist, haben die Methoden einen <code>Gui</code>-Parameter, damit die Fenstergrösse in die Umrechnung einfliesst.)</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Sorge anschliessend in der <code>main</code>-Methode dafür, dass die <code>City</code>-, <code>Lake</code>- und <code>Mountain</code>-Objekte als Komponenten zum <code>Gui</code> hinzugefügt werden. Starte das Programm und prüfe, dass alles richtig angezeigt wird.</p>
+</div>
+</li>
+<li>
+<p>Erweitere die drei Klassen so, dass man mit der Maus auf ein Objekt auf der Karte zeigen kann, um dessen Beschreibung anzuzeigen. Dazu muss zusätzlich <code>Hoverable</code> implementiert werden, mit den beiden Methoden <code>onMouseEnter</code> und <code>onMouseExit</code>, sowie der Methode <code>getInteractiveArea</code> aus dem Interface <code>Interactive</code>. Mit letzterer gibt eine Komponente ihren interaktiven Bereich mithilfe eines <code>Shape</code>-Objekts an (im Package <code>gui.component</code>). Wenn sich die Maus in diesen Bereich hinein oder aus dem Bereich hinausbewegt, wird <code>onMouseEnter</code> bzw. <code>onMouseExit</code> aufgerufen. Du kannst entweder selbst eine Klasse schreiben, welche <code>Shape</code> implementiert, oder die vordefinierte <code>Rectangle</code>-Klasse verwenden.</p>
+<details>
+<summary class="title"><strong>Tipps</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Implementiere <code>onMouseEnter</code> und -<code>Exit</code> so, dass sich die Objekte «merken», ob im Moment gerade darauf gezeigt wird, und verwende diese Information dann in <code>draw</code>, um die Beschreibung anzuzeigen oder nicht. In <code>onMouseEnter</code> oder -<code>Exit</code> kann man nicht direkt zeichnen!</p>
+</div>
+<div class="paragraph">
+<p>Du kannst auch das Aussehen der Objekte ändern, wenn man darauf zeigt.</p>
+</div>
+</div>
+</details>
+</li>
+<li>
+<p>Erstelle als Letztes eine neue Klasse <code>ModeButton</code>, welche nicht nur <code>Drawable</code> und <code>Hoverable</code>, sondern auch <code>Clickable</code> implementiert und als Knopf auf der Karte angezeigt wird. Wenn er geklickt wird, soll die Karte in den «Satelliten-Modus» wechseln, in welchem ein anderer Hintergrund angezeigt wird (und bei einem erneuten Klick wieder der originale).</p>
+<table class="tableblock frame-none grid-rows stripes-none fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/satellite-1.png" alt="satellite 1" width="400">
+</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/satellite-2.png" alt="satellite 2" width="400">
+</div>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary class="title"><strong>Tipps</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p><code>Clickable</code> deklariert die Methode <code>onLeftClick</code>. Implementiere sie so, dass sie <code>setSatelliteMode</code> auf dem <code>SwissMap</code>-Objekt aufruft. Dazu musst Du dem <code>ModeButton</code>-Konstruktor eine Referenz zum <code>SwissMap</code>-Objekt übergeben und sie als Attribut speichern. Beachte, dass <code>Clickable</code> auch <code>onRightClick</code> deklariert. Der Compiler zwingt Dich, diese Methode ebenfalls zu implementieren, aber Du kannst sie leer lassen.</p>
+</div>
+</div>
+</details>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="labyrinth">2. Labyrinth-Algorithmen implementieren</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In dieser Aufgabe entwirfst Du verschiedene Algorithmen, um in Labyrinthen ein Ziel zu finden. Du findest in der Vorlage für diese Woche im Package <code>….labyrinth</code> bereits ein vollständiges Programm <code>LabyrinthApp</code>, welches eine Figur in einem Labyrinth anzeigt. Stelle es Dir als eine Art Spiel mit mehreren Levels vor – ausser, dass Du nur ein einziges Mal ins Spiel eingreifen kannst: ganz am Anfang, wenn Du den Algorithmus angibst.</p>
+</div>
+<div class="imageblock text-center no-bg-in-dark">
+<div class="content">
+<img src="resources/labyrinth.webp" alt="labyrinth" width="350">
+</div>
+</div>
+<div class="paragraph">
+<p>Dasselbe Grundprogramm mit verschiedenen Algorithmen durchzuführen ist ein Paradebeispiel für Polymorphie. Entsprechend gibst Du Deine Navigations-Algorithmen an, indem Du mehrere Klassen schreibst, die alle ein vorgegebenes Interface implementieren.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Starte <code>LabyrinthApp</code>. Es wird das erste Level angezeigt, aber die Figur bewegt sich noch nicht, da noch kein Navigations-Algorithmus definiert wurde. Erstelle als Erstes eine Klasse <code>StupidAlgorithm</code>, welche das <code>NaviAlgorithm</code>-Interface implementiert. Die Methode <code>navigate</code> bekommt als Argument ein <code>Figure</code>-Objekt, welches die Figur im Labyrinth repräsentiert.</p>
+<div class="paragraph">
+<p>Du kannst die Figur mit <code>turnLeft()</code>, <code>turnRight()</code>, und <code>moveForward()</code> steuern. Ausserdem kannst Du Abfragen machen: <code>pathAhead()</code>, <code>pathToTheLeft()</code>, <code>pathToTheRight()</code> und <code>isGoalReached()</code>. Der <code>StupidAlgorithm</code> soll mit einer <code>while</code>-Schleife einfach so lange <em>geradeaus</em> steuern, bis das Ziel erreicht ist.</p>
+</div>
+<div class="paragraph">
+<p>Erstelle dann in <code>LabyrinthApp</code> an der Stelle <code>TODO</code> ein <code>StupidAlgorithm</code>-Objekt. Damit solltest Du die ersten beiden Level schaffen, aber weitere kaum.</p>
+</div>
+</li>
+<li>
+<p>Schreibe einen zweiten Algorithmus namens <code>TryStraightFirst</code>, welcher in jedem Schleifendurchlauf überprüft, ob es geradeaus weitergeht, und in dem Fall einen Schritt nach vorne macht. Falls es keinen Pfad geradeaus gibt, wird links oder rechts versucht. Sollte das alles nicht gehen, soll die Figur umkehren (180°).</p>
+<div class="paragraph">
+<p>Mit diesem Algorithmus solltest Du die ersten vier Levels schaffen. Denke daran, in der <code>main</code>-Methode den <code>StupidAlgorithm</code> mit dem <code>TryStraightFirst</code> zu ersetzen.</p>
+</div>
+</li>
+<li>
+<p>Für die letzten Levels musst Du Dir was Besseres überlegen. Finde einen allgemeinen Algorithmus, der für alle diese Labyrinthe funktioniert und implementiere ihn in einer Klasse <code>BacktrackingAlgorithm</code>. Tipp: Der Name ist Programm.😉</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Für die drei Klassen sind auch Unit-Tests vorgegeben, welche testen, ob der Algorithmus die entsprechenden Levels besteht. Die Tests sind auskommentiert, da die Klassen zu Beginn ja noch nicht vorhanden sind und der Code deshalb nicht kompilieren würde.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_schnittstelle_für_datenvisualisierung_entwerfen">3. Schnittstelle für Datenvisualisierung entwerfen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In dieser Aufgabe wirst Du eine Applikation umsetzen, welche drei verschiedene Datensätze visualisiert, Filme, Länder und Computerprozessoren:</p>
+</div>
+<table class="tableblock frame-none grid-rows stripes-none fit-content center">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/movies.png" alt="movies" width="400">
+</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/movies-hover.png" alt="movies hover" width="400">
+</div>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/countries.png" alt="countries" width="400">
+</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/countries-hover.png" alt="countries hover" width="400">
+</div>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/processors.png" alt="processors" width="400">
+</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/processors-hover.png" alt="processors hover" width="400">
+</div>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Die Programmierarbeiten dafür wurden bereits aufgeteilt und (stell Dir das so vor) von verschiedenen Teams auch schon zu einem grossen Teil umgesetzt – aber die Teams hatten sich nicht auf eine Schnittstelle geeinigt und die verschiedenen Teile der Applikation sind noch nicht zusammengefügt. Deine Aufgabe ist es, eine Schnittstelle zu entwerfen, diese als Java-Interface umzusetzen und damit die Teile der Applikation zu integrieren.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Die Applikation wurde in zwei Arten von Komponenten aufgeteilt: auf der einen Seite die Visualisierungslogik (Klasse <code>Visualizer</code>) und auf der anderen Seite drei Klassen für die Repräsentation der einzelnen Objekte der drei Datensätze (<code>Movie</code>, <code>Country</code> und <code>Processor</code>). Studiere die Screenshots oben, um zu verstehen, wie die Visualisierung funktionieren soll. Der linke Screenshot zeigt jeweils die Standardansicht, der rechte Screenshot die Ansicht, wenn man mit der Maus über einen Datenpunkt fährt.</p>
+<div class="paragraph">
+<p>Überlege Dir dann, welche Informationen ein einzelner Datensatzpunkt (z. B. ein Film) dem Visualisierer bereitstellen muss, damit dieser die Darstellung wie oben umsetzen kann. Diese Informationen entsprechen der Schnittstelle zwischen den Datensatz-Klassen und dem Visualisierer!</p>
+</div>
+</li>
+<li>
+<p>Im Package <code>….visualizer</code> findest Du die vorhandenen Programmteile. Es ist auch ein Interface <code>DataPoint</code> vorhanden, aber es ist noch leer. Setze Deine Überlegungen aus dem vorherigen Schritt um, indem Du das <code>DataPoint</code>-Interface mit entsprechenden Methoden erweiterst. Dokumentiere das erwartete Verhalten der Methoden mit Javadoc-Kommentaren.</p>
+</li>
+<li>
+<p>Studiere nun die Klasse <code>Visualizer</code>. Sie deklariert bereits verschiedene Variablen mit dem Typ <code>DataPoint</code>, aber dort, wo die Methoden vom Interface verwendet werden müssten, stehen noch Dummy-Werte. Gehe die Klasse durch und überlege Dir überall, wo <code>DUMMY_DOUBLE</code> oder <code>DUMMY_STRING</code> steht, welche Deiner Methoden dort aufgerufen werden muss. Ersetze die Dummy-Werte durch entsprechende Aufrufe auf das <code>DataPoint</code>-Objekt, das in diesem Kontext sinnvoll ist.</p>
+</li>
+<li>
+<p>Jetzt kommt noch die andere Seite der Schnittstelle. Mache als Erstes den Film-Datensatz kompatibel mit dem <code>Visualizer</code>, indem Du die <code>Movie</code>-Klasse so erweiterst, dass sie das <code>DataPoint</code>-Interface implementiert. Auf der <em>x</em>-Achse (<a href="https://de.wikipedia.org/wiki/Abh%C3%A4ngige_und_unabh%C3%A4ngige_Variable" target="_blank" rel="noopener">unabhängige Variable</a>) soll das Filmbudget, auf der <em>y</em>-Achse (abhängige Variable) das User-Rating zurückgegeben werden. Die restlichen Details solltest Du den Screenshots oben entnehmen können.</p>
+<div class="paragraph">
+<p>Ändere dann die <code>main</code>-Methode in <code>VisualizerApp</code>, sodass als Datensatz die Filme übergeben werden, welche durch <code>loadMovies</code> geladen werden. Jetzt solltest Du das Programm starten und die Visualisierung der Filme sehen können. Gratulation, Du hast die Arbeit von zwei Teams erfolgreich integriert! (Jetzt darfst Du Dir auch in aller Ruhe die Visualisierung zu Gemüte führen und Deine Schlüsse daraus ziehen.😏)</p>
+</div>
+</li>
+<li>
+<p>Integriere zum Schluss noch die beiden anderen Datensätze. Der Länder-Datensatz soll aufzeigen, welcher Zusammenhang zwischen der Lesefähigkeit (<em>literacy</em>) der Bevölkerung eines Landes und dessen Bruttoinlandprodukt pro Kopf (<em>GDP per capita</em>) besteht. Und anhand des Prozessor-Datensatzes soll die Entwicklung der Rechengeschwindigkeit von Computerprozessoren im Verlauf der Zeit dargestellt werden.</p>
+<div class="paragraph">
+<p>Ändere jeweils die <code>main</code>-Methode um die Länder oder Prozessoren anstelle der Filme zu visualisieren.</p>
+</div>
+<details>
+<summary class="title"><strong>Tipps</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Beim Prozessor-Datensatz gibt es ein paar Besonderheiten:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Als erster Wert (<em>x</em>-Achse) soll der Veröffentlichungsmonat verwendet werden. Kombiniere dazu das Jahr und den Monat zu einem einzigen Wert.</p>
+</li>
+<li>
+<p>Als zweiter Wert (<em>y</em>-Achse) soll die «effektive Rechengeschwindigkeit» verwendet werden. Als Vereinfachung multiplizierst Du dafür einfach die Taktfrequenz (<em>clock rate</em>) mit der Anzahl Cores. Da sich die Anzahl Transistoren pro Chip etwa alle zwei Jahre verdoppelt (<a href="https://de.wikipedia.org/wiki/Mooresches_Gesetz" target="_blank" rel="noopener">Mooresches Gesetz</a>) und damit auch die Geschwindigkeit von Prozessoren über die Jahre etwa <em>exponentiell</em> ansteigt, solltest Du für eine gute Darstellung eine logarithmische <em>y</em>-Achse verwenden.</p>
+</li>
+<li>
+<p>Die Taktfrequenz in der Detailbeschreibung soll in eine geeignete Einheit (kHz, MHz oder GHz) umgerechnet werden; kHz- und MHz-Werte werden dabei als ganze Zahlen (z. B. 800 MHz), GHz-Werte als Kommazahlen angezeigt (z. B. 2.5 GHz).</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</li>
+</ol>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

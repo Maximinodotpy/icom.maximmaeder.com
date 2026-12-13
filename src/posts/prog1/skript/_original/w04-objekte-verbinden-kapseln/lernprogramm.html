@@ -1,0 +1,2339 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Lernprogramm - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Lernprogramm">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w04-objekte-verbinden-kapseln/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w04-objekte-verbinden-kapseln/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/" class="active">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/lernprogramm.html" class="active">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Lernprogramm">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w04-objekte-verbinden-kapseln/lernprogramm.html" itemprop="url">Lernprogramm
+</a>
+          </h1>
+          
+    <a href="lernprogramm.pdf"
+       class="pdf-download" download="Lernprogramm.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_motivation">1. Motivation</a></li><li><a href="#_mit_verknüpften_objekten_arbeiten">2. Mit verknüpften Objekten arbeiten</a></li><li><a href="#_übung_mit_verknüpften_objekten_arbeiten">Übung: Mit verknüpften Objekten arbeiten</a></li><li><a href="#_komposition">3. Komposition</a><ul><li><a href="#_übung_line_point">Übung: Line &amp; Point</a></li></ul></li><li><a href="#_aliasing">4. Aliasing</a><ul><li><a href="#useful-aliasing">4.1. Nützliches Aliasing</a></li><li><a href="#_defensive_copying">4.2. Defensive copying</a></li></ul></li><li><a href="#_über_objektverhalten_nachdenken">5. Über Objektverhalten nachdenken</a><ul><li><a href="#_klasseninvarianten">5.1. Klasseninvarianten</a></li><li><a href="#_übung_klasseninvarianten">Übung: Klasseninvarianten</a></li><li><a href="#pre-postconditions">5.2. Pre- &amp; Postconditions</a></li></ul></li><li><a href="#_dokumentation_datenkapselung">6. Dokumentation &amp; Datenkapselung</a><ul><li><a href="#_objektverhalten_dokumentieren">6.1. Objektverhalten dokumentieren</a></li><li><a href="#encapsulation">6.2. Datenkapselung</a></li><li><a href="#_sichtbarkeit_packages">6.3. Sichtbarkeit &amp; Packages</a></li><li><a href="#_zugriffsmethoden">6.4. Zugriffsmethoden</a></li><li><a href="#_übung_gekapselte_klasse">Übung: Gekapselte Klasse</a></li><li><a href="#_datenkapselung_und_aliasing">6.5. Datenkapselung und Aliasing</a></li></ul></li><li><a href="#immutable-objects">7. Unveränderliche Objekte</a><ul><li><a href="#_unveränderliche_objekte_aliasing">7.1. Unveränderliche Objekte &amp; Aliasing</a></li><li><a href="#_denken_in_unveränderlichen_objekten">7.2. Denken in unveränderlichen Objekten</a></li><li><a href="#_klassen_für_unveränderliche_objekte_entwerfen">7.3. Klassen für unveränderliche Objekte entwerfen</a><ul><li><a href="#_objekte_ableiten">Objekte ableiten</a></li><li><a href="#_unveränderlichkeit_ausdrücken">Unveränderlichkeit ausdrücken</a></li></ul></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_motivation">1. Motivation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Systeme in der echten Welt bestehen oft aus mehreren Arten von Objekten, die zusammenhängen.
+Zum Beispiel gibt es im Studiengang Informatik nicht nur <em>Module</em> und <em>Noten</em>, sondern auch <em>Modulgruppen</em>.
+Jedes Modul gehört zu einer solchen Modulgruppe, und jede Modulgruppe hat einen Namen und eine Mindestanzahl an Credits, die Du im Studium erreichen musst.</p>
+</div>
+<div class="paragraph">
+<p>Diesen Zusammenhang könntest Du als Java-Objekte abzubilden, indem Du die Klasse <code>Module</code> <a href="../w03-objekte-klassen/lernprogramm.html#module-complete" target="_blank" rel="noopener">von letzter Woche</a> um zwei Attribute erweiterst, den Namen und die Mindest-Credits der dazugehörigen Modulgruppe:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade2</span><span class="o">;</span>
+
+    <span class="nc">String</span> <span class="n">groupName</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">groupCredits</span><span class="o">;</span>
+
+    <span class="c1">// &lt;Konstruktor &amp; Methoden&gt;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das hätte aber einen gewichtigen Nachteil: Die Informationen zu einer bestimmten Modulgruppe wären über mehrere Objekte dupliziert:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/modules-duplicated-data.png" alt="modules duplicated data" width="700">
+</div>
+</div>
+<div class="paragraph">
+<p>Eine solche Duplizierung ist nicht nur ineffizient, sondern auch fehleranfällig: Wenn sich z. B. die Mindest-Credits einer Modulgruppe ändert, muss das Programm sicherstellen, dass alle Module dieser Gruppe aktualisiert werden.</p>
+</div>
+<div class="paragraph">
+<p>Die bessere Lösung ist, Modulgruppen als eigene Objekte zu modellieren; damit kannst Du die Datenduplizierung vermeiden.
+Damit klar ist, zu welcher Modulgruppe ein Modul gehört, müssen die entsprechenden Objekte allerdings verknüpft werden:</p>
+</div>
+<div id="object-structure" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/modules-linked.png" alt="modules linked" width="580">
+</div>
+</div>
+<div class="openblock structure-box">
+<div class="content">
+<div class="paragraph">
+<p>Wenn Attribute mehrerer Objekte (was nicht heisst, <em>aller</em> Objekte einer Klasse) immer denselben Wert haben sollen, ist es eine gute Idee, diese Attribute in separate Objekte auszulagern und die ursprünglichen Objekte dann auf diese neuen Attribute verweisen lassen.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Während solche Verbindungen es erlauben, Daten sauber zu strukturieren, machen sie das Programm auch komplexer und können zu anderen Problemen führen.
+Um diese Komplexität zu beherrschen, lernst Du in dieser Woche, wie Du Regeln (<em>Invarianten</em>) für Deine Objekte festlegst und im Programm ausdrückst.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_mit_verknüpften_objekten_arbeiten">2. Mit verknüpften Objekten arbeiten</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Um eine Struktur von Objekten wie <a href="#object-structure">oben</a> zu erstellen, brauchst Du erstmal eine Klasse <code>ModuleGroup</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">ModuleGroup</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">minCredits</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">ModuleGroup</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="kt">int</span> <span class="n">minCredits</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">minCredits</span> <span class="o">=</span> <span class="n">minCredits</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Dann deklarierst Du in der Klasse <code>Module</code> ein Attribut vom Typ <code>ModuleGroup</code> und erweiterst den Konstruktor:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">credits</span><span class="o">;</span>
+    <span class="nc">ModuleGroup</span> <span class="n">group</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade1</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">grade2</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Module</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="kt">int</span> <span class="n">credits</span><span class="o">,</span> <span class="nc">ModuleGroup</span> <span class="n">group</span><span class="o">,</span>
+                  <span class="kt">double</span> <span class="n">grade1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">grade2</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">credits</span> <span class="o">=</span> <span class="n">credits</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">group</span> <span class="o">=</span> <span class="n">group</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">grade1</span> <span class="o">=</span> <span class="n">grade1</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">grade2</span> <span class="o">=</span> <span class="n">grade2</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="c1">// &lt;Methoden&gt;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Du jetzt ein Objekt der Klasse <code>Module</code> erstellen willst, brauchst Du zuerst ein <code>ModuleGroup</code>-Objekt, das Du dem Konstruktor von <code>Module</code> übergeben kannst!
+Der Code, um die oben gezeigte Struktur zu erstellen, könnte so aussehen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">ModuleGroup</span> <span class="n">prog</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ModuleGroup</span><span class="o">(</span><span class="s">"Programmieren"</span><span class="o">,</span> <span class="mi">18</span><span class="o">);</span>
+<span class="nc">ModuleGroup</span> <span class="n">math</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ModuleGroup</span><span class="o">(</span><span class="s">"Mathematik"</span><span class="o">,</span> <span class="mi">18</span><span class="o">);</span>
+
+<span class="nc">Module</span> <span class="n">prog1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">(</span><span class="s">"prog1"</span><span class="o">,</span> <span class="mi">6</span><span class="o">,</span> <span class="n">prog</span><span class="o">,</span> <span class="mf">4.2</span><span class="o">,</span> <span class="mf">5.5</span><span class="o">);</span>
+<span class="nc">Module</span> <span class="n">prog2</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">(</span><span class="s">"prog2"</span><span class="o">,</span> <span class="mi">6</span><span class="o">,</span> <span class="n">prog</span><span class="o">,</span> <span class="mf">0.0</span><span class="o">,</span> <span class="mf">0.0</span><span class="o">);</span>
+<span class="nc">Module</span> <span class="n">mgli</span>  <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">(</span><span class="s">"mgli"</span><span class="o">,</span>  <span class="mi">3</span><span class="o">,</span> <span class="n">math</span><span class="o">,</span> <span class="mf">4.5</span><span class="o">,</span> <span class="mf">5.0</span><span class="o">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Interessant ist nun, wie Du auf die Informationen in einer solchen Struktur zugreifen kannst.
+Angenommen, irgendwo im Programm willst Du ein Modul und die dazugehörige Modulgruppe ausgeben.
+Dann reicht es, wenn Du eine Referenz auf das Modul-Objekt hast:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">static</span> <span class="kt">void</span> <span class="nf">foo</span><span class="o">(</span><span class="nc">Module</span> <span class="n">m</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">m</span><span class="o">.</span><span class="na">name</span> <span class="o">+</span> <span class="s">" in der Gruppe "</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="na">group</span><span class="o">.</span><span class="na">name</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn man an <code>foo</code> beispielsweise das Objekt <code>prog1</code> von oben übergäbe, würde die Ausgabe lauten: <code>prog1 in der Gruppe Programmieren</code>.
+Der Ausdruck <code>m.group.name</code> wird in drei Schritten ausgewertet:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>m</code> lädt die Referenz auf das <code>Module</code>-Objekt aus der lokalen Variable (dem Methodenparameter).</p>
+</li>
+<li>
+<p><code>m.group</code> lädt die Referenz auf das <code>ModuleGroup</code>-Objekt aus dem Attribut <code>group</code> im <code>Module</code>-Objekt.</p>
+</li>
+<li>
+<p><code>m.group.name</code> lädt die Referenz auf den Namen aus dem Attribut <code>name</code> im <code>ModuleGroup</code>-Objekt.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Richtig, da steht «die Referenz auf den Namen»; Strings sind auch Objekte und damit werden sie auch mittels Referenzen gespeichert und verarbeitet.
+Das bedeutet, dass unsere bisherige Darstellung der Objektstruktur nicht ganz korrekt war.
+Etwas genauer (aber immer noch leicht vereinfacht) sieht die Struktur aus Sicht der Methode <code>foo</code> zum Beispiel so aus:</p>
+</div>
+<div id="strings-as-objects" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/modules-strings.png" alt="modules strings" width="800">
+</div>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Wenn Du eine Serie von Zugriffen mittels <code>.</code> programmierst (Dot-Notation), «hangelt» sich das Programm quasi durch die Struktur von Referenzen und Objekten.
+Da Strings eben Objekte sind, kann man die Serie noch weiter treiben:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">m</span><span class="o">.</span><span class="na">group</span><span class="o">.</span><span class="na">name</span><span class="o">.</span><span class="na">charAt</span><span class="o">(</span><span class="mi">0</span><span class="o">));</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Den Ausdruck <code>m.group.name.charAt(0)</code> könntest Du so auf Deutsch übersetzen: der erste Buchstabe des Namens der Modulgruppe des Moduls in <code>m</code>.
+Zu komplex?
+Wenn Du noch Mühe hast, solche Ausdrücke zu verstehen, dann kannst Du Sie auch in ihre Einzelteile zerlegen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">ModuleGroup</span> <span class="n">group</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="na">group</span><span class="o">;</span>
+<span class="nc">String</span> <span class="n">name</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="na">name</span><span class="o">;</span>
+<span class="kt">char</span> <span class="n">letter</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="na">charAt</span><span class="o">(</span><span class="mi">0</span><span class="o">);</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">letter</span><span class="o">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>So siehst Du auch besser, mit welchem Objekttyp Du es jeweils zu tun hast.
+Gewöhne Dich aber langsam an diese wiederholte Dot-Notation, die ist in objektorientierten Programmen sehr gebräuchlich.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_übung_mit_verknüpften_objekten_arbeiten">Übung: Mit verknüpften Objekten arbeiten</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In dieser Übung trainierst Du Deine Vorstellungskraft und den Umgang mit verknüpften Objekten, indem Du kleine Codestücke in Bezug auf eine gegebene Objektstruktur von Hand auswertest.</p>
+</div>
+<div class="paragraph">
+<p>Gegeben sei zusätzlich zu den Klassen <code>Module</code> und <code>ModuleGroup</code> folgende Klasse <code>Student</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Student</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="nc">Module</span><span class="o">[]</span> <span class="n">modules</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Student</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="nc">Module</span><span class="o">[]</span> <span class="n">modules</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">modules</span> <span class="o">=</span> <span class="n">modules</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Zeichne als Erstes die Objektstruktur, die durch folgendes Codestück erstellt wird, auf einem Blatt Papier auf.
+Der Einfachheit halber wurden die Noten der Module weggelassen.
+Die Strings brauchst Du nicht als separate Objekte zu zeichnen.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">ModuleGroup</span> <span class="n">prog</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ModuleGroup</span><span class="o">(</span><span class="s">"Programmieren"</span><span class="o">,</span> <span class="mi">18</span><span class="o">);</span>
+<span class="nc">ModuleGroup</span> <span class="n">eng</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ModuleGroup</span><span class="o">(</span><span class="s">"Englisch"</span><span class="o">,</span> <span class="mi">8</span><span class="o">);</span>
+
+<span class="nc">Module</span> <span class="n">prog1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">(</span><span class="s">"prog1"</span><span class="o">,</span> <span class="mi">6</span><span class="o">,</span> <span class="n">prog</span><span class="o">);</span>
+<span class="nc">Module</span> <span class="n">fprog</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">(</span><span class="s">"fprog"</span><span class="o">,</span> <span class="mi">3</span><span class="o">,</span> <span class="n">prog</span><span class="o">);</span>
+<span class="nc">Module</span> <span class="n">ten1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">(</span><span class="s">"ten1"</span><span class="o">,</span> <span class="mi">2</span><span class="o">,</span> <span class="n">eng</span><span class="o">);</span>
+<span class="nc">Module</span> <span class="n">ten2</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">(</span><span class="s">"ten2"</span><span class="o">,</span> <span class="mi">2</span><span class="o">,</span> <span class="n">eng</span><span class="o">);</span>
+
+<span class="nc">Student</span> <span class="n">anna</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Student</span><span class="o">(</span><span class="s">"Anna"</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">[]</span> <span class="o">{</span><span class="n">prog1</span><span class="o">,</span> <span class="n">fprog</span><span class="o">,</span> <span class="n">ten1</span><span class="o">});</span>
+<span class="nc">Student</span> <span class="n">emma</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Student</span><span class="o">(</span><span class="s">"Emma"</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">[]</span> <span class="o">{</span><span class="n">fprog</span><span class="o">,</span> <span class="n">ten1</span><span class="o">});</span>
+<span class="nc">Student</span> <span class="n">hans</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Student</span><span class="o">(</span><span class="s">"Hans"</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Module</span><span class="o">[]</span> <span class="o">{});</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Welche Ausgabe erzeugen folgende Codezeilen jeweils?</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">anna</span><span class="o">.</span><span class="na">name</span><span class="o">.</span><span class="na">length</span><span class="o">());</span>
+
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">hans</span><span class="o">.</span><span class="na">modules</span><span class="o">.</span><span class="na">length</span><span class="o">);</span>
+
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">anna</span><span class="o">.</span><span class="na">modules</span><span class="o">[</span><span class="mi">2</span><span class="o">].</span><span class="na">credits</span> <span class="o">==</span> <span class="n">ten2</span><span class="o">.</span><span class="na">credits</span><span class="o">);</span>
+
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">emma</span><span class="o">.</span><span class="na">modules</span><span class="o">[</span><span class="mi">1</span><span class="o">].</span><span class="na">group</span><span class="o">.</span><span class="na">minCredits</span><span class="o">);</span>
+
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">emma</span><span class="o">.</span><span class="na">modules</span><span class="o">[</span><span class="mi">1</span><span class="o">].</span><span class="na">group</span><span class="o">.</span><span class="na">name</span><span class="o">.</span><span class="na">toUpperCase</span><span class="o">().</span><span class="na">charAt</span><span class="o">(</span><span class="mi">0</span><span class="o">));</span>
+
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">hans</span><span class="o">.</span><span class="na">modules</span><span class="o">[</span><span class="mi">0</span><span class="o">].</span><span class="na">name</span><span class="o">);</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><span class="image invert-in-dark"><img src="resources/linked-objects-solution.jpg" alt="linked objects solution" width="600"></span></p>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">4
+
+0
+
+true
+
+8
+
+E
+
+<em>Crash (unbehandelte ArrayIndexOutOfBoundsException)</em></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_komposition">3. Komposition</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Eine spezifische Anwendung von verknüpften Objekten ist <em>Komposition</em>: das Kombinieren von Objekten zu komplexeren Objekten.
+Stelle Dir eine Applikation wie PowerPoint oder Illustrator vor, in der man verschiedene Formen (Kreise, Rechtecke, Linien, etc.) zeichnen kann.
+Wie würdest Du eine Klasse <code>Line</code> im 2D-Raum implementieren?</p>
+</div>
+<div class="paragraph">
+<p>Eine Möglichkeit wäre:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Line</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">x1</span><span class="o">;</span> <span class="c1">// Startpunkt</span>
+    <span class="kt">double</span> <span class="n">y1</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">x2</span><span class="o">;</span> <span class="c1">// Endpunkt</span>
+    <span class="kt">double</span> <span class="n">y2</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Line</span><span class="o">(</span><span class="kt">double</span> <span class="n">x1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x2</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y2</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">x1</span> <span class="o">=</span> <span class="n">x1</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">y1</span> <span class="o">=</span> <span class="n">y1</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">x2</span> <span class="o">=</span> <span class="n">x2</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">y2</span> <span class="o">=</span> <span class="n">y2</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="c1">// ...</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Ein Objekt der Klasse <code>Line</code> würde dann zum Beispiel so aussehen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/line-flat.png" alt="line flat" width="200">
+</div>
+</div>
+<div class="paragraph">
+<p>Als Alternative könntest Du eine Klasse <code>Point</code> definieren und diese in der Klasse <code>Line</code> verwenden.
+Eine einfache (aber problematische – mehr dazu später) Implementierung könnte so aussehen:</p>
+</div>
+<div id="composition-naive" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Point</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">x</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">y</span><span class="o">;</span>
+    <span class="c1">// ...</span>
+<span class="o">}</span>
+
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">Line</span> <span class="o">{</span>
+    <span class="nc">Point</span> <span class="n">start</span><span class="o">;</span>
+    <span class="nc">Point</span> <span class="n">end</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Line</span><span class="o">(</span><span class="nc">Point</span> <span class="n">start</span><span class="o">,</span> <span class="nc">Point</span> <span class="n">end</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">start</span> <span class="o">=</span> <span class="n">start</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">end</span> <span class="o">=</span> <span class="n">end</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="c1">// ...</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wir können ein solches <code>Line</code>-Objekt wie im Bild unten visualisieren, wobei wir uns vorstellen, dass der Zustand des <code>Line</code>-Objekts nun aus all den Objekten im gestrichelten Rahmen besteht:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/line-composition.png" alt="line composition" width="320">
+</div>
+</div>
+<div class="paragraph">
+<p>Der Ansatz mit Komposition führt zu weniger Code-Duplizierung, vor allem, wenn die Klasse <code>Point</code> auch für andere Zwecke (<code>Circle</code>, <code>Rectangle</code>, etc.) verwendet wird</p>
+</div>
+<div class="openblock structure-box">
+<div class="content">
+<div class="paragraph">
+<p><em>Komposition</em> als Entwurfsprinzip in der objektorientierten Programmierung meint, dass ein <em>logisches Objekt</em> (z.&nbsp;B. eine Linie) <em>technisch</em> tatsächlich aus mehreren Objekten (z.&nbsp;B. Punkte) mittels Verknüpfungen «zusammengesetzt» implementiert wird.
+Die Objekte, auf welche die Verknüpfungen verweisen, werden logisch gesehen als <em>Bestandteile</em> des Gesamtobjekts angesehen.
+Jedes solches Teil-Objekt gehört dabei zu genau einer Komposition.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Komposition ist eine mächtige Technik, um komplexe Objekte zu modellieren.
+Zum Beispiel könnte ein Objekt einer Klasse <code>Feature</code> (für Länder, Regionen, etc.) in einem Geoinformationssystem so aussehen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/complex-composition.png" alt="complex composition" width="600">
+</div>
+</div>
+<div class="openblock structure-box">
+<div class="content">
+<div class="paragraph">
+<p>Beachte, dass man nur von Komposition spricht, wenn ein Objekt <em>aus anderen Objekten besteht</em>.
+Beim <a href="#object-structure">ersten Beispiel</a> im Lernprogramm, mit den Modulen und Modulgruppen, liegt keine Komposition vor: Eine Modulgruppe gehört nicht zu einem bestimmten Modul, sondern wird von mehreren Modulen geteilt.
+(Umgekehrt könnte man eine Modulgruppe als Komposition von Modulen modellieren, unter der Voraussetzung, dass jedes Modul nur zu <em>einer</em> Modulgruppe gehört.
+Das ist an der HSI aber nicht der Fall.)</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_übung_line_point">Übung: <code>Line</code> &amp; <code>Point</code></h3>
+<div class="paragraph">
+<p>Wenn man Komposition naiv (bzw. falsch) implementiert, kann das zu Problemen führen.
+Verfolge als Beispiel folgenden Client-Code, der die Klassen <code>Line</code> und <code>Point</code> von oben verwendet und bestimme die Ausgabe.
+(Nimm an, <code>Point</code> hat eine Methode <code>format</code>, welche eine String-Repräsentation des Punktes zurückgibt, z. B. <code>(1.0, 2.0)</code>.)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Point</span> <span class="n">origin</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span>
+<span class="nc">Line</span> <span class="n">line1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Line</span><span class="o">(</span><span class="n">origin</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">1</span><span class="o">,</span> <span class="mi">2</span><span class="o">));</span>
+<span class="nc">Line</span> <span class="n">line2</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Line</span><span class="o">(</span><span class="n">origin</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">3</span><span class="o">,</span> <span class="mi">4</span><span class="o">));</span>
+
+<span class="c1">// move line1 by 10 units to the right</span>
+<span class="n">line1</span><span class="o">.</span><span class="na">start</span><span class="o">.</span><span class="na">x</span> <span class="o">+=</span> <span class="mi">10</span><span class="o">;</span>
+<span class="n">line1</span><span class="o">.</span><span class="na">end</span><span class="o">.</span><span class="na">x</span> <span class="o">+=</span> <span class="mi">10</span><span class="o">;</span>
+
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"line1: "</span> <span class="o">+</span> <span class="n">line1</span><span class="o">.</span><span class="na">start</span><span class="o">.</span><span class="na">format</span><span class="o">()</span> <span class="o">+</span>
+        <span class="s">" → "</span> <span class="o">+</span> <span class="n">line1</span><span class="o">.</span><span class="na">end</span><span class="o">.</span><span class="na">format</span><span class="o">());</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"line2: "</span> <span class="o">+</span> <span class="n">line2</span><span class="o">.</span><span class="na">start</span><span class="o">.</span><span class="na">format</span><span class="o">()</span> <span class="o">+</span>
+        <span class="s">" → "</span> <span class="o">+</span> <span class="n">line2</span><span class="o">.</span><span class="na">end</span><span class="o">.</span><span class="na">format</span><span class="o">());</span></code></pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">line1: (10.0, 0.0) → (11.0, 2.0)
+line2: (<strong>10.0</strong>, 0.0) → (3.0, 4.0)</pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_aliasing">4. Aliasing</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Das Verhalten des letzten Code-Stücks ist bei genauer Betrachtung nicht überraschend: Objekte werden in Java nicht kopiert, wenn sie einer Variable zugewiesen oder als Argument einer Methode oder einem Konstruktor übergeben werden – nur die <em>Referenz</em> wird kopiert.
+Die beiden Linien teilen sich deshalb das gleiche <code>Point</code>-Objekt als Startpunkt:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/aliasing.png" alt="aliasing" width="360">
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn die Koordinaten des Startpunkts von <code>line1</code> verändert werden, ändert sich damit auch der Startpunkt von <code>line2</code>, denn es handelt sich ja um <em>das gleiche Objekt</em>!
+Ein ähnliches Problem kam schon letzte Woche in <a href="../w03-objekte-klassen/basisaufgaben.html#objects-and-references">einer Übung</a> vor, in welcher zwei lokale Variablen auf dasselbe <code>Movie</code>-Objekt zeigten:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="../w03-objekte-klassen/resources/movie-objects.jpg" alt="movie objects" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Das <code>Line</code>-<code>Point</code>-Beispiel ist aber noch etwas verzwickter, denn hier handelt es sich um zwei <em>verschiedene</em> <code>Line</code>-Objekte, bei denen sich die Zustände, so wie wir sie uns vorstellen, «überschneiden»:</p>
+</div>
+<div id="overlapping-state" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/overlapping-state.png" alt="overlapping state" width="380">
+</div>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Neben <em>Komposition</em> gibt es einen verwandten Begriff: <em>Aggregation</em>.
+Die beiden werden oft synonym verwendet, aber streng genommen unterscheiden sie sich (unter anderem) genau darin, dass es bei Komposition nicht möglich ist, dass sich die Zustände von zwei Objekten überschneiden; Komposition impliziert nämlich, dass das zusammengesetzte Objekt (z. B. <code>Line</code>) die anderen Objekte (z. B. <code>Point</code>) <em>besitzt</em>.
+Da ein Objekt immer nur zu <em>einem</em> Besitzer gehören kann, kann die oben gezeigte Situation bei (korrekt implementierter) Komposition per Definition nicht auftreten.</p>
+</div>
+</div>
+</details>
+<div class="openblock structure-box">
+<div class="content">
+<div class="paragraph">
+<p>Wenn mehrere Variablen (inklusive Attribute, etc.) Referenzen auf dasselbe Objekt enthalten, spricht man von <em>Aliasing</em>.
+Du kennst das Wort «Alias» vielleicht von ausserhalb der Programmierung, wo es für einen Decknamen oder sonst einen weiteren Namen einer Person steht.
+Hier ist es ähnlich: Das <code>Point</code>-Objekt in der Mitte ist unter zwei verschiedenen «Namen» erreichbar, <code>line1.start</code> und <code>line2.start</code>:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/aliases.png" alt="aliases" width="360">
+</div>
+</div>
+<div class="paragraph">
+<p>Versehentliches Aliasing kann zu unerwartetem Verhalten und zu schwer auffindbaren Fehlern führen.
+Deshalb lernst Du heute zwei gängige Ansätze, um Probleme von ungewolltem Aliasing vermeiden.
+Die Ansätze sind allgemein anwendbar, nicht nur bei Komposition.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="useful-aliasing">4.1. Nützliches Aliasing</h3>
+<div class="paragraph">
+<p>Aliasing ist nicht grundsätzlich schlecht.
+Genau genommen lässt es sich zu einem bestimmten Grad kaum vermeiden.
+Betrachte folgendes Beispielprogramm:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">foo</span><span class="o">()</span> <span class="o">{</span>
+    <span class="nc">Point</span> <span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">1</span><span class="o">,</span> <span class="mi">2</span><span class="o">);</span>
+    <span class="n">bar</span><span class="o">(</span><span class="n">p</span><span class="o">);</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">bar</span><span class="o">(</span><span class="nc">Point</span> <span class="n">point</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">point</span><span class="o">.</span><span class="na">format</span><span class="o">());</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Während der Ausführung von <code>bar</code> gibt es zwei Referenzen auf dasselbe <code>Point</code>-Objekt: die lokale Variable <code>p</code> in <code>foo</code> und den Parameter <code>point</code> in <code>bar</code>:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/aliasing-method-calls.png" alt="aliasing method calls" width="280">
+</div>
+</div>
+<div class="paragraph">
+<p>Wie bereits erwähnt, wird beim Übergeben eines Objekts an eine Methode nur die <em>Referenz</em> auf das Objekt kopiert, nicht das Objekt selbst.
+Das gilt in Java immer und für alle Objekte (zumindest auf der Ebene des Programmiermodells; die Laufzeitumgebung kann Optimierungen vornehmen, solange diese das Verhalten des Programms nicht beeinflussen).</p>
+</div>
+<div class="paragraph">
+<p>Manchmal möchte man auch beim Verknüpfen von Objekten bewusst Aliasing nutzen, um ein bestimmtes Verhalten zu erzielen.
+Zu <a href="#object-structure">Beginn</a> des Lernprogramms wurde Aliasing zum Beispiel verwendet, um eine Duplizierung der Modulgruppeninformationen zu vermeiden.
+Aliasing kann also durchaus nützlich sein, wenn es <em>bewusst</em> eingesetzt wird.
+Probleme entstehen vor allem durch versehentliches Aliasing.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_defensive_copying">4.2. Defensive copying</h3>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Der erste Ansatz um ungewolltes Aliasing zu vermeiden, liegt darin, an gut gewählten Orten im Programm Kopien von Objekten zu erstellen.
+Dieser Ansatz wird <em>defensive copying</em> genannt und ist eine der Möglichkeiten, Komposition richtig zu implementieren.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Im <code>Line</code>-Beispiel könnte das so aussehen:</p>
+</div>
+<div id="defensive-copying" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Line</span> <span class="o">{</span>
+    <span class="nc">Point</span> <span class="n">start</span><span class="o">;</span>
+    <span class="nc">Point</span> <span class="n">end</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Line</span><span class="o">(</span><span class="nc">Point</span> <span class="n">start</span><span class="o">,</span> <span class="nc">Point</span> <span class="n">end</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">start</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="n">start</span><span class="o">.</span><span class="na">x</span><span class="o">,</span> <span class="n">start</span><span class="o">.</span><span class="na">y</span><span class="o">);</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">end</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="n">end</span><span class="o">.</span><span class="na">x</span><span class="o">,</span> <span class="n">end</span><span class="o">.</span><span class="na">y</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="c1">// ...</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Damit ist garantiert, dass sich die Zustände von zwei <code>Line</code>-Objekten nicht überschneiden (zumindest ein Stück weit; mehr dazu später).
+Derselbe Client-Code führt nun zu folgenden Bild:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/non-overlapping-state.png" alt="non overlapping state" width="370">
+</div>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Mit der Klasse <code>Point</code> ist so eine defensive Kopie leicht erzeugt.
+Stelle Dir aber einmal eine Klasse <code>LineFigure</code> als <em>Komposition</em> von mehreren Linien, also Objekten der Klasse <code>Line</code>, vor.
+Das vollständige Kopieren einer Linie setzt dann voraus, dass auch deren beide <code>Point</code>-Objekte kopiert werden.
+Dieses fortgesetzte Kopieren von referenzierten Objekten bezeichnet man als <em>deep copy</em>.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Die Ausgabe entspricht jetzt auch dem, was man erwarten würde, wenn man sich die beiden <code>Line</code>s als unabhängige Objekte vorstellt:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">line1: (<strong>10.0</strong>, 0.0) → (11.0, 2.0)
+line2: (<strong>0.0</strong>, 0.0) → (3.0, 4.0)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Defensive copying ist eine einfache und effektive Technik, aber sie hat eine Reihe von Nachteilen.
+Unter anderem kann das Kopieren von Objekten aus Laufzeit- und Speichersicht ineffizient sein.
+Gegen Ende des Lernprogramms lernst Du den zweiten Ansatz zum Vermeiden von Aliasing-Problemen kennen, der gewisse Nachteile von defensive copying umgeht.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_über_objektverhalten_nachdenken">5. Über Objektverhalten nachdenken</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Nachdem Du gesehen hast, dass Programme mit vielschichtigen Daten komplex werden können, stellt sich die Frage, wie Du <em>allgemein</em> zu guten Objektstrukturen kommst und den Überblick behältst – auch, aber nicht nur, in Bezug auf Aliasing.
+Dazu schlagen wir einen Bogen zur <a href="../w02-dekomposition_und_invarianten/lernprogramm.html">Woche 2</a>, in der Du zwei Denkweisen gelernt hast, um zu guten Lösungen für algorithmische Probleme zu kommen: Dekomposition und Invarianten.
+Beide kommen auch zum Tragen, wenn Du die Daten in einem Programm als Objekte strukturierst und darüber nachdenkst, wie sich diese Objekte verhalten sollen.</p>
+</div>
+<div class="paragraph">
+<p><em>De</em>komposition haben wir bereits angewendet, sie ist natürlich eine Voraussetzung für <em>Kom</em>position: Um Objekte zu komplexeren Objekten oder zu einem Programm zu kombinieren, musst Du erstmal wissen, wie Du die Daten und die Funktionalität in sinnvolle Teile (Objekte) zerlegen kannst:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/decomposition-composition.png" alt="decomposition composition" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>Zum Teil, so wie hier im <a href="../w03-objekte-klassen/challenge-aufgaben.html#pong"><em>Pong</em></a>-Beispiel, ist die grundsätzliche Zerlegung in Objekte recht offensichtlich.
+Bei grösseren Problemen mit komplexen Anforderungen gibt es hingegen oft verschiedene Möglichkeiten für die Zerlegung.
+Später im Semester lernst Du einige Prinzipien kennen, die Dir bei der Dekomposition helfen.</p>
+</div>
+<div id="invariants-example-line" class="paragraph">
+<p>Wenn Du einmal eine grobe Vorstellung davon hast, wie Du Objekte oder ein ganzes Programm zusammensetzen möchtest, musst Du entscheiden, wie sich die Objekte genau verhalten und wie sie miteinander interagieren.
+Dabei hilft die zweite Denkweise aus Woche 2, Invarianten.
+Auf Objekte bezogen fragen wir uns: Welche Regeln gelten für den Zustand eines Objekts?
+Oder allgemeiner: Welche Regeln gelten für den Zustand von <em>allen</em> Objekten einer bestimmten Klasse?
+Für die <code>Line</code>-Klasse <a href="#defensive-copying">mit defensive copying</a> wollten wir zum Beispiel folgende Regel realisieren: <em>Die Start- und Endpunkte eines <code>Line</code>-Objekts werden nie von Attributen anderer <code>Line</code>-Objekten referenziert.</em></p>
+</div>
+<div class="paragraph">
+<p>Ein zweites Beispiel, im Pong-Spiel, könnte sein, dass sich die Player-Balken in <em>y</em>-Richtung nie über den Rand des Spielfelds hinaus bewegen können (und in <em>x</em>-Richtung gar nicht).</p>
+</div>
+<div class="sect2">
+<h3 id="_klasseninvarianten">5.1. Klasseninvarianten</h3>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Regeln in Form von Aussagen über Objekte, die immer gelten sollen, solange das Objekt existiert, nennt man <em>Klasseninvarianten</em>.
+Diese müssen nicht zwingend mit Aliasing zu tun haben, sondern es können irgendwelche Bedingungen für den Zustand der Objekte einer Klasse sein.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Betrachte als weiteres Beispiel folgenden Teil einer Lösung für die <a href="../w03-objekte-klassen/vertiefungsaufgaben.html#energy-meter" target="_blank" rel="noopener">Energy-Meter-Aufgabe</a> von letzter Woche:</p>
+</div>
+<div id="energy-meter" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">EnergyMeter</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">capacity</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">level</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">EnergyMeter</span><span class="o">(</span><span class="kt">double</span> <span class="n">capacity</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">capacity</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalArgumentException</span><span class="o">(</span><span class="s">"Capacity must be non-negative"</span><span class="o">);</span>
+        <span class="o">}</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">capacity</span> <span class="o">=</span> <span class="n">capacity</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">fill</span><span class="o">(</span><span class="kt">double</span> <span class="n">energy</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">energy</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalArgumentException</span><span class="o">(</span><span class="s">"Energy must be non-negative"</span><span class="o">);</span>
+        <span class="o">}</span>
+        <span class="n">level</span> <span class="o">+=</span> <span class="n">energy</span><span class="o">;</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">level</span> <span class="o">&gt;</span> <span class="n">capacity</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">level</span> <span class="o">=</span> <span class="n">capacity</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">consume</span><span class="o">(</span><span class="kt">double</span> <span class="n">intensity</span><span class="o">,</span> <span class="kt">double</span> <span class="n">duration</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">intensity</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">||</span> <span class="n">duration</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalArgumentException</span><span class="o">(</span><span class="s">"Intensity and duration must be non-negative"</span><span class="o">);</span>
+        <span class="o">}</span>
+        <span class="kt">double</span> <span class="n">energy</span> <span class="o">=</span> <span class="n">intensity</span> <span class="o">*</span> <span class="n">duration</span><span class="o">;</span>
+        <span class="n">level</span> <span class="o">-=</span> <span class="n">energy</span><span class="o">;</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">level</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">level</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn wir den Konstruktor und die Methoden betrachten, scheint folgende Invariante zu gelten: Die Kapazität des Energy-Meters ist immer grösser oder gleich 0. Der Konstruktor stellt dies sicher, indem er eine Exception wirft, wenn eine negative Kapazität als Parameter übergeben wird.
+Wenn der Konstruktor eine Exception wirft (ohne, dass er <code>this</code> in irgendeine Variable gespeichert hat), ist garantiert, dass kein (erreichbares) <code>EnergyMeter</code>-Objekt mit negativer Kapazität initialisiert werden kann.
+Zudem wird die Kapazität in keiner Methode verändert.</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Es ist so noch nicht ausgeschlossen, dass <em>Client-Code</em> Attribute verändert und damit potenziell eine Klasseninvariante zerstört.
+Wie Du das verhindern kannst, lernst Du später im Abschnitt über <a href="#encapsulation">Datenkapselung</a>.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Wir können die Invariante auch kurz als mathematischen Ausdruck schreiben:</p>
+</div>
+<div class="paragraph text-center">
+<p><code>capacity</code> ≥ 0.</p>
+</div>
+<div class="paragraph">
+<p>In solchen Invarianten zu denken, lässt Dich erst die volle Stärke der objektorientierten Programmierung ausschöpfen.
+An einer anderen Stelle im Programm, wo ein <code>EnergyMeter</code>-Objekt verwendet wird, kannst Du Dich auf seine Invarianten verlassen und Dich darauf konzentrieren, wie Du das Objekt verwenden willst, ohne Dir auch noch Gedanken über dessen interne Details machen zu müssen.</p>
+</div>
+<div class="paragraph">
+<p>Wie bei Schleifeninvarianten ist es ok, wenn Klasseninvarianten temporär verletzt werden.
+Betrachte nochmals folgendes <a href="../w02-dekomposition_und_invarianten/lernprogramm.html#loop-invariant-sum">Beispiel aus Woche 2</a>.
+Für diese Schleife gilt die Invariante: <em><code>sum</code> enthält die Summe der ersten <code>i</code> Elemente im Array</em>:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/loop-invariant.png" alt="loop invariant" width="380">
+</div>
+</div>
+<div class="paragraph">
+<p>Die Invariante gilt <em>vor und nach</em> jedem Schleifendurchlauf, aber nicht unbedingt <em>während</em> eines Schleifendurchlaufs.
+Nach der Zeile <code>sum = sum + a[i]</code> gilt die Invariante gerade nicht, weil <code>i</code> noch nicht erhöht wurde.</p>
+</div>
+<div class="paragraph">
+<p>Bei Klasseninvarianten ist es ähnlich: Die Invariante muss <em>am Anfang und am Ende</em> von jeder Ausführung einer Methode gelten, aber nicht unbedingt <em>während</em> der Ausführung.
+Als Beispiel gilt für die <code>EnergyMeter</code>-Klasse offenbar eine weitere Invariante:</p>
+</div>
+<div class="paragraph text-center">
+<p><code>level</code> ≤ <code>capacity</code>.</p>
+</div>
+<div class="paragraph">
+<p>Diese wird in der Methode <code>fill</code> temporär verletzt, nämlich nach der Zuweisung <code>level += energy</code>, bevor die <code>if</code>-Anweisung den Füllstand wieder auf <code>capacity</code> begrenzt:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/class-invariant.png" alt="class invariant" width="400">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_übung_klasseninvarianten">Übung: Klasseninvarianten</h3>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Betrachte nochmals die <a href="#energy-meter">Energy-Meter-Klasse</a> von oben und erkläre <em>genau</em>, wie die Invariante <code>level</code> ≤ <code>capacity</code> durch den Konstruktor hergestellt und durch die Methoden aufrechterhalten wird.
+Betrachte dazu <em>jede</em> Zuweisung zu den Attributen in der Klasse.</p>
+</li>
+<li>
+<p>Welche weiteren Klasseninvarianten liegen für die Klasse <code>EnergyMeter</code> offenbar vor?
+Formuliere sie in Worten oder als mathematische Ausdrücke und erkläre sie wieder genau.</p>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Erklärung <code>level</code> ≤ <code>capacity</code>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>level</code> wird mit <code>0.0</code> initialisiert und laut der ersten Invariante gilt: <code>capacity</code> ≥ 0.</p>
+</li>
+<li>
+<p><code>level</code> kann in <code>fill</code> nicht grösser als <code>capacity</code> werden, dafür sorgt die <code>if</code>-Anweisung am Ende der Methode.</p>
+</li>
+<li>
+<p><code>level</code> kann in <code>consume</code> durch <code>level ‑= energy</code> nicht grösser werden, da <code>energy</code> nicht negativ sein kann (da <code>intensity</code> und <code>duration</code> nicht negativ sein können).</p>
+</li>
+<li>
+<p><code>level</code> kann in <code>consume</code> durch <code>level = 0</code> nicht grösser als <code>capacity</code> werden, aufgrund der ersten Invariante <code>capacity</code> ≥ 0.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Es liegen zwei weitere Invarianten vor:</p>
+<div class="openblock">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>level</code> ≥ 0,</p>
+</li>
+<li>
+<p>die <code>capacity</code> eines bestimmten <code>EnergyMeter</code>-Objekts bleibt immer gleich.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Erklärung <code>level</code> ≥ 0:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><code>level</code> wird mit <code>0.0</code> initialisiert.</p>
+</li>
+<li>
+<p><code>level</code> kann in <code>fill</code> durch <code>level += energy</code> nicht kleiner werden, da <code>energy</code> nicht negativ sein kann.</p>
+</li>
+<li>
+<p><code>level</code> kann in <code>fill</code> durch <code>level = capacity</code> nicht negativ werden, aufgrund der ersten Invariante <code>capacity</code> ≥ 0.</p>
+</li>
+<li>
+<p><code>level</code> kann in <code>consume</code> nicht negativ werden, dafür sorgt die <code>if</code>-Anweisung am Ende der Methode.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Erklärung dafür, dass <code>capacity</code> konstant bleibt: Es gibt keine Methode, die <code>capacity</code> verändert.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="pre-postconditions">5.2. Pre- &amp; Postconditions</h3>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Ein Konzept, das eng mit Klasseninvarianten zusammenhängt, sind <em>Preconditions</em> und <em>Postconditions</em> (oder auf gut Deutsch <em>Vor- und Nachbedingungen</em>).
+Im Gegensatz zu Klasseninvarianten, welche vor und nach <em>jedem</em> Aufruf einer Methode gelten, beziehen sich Pre- und Postconditions auf einzelne Methoden (oder Konstruktoren).</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Im <a href="#energy-meter">Energy-Meter-Beispiel</a> oben gilt zum Beispiel für die Methode <code>fill</code> folgende Precondition:</p>
+</div>
+<div class="paragraph text-center">
+<p><code>energy</code> ≥ 0.</p>
+</div>
+<div class="paragraph">
+<p>Preconditions beziehen sich wie hier typischerweise auf die Parameter einer Methode, aber sie können sich auch auf den Zustand des Objekts selbst beziehen.
+Du kannst Dir zum Beispiel vorstellen, dass die Methode <code>consume</code> verlangt, dass der Füllstand des Energy-Meters genügend hoch ist, um den Energiebedarf gemäss Parameter zu decken:</p>
+</div>
+<div class="paragraph text-center">
+<p><code>level</code> ≥ <code>intensity</code> × <code>duration</code>.</p>
+</div>
+<div class="paragraph">
+<p>(Das ist hier aber nicht der Fall, stattdessen ist das Verhalten von <code>consume</code> so definiert, dass der Füllstand einfach so weit wie möglich reduziert wird.)</p>
+</div>
+<div class="paragraph">
+<p>Postconditions sagen etwas über den Zustand des Objekts oder den Rückgabewert einer Methode <em>nach</em> dem Aufruf aus.
+Zum Beispiel gilt für die Methode <code>fill</code> folgende Postcondition:</p>
+</div>
+<div class="paragraph text-center">
+<p><code>level</code> = min(old(<code>level</code>) + <code>energy</code>, <code>capacity</code>).</p>
+</div>
+<div class="paragraph">
+<p>Mit «old(…)» wird der Wert des Ausdrucks <em>vor</em> dem Methodenaufruf bezeichnet und «min(…)» ist die mathematische Minimum-Funktion, welche den kleineren der beiden Parameter zurückgibt.
+Die Postcondition sagt also aus, dass der Füllstand nach dem Aufruf von <code>fill</code> gleich dem alten Füllstand plus der zugeführten Energie ist, aber höchstens gleich der Kapazität.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Der entscheidende Zusammenhang zwischen Pre- und Postconditions lautet: <em>Wenn alle Preconditions einer Methode vor dem Aufruf gelten, dann gelten die Postconditions nach dem Aufruf.</em> Es gibt also einen logischen Zusammenhang zwischen Pre- und Postconditions, im mathematischen Sinn der <a href="https://de.wikipedia.org/wiki/Implikation" target="_blank" rel="noopener">Implikation</a>.
+So über die Methoden in Deinem Programm nachzudenken, hilft Dir, sie richtig zu implementieren und zu verwenden.</p>
+</div>
+<div class="paragraph">
+<p>Klasseninvarianten sind nichts anderes als Pre- <em>und</em> Postconditions, die für <em>jede</em> Methode einer Klasse gelten (und zusätzlich als Postcondition für den Konstruktor).
+Preconditions und Klasseninvarianten hängen also eng zusammen: Wenn Du Dir überlegst, welche Klasseninvarianten für eine Klasse gelten sollen, dann musst Du gleichzeitig überlegen, welche Preconditions für die Methoden der Klasse gelten sollen.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>In der <code>EnergyMeter</code>-Klasse oben ist die Klasseninvariante <code>level</code> ≥ 0 zum Beispiel abhängig von der Precondition <code>energy</code> ≥ 0 der Methode <code>fill</code>: Nur wenn <code>energy</code> nicht negativ ist, kann <code>level</code> durch <code>fill</code> nicht reduziert und potenziell negativ werden.</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wie Invarianten können Pre- und Postconditions nicht nur für Methoden, sondern für beliebige Programmsegmente bestimmt werden.
+Zum Beispiel werden sogenannte <a href="https://de.wikipedia.org/wiki/Hoare-Kalk%C3%BCl#Hoare-Tripel" target="_blank" rel="noopener"><em>Hoare-Tripel</em></a> verwendet, um die Korrektheit von Programmen mathematisch zu beweisen (also nicht nur für bestimmte Eingaben zu testen).
+So weit gehen wir in diesem Modul nicht, aber die grundlegende Denkweise mit Invarianten, Pre- und Postconditions solltest Du verstehen und auf Klassen anwenden können.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dokumentation_datenkapselung">6. Dokumentation &amp; Datenkapselung</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="../w01-programmieren/lernprogramm.html#programming-as-communication">Programme sind ein Kommunikationsmittel</a>, also solltest Du (zumindest) Klasseninvarianten und Preconditions nicht nur im Kopf haben, sondern im Programm ausdrücken.
+Verschiedene Programmiersprachen bieten dafür unterschiedlich viel Unterstützung.
+Die Programmiersprachen <em>D</em> und <em>Eiffel</em> haben zum Beispiel eine spezielle Syntax für solche Bedingungen, mit der man Checks definieren kann, die automatisch vor, bzw. nach jedem Aufruf einer Methode ausgeführt werden.</p>
+</div>
+<div class="paragraph">
+<p>Java hat keine direkte Unterstützung für Klasseninvarianten oder Preconditions, aber ermöglicht das Durchsetzen durch den Klassen-Code mittels einer Kombination von verschiedenen Techniken, unter anderem durch Exceptions, wie <a href="#energy-meter">oben</a> gezeigt.
+Wie das geht, lernst Du weiter unten in diesem Abschnitt.</p>
+</div>
+<div class="paragraph">
+<p>In wieder anderen Sprachen wie <em>Python</em> sind Objekte so flexibel, dass es praktisch unmöglich ist, Invarianten im Klassen-Code durchzusetzen.
+In solchen Sprachen verlässt man sich typischerweise auf Dokumentation und Konventionen, z. B. indem man Attribute mit einem Unterstrich schreibt, wenn sie nicht direkt vom Client-Code verwendet werden dürfen (z. B. <code>_level</code> statt <code>level</code>).</p>
+</div>
+<div class="sect2">
+<h3 id="_objektverhalten_dokumentieren">6.1. Objektverhalten dokumentieren</h3>
+<div class="paragraph">
+<p>Auch in Java ist es üblich, das Objektverhalten zu dokumentieren, mittels spezieller Kommentare oberhalb von Klassen und Methoden.
+Die Methode <code>fill</code> von vorher könnte zum Beispiel so dokumentiert werden:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="cm">/**
+ * Increases the level of this energy meter by the given amount of
+ * energy, up to the capacity of this meter. If the meter is already
+ * full, this method has no effect.
+ *
+ * @param energy the amount of energy to add; must be non-negative
+ * @throws IllegalArgumentException if energy is negative
+ */</span>
+<span class="kd">public</span> <span class="kt">void</span> <span class="nf">fill</span><span class="o">(</span><span class="kt">double</span> <span class="n">energy</span><span class="o">)</span> <span class="o">{</span>
+    <span class="c1">// ...</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Kommentare, die mit <code>/**</code> beginnen, werden <em>Javadoc-Kommentare</em> genannt und werden von gewissen Werkzeugen und IDEs speziell behandelt.
+Wenn Du z. B. in IntelliJ mit der Maus über einen Methodenaufruf fährst, wird der Javadoc-Kommentar der Methode angezeigt, wenn die Dokumentation oder der Quellcode der Methode verfügbar ist:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="../w03-objekte-klassen/resources/intellij-hover.png" alt="intellij hover" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Klasseninvarianten können ebenfalls in Javadoc-Kommentaren dokumentiert werden, zum Beispiel so:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="cm">/**
+ * An energy meter with a certain capacity and current level. The
+ * capacity is non-negative and constant. The level is always
+ * between 0 and the capacity, inclusive.
+ */</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">EnergyMeter</span> <span class="o">{</span>
+    <span class="c1">// ...</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Diese Dokumentation wird in IDEs angezeigt, wenn Du mit der Maus irgendwo im Code über den Klassennamen fährst.</p>
+</div>
+</div>
+</div>
+<div class="openblock lib-box">
+<div class="content">
+<div class="paragraph">
+<p>Es ist auch möglich, die gesamte Dokumentation für eine Klasse automatisiert als HTML-Seite zu exportieren.
+Die Dokumentation der oben abgebildeten <code>Gui</code>-Klasse (genaugenommen des <code>Gui</code>-<em>Interfaces</em>) ist zum Beispiel hier verfügbar: <a href="https://gui.pages.fhnw.ch/gui/apidocs/ch/trick17/gui/Gui.html" target="_blank" rel="noopener">Interface Gui</a>.</p>
+</div>
+</div>
+</div>
+<div class="openblock test-box">
+<div class="content">
+<div class="paragraph">
+<p>Wenn Deine IDE solche Dokumentation nicht anzeigt, kann es sein, dass Du sie zu einer importierten Library erst noch dazu laden musst.
+In IntelliJ kannst Du dafür einen Button im <em>Maven Tool Window</em> benutzen:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/download-doc-button.png" alt="download doc button">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="encapsulation">6.2. Datenkapselung</h3>
+<div class="paragraph">
+<p>Dokumentation ist ein guter erster Schritt, um Klasseninvarianten festzuhalten.
+Die meisten Programmiersprachen bieten aber zusätzliche Mittel, welche Vorteile gegenüber reiner Dokumentation bieten.</p>
+</div>
+<div class="paragraph">
+<p>Das Hauptproblem von Dokumentation in Form von Kommentaren ist, dass sie missverstanden oder schlicht nicht beachtet werden kann.
+Wenn dann eine Klasseninvariante verletzt wird, könnte der Fehler irgendwo im Klassen- oder im Client-Code liegen.
+Deshalb ist es besser, wenn der Code einer Klasse die Invarianten gegenüber dem Client-Code auch <em>durchsetzt</em>.</p>
+</div>
+<div class="paragraph">
+<p>Beachte als Beispiel folgenden Client-Code für die <code>EnergyMeter</code>-Klasse von vorher:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">EnergyMeter</span> <span class="n">meter</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">EnergyMeter</span><span class="o">(</span><span class="mi">100</span><span class="o">);</span>
+<span class="n">meter</span><span class="o">.</span><span class="na">level</span> <span class="o">=</span> <span class="mi">120</span><span class="o">;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die Invariante <code>level</code> ≤ <code>capacity</code> wurde damit ganz einfach verletzt!
+Genauso könnte der Client-Code auch die anderen Invarianten verletzen, indem er das Attribut <code>capacity</code> verändert.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Damit Du maximal von Klasseninvarianten profitieren kannst, sollten sie nicht vom Client-Code verletzt werden können.
+Das verringert die Fehleranfälligkeit des Programms und vereinfacht etwaiges Debugging.
+Wenn zum Beispiel tatsächlich einmal eine Invariante verletzt wird, kannst Du die Fehlersuche auf die jeweilige Klasse beschränken.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>In Java und in vielen anderen Programmiersprachen erreichst Du das, indem Du den direkten Zugriff auf die Attribute einer Klasse von ausserhalb der Klasse verbietest.
+Dazu deklarierst Du die Attribute mit einem <em>Sichtbarkeits-Modifier</em> als <code>private</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">EnergyMeter</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">capacity</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">level</span><span class="o">;</span>
+    <span class="c1">// ...</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Damit ist jeglicher Zugriff auf die Attribute <code>capacity</code> und <code>level</code> von ausserhalb der Klasse <code>EnergyMeter</code> unterbunden.
+Der Client-Code von oben kompiliert so nicht mehr und die Invarianten können nun nicht mehr verletzt werden.</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Tatsächlich gibt es Wege, den Schutz von <code>private</code> unter Umständen zu umgehen, z. B. mittels <a href="https://dev.java/learn/reflection/" target="_blank" rel="noopener"><em>Reflection</em></a>.
+Trotzdem ist <code>private</code> in Java ein hervorragendes Mittel zum Durchsetzen von Invarianten, denn erstens verhindert es Zugriffe aufgrund von Versehen oder Schlampigkeit und zweitens ist der Zugriff auf <code>private</code>-Attribute in neueren Versionen von Java auch über Reflection nicht mehr uneingeschränkt möglich.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Diese Idee, den internen Zustand eines Objekts auf den Klassen-Code einzuschränken, nennt man <em>Datenkapselung</em> (engl. <em>encapsulation</em>).
+Es handelt sich um ein zentrales Konzept der objektorientierten Programmierung und bringt neben dem Durchsetzen von Klasseninvarianten weitere Vorteile, die Du im Laufe des Semesters lernen wirst.</p>
+</div>
+<div class="paragraph">
+<p><a href="../w03-objekte-klassen/lernprogramm.html#real-world-and-software-objects">Letzte Woche</a> haben wir ein altes Radio als Beispiel für ein Objekt mit Eigenschaften und Verhalten verwendet.
+Das Beispiel funktioniert auch für Datenkapselung:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/encapsulation-radio.png" alt="encapsulation radio" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Als «Client» des Radios hast Du nur Zugriff auf die Knöpfe, Schalter und Anzeigen aussen am Radio.
+Der interne Aufbau ist hingegen verborgen und kann nicht ohne Weiteres von aussen beeinflusst werden.
+Der Hersteller des Radios muss sich deshalb nicht darum sorgen, dass Du plötzlich irgendwo Strom anlegst oder einen Drehknopf weiterdrehst als vorgesehen.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sichtbarkeit_packages">6.3. Sichtbarkeit &amp; Packages</h3>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Zwischen <code>public</code> und <code>private</code> gibt es in Java noch zwei weitere Sichtbarkeitsstufen:</p>
+</div>
+<table class="tableblock frame-ends grid-none stripes-even fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Modifier</th>
+<th class="tableblock halign-left valign-top">Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>public</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Element ist <em>von überall her</em> zugreifbar.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>protected</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Element ist von Klassen <em>im gleichen Package und in Subklassen</em> zugreifbar. Diese Sichtbarkeit werden wir bis auf Weiteres nicht verwenden.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(kein Modifier)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Element ist von Klassen im gleichen <em>Package</em> zugreifbar.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>private</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Element ist <em>innerhalb der gleichen Klasse</em> zugreifbar.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Sämtliche Sichtbarkeiten können für Attribute, Methoden und Konstruktoren verwendet werden.
+Methoden und Konstruktoren wurden bisher immer mit <code>public</code> deklariert, aber auch diese können beispielsweise <code>private</code> gemacht werden, wenn sie nicht Teil der öffentlichen Schnittstelle der Klasse sein sollen, sondern nur intern verwendet werden.</p>
+</div>
+<div class="paragraph">
+<p>Die beiden mittleren Sichtbarkeitsstufen beziehen sich auf <em>Packages</em>.
+Du bist in den Übungen bereits mit Packages in Berührung gekommen und hast vielleicht angenommen, dass sie dazu dienen, zusammengehörige Klassen zu gruppieren.
+Das ist auch richtig, aber Packages haben eben auch eine Bedeutung für die Sichtbarkeit.</p>
+</div>
+<div class="paragraph">
+<p>So ist es möglich, den Klassen im gleichen Package gezielt Zugriff auf bestimmte Elemente zu gewähren, ohne diese für alle Klassen im Programm zugänglich zu machen.
+Ohne gute Gründe ist das allerdings nicht empfehlenswert, da es die Verantwortung, Invarianten einzuhalten, auf mehrere Klassen verteilt.</p>
+</div>
+<div class="paragraph">
+<p>Die <code>protected</code>-Sichtbarkeit, und was <em>Subklassen</em> sind, brauchst Du vorerst nicht zu verstehen.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_zugriffsmethoden">6.4. Zugriffsmethoden</h3>
+<div class="paragraph">
+<p>Oft ist die vollständige Unterbindung des Zugriffs von ausserhalb der Klasse (oder des Packages) zu restriktiv.
+In der letzten Version von <code>EnergyMeter</code> kann der Client-Code den Füllstand oder die Kapazität nicht mal mehr <em>auslesen</em>!</p>
+</div>
+<div class="paragraph">
+<p>Um weiterhin lesenden Zugriff zu erlauben, definierst Du ganz einfach Methoden, die den jeweiligen Wert eines Attributs zurückgeben:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">EnergyMeter</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">capacity</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">level</span><span class="o">;</span>
+    <span class="c1">// ...</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">getCapacity</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">capacity</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">getLevel</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">level</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Der Client-Code zum Auslesen der Kapazität und des Füllstands könnte dann so aussehen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">EnergyMeter</span> <span class="n">meter</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">EnergyMeter</span><span class="o">(</span><span class="mi">100</span><span class="o">);</span>
+<span class="kt">double</span> <span class="n">cap</span> <span class="o">=</span> <span class="n">meter</span><span class="o">.</span><span class="na">getCapacity</span><span class="o">();</span>
+<span class="kt">double</span> <span class="n">lvl</span> <span class="o">=</span> <span class="n">meter</span><span class="o">.</span><span class="na">getLevel</span><span class="o">();</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Solche Methoden, die den Wert eines Attributs zurückgeben, nennt man in Java <em>Getter-Methoden</em>, weil man sie traditionell mit <code>get</code> schreibt.
+Sie sind in Java sehr gebräuchlich und werden zum Teil automatisch von Entwicklungsumgebungen oder sogar vom Compiler generiert (im Fall von <a href="https://dev.java/learn/records/" target="_blank" rel="noopener"><em>Records</em></a>, wobei sie in diesem Fall aber nicht <code>getXxx()</code> sondern einfach <code>xxx()</code> heissen).</p>
+</div>
+<div class="paragraph">
+<p>Es gibt auch das Gegenstück zu Getter-Methoden, sogenannte <em>Setter-Methoden</em>, die den Wert eines Attributs setzen.
+Das klingt auf den ersten Blick so, als wäre damit der Schutz durch <code>private</code> vollständig aufgehoben, aber das ist nicht der Fall: In einer Setter-Methode kannst Du beliebige Checks einbauen, um Klasseninvarianten aufrechtzuerhalten.
+Zum Beispiel könnte eine Setter-Methode für <code>level</code> in <code>EnergyMeter</code> so aussehen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">void</span> <span class="nf">setLevel</span><span class="o">(</span><span class="kt">double</span> <span class="n">level</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">level</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">||</span> <span class="n">level</span> <span class="o">&gt;</span> <span class="n">capacity</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalArgumentException</span><span class="o">(</span><span class="s">"Level out of range"</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="k">this</span><span class="o">.</span><span class="na">level</span> <span class="o">=</span> <span class="n">level</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Andere Programmiersprachen lösen Datenkapselung zum Teil leicht anders, aber das grundlegende Prinzip ist immer dasselbe: Der direkte Zugriff auf den Zustand eines Objekts wird auf einen kleinen Bereich im Programm, typischerweise den Klassen-Code, beschränkt.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_übung_gekapselte_klasse">Übung: Gekapselte Klasse</h3>
+<div class="paragraph">
+<p>Stelle aus folgenden Zeilen eine Klasse <code>Gutschein</code> zusammen, mit einem Attribut für den Gutscheinbetrag, welcher zu Beginn 100 CHF ist.
+Die Klasse soll korrekt gekapselt sein und folgende Klasseninvarianten durchsetzen:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Der Betrag ist nie negativ.</p>
+</li>
+<li>
+<p>Der Betrag wird nie erhöht.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Verwende folgende Reihenfolge: Attribut, Getter, Setter.</p>
+</div>
+<script>
+    parsonsProblem(`
+        public class Gutschein {
+            private int betrag = 100;
+            public int getBetrag() {
+                return betrag;
+            }
+            public void setBetrag(int betrag) {
+                if (betrag >= 0 && betrag <= this.betrag) {
+                    this.betrag = betrag;
+                }
+            }
+        }
+        int betrag = 100; #distractor
+        public int betrag = 100; #distractor
+        IO.println(betrag); #distractor
+        if (betrag >= 0) { #distractor
+        if (this.betrag >= 0 && this.betrag <= betrag) { #distractor
+    `);
+</script>
+</div>
+<div class="sect2">
+<h3 id="_datenkapselung_und_aliasing">6.5. Datenkapselung und Aliasing</h3>
+<div class="paragraph">
+<p>Richtig angewendet, kannst Du mittels Datenkapselung praktisch alle möglichen Invarianten im Klassen-Code durchsetzen.
+Allerdings musst Du wieder auf Aliasing aufpassen.
+Betrachte folgende Variante der <code>Line</code>-Klasse:</p>
+</div>
+<div id="encapsulation-aliasing-problem" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Line</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="nc">Point</span> <span class="n">start</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="nc">Point</span> <span class="n">end</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Line</span><span class="o">(</span><span class="nc">Point</span> <span class="n">start</span><span class="o">,</span> <span class="nc">Point</span> <span class="n">end</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">start</span><span class="o">.</span><span class="na">x</span> <span class="o">==</span> <span class="n">end</span><span class="o">.</span><span class="na">x</span> <span class="o">&amp;&amp;</span> <span class="n">start</span><span class="o">.</span><span class="na">y</span> <span class="o">==</span> <span class="n">end</span><span class="o">.</span><span class="na">y</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalArgumentException</span><span class="o">();</span>
+        <span class="o">}</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">start</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="n">start</span><span class="o">.</span><span class="na">x</span><span class="o">,</span> <span class="n">start</span><span class="o">.</span><span class="na">y</span><span class="o">);</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">end</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="n">end</span><span class="o">.</span><span class="na">x</span><span class="o">,</span> <span class="n">end</span><span class="o">.</span><span class="na">y</span><span class="o">);</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">Point</span> <span class="nf">getStart</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">start</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">Point</span> <span class="nf">getEnd</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">end</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Auf den ersten Blick scheint die Invariante zu gelten, dass eine <code>Line</code> nicht Länge 0 haben kann: Der Konstruktor prüft die Bedingung bei der Initialisierung, <code>start</code> und <code>end</code> sind <code>private</code> und es gibt keine Setter-Methoden um <code>start</code> oder <code>end</code> später zu ändern.
+Durch defensive copying im Konstruktor ist auch garantiert, dass in den Attributen keine bereits existierenden <code>Point</code>-Objekte gespeichert werden.
+Trotzdem kann der Client-Code den Zustand dieser aus drei Objekten bestehenden <code>Line</code> verändern.
+Siehst Du, wie?</p>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>Auflösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Client-Code kann die Getter-Methoden verwenden, um Referenzen auf die <code>Point</code>-Objekte zu erhalten, und dann deren Attribute verändern (falls keine weiteren Restriktionen in <code>Point</code> bestehen):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Line</span> <span class="n">line</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Line</span><span class="o">(</span><span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">),</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">));</span>
+<span class="nc">Point</span> <span class="n">start</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="na">getStart</span><span class="o">();</span> <span class="c1">// Aliasing!</span>
+<span class="n">start</span><span class="o">.</span><span class="na">setY</span><span class="o">(</span><span class="mi">1</span><span class="o">);</span>                 <span class="c1">// Invariante verletzt!</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das Objektdiagramm zu dieser Situation zeigt das Problem deutlich:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/encapsulation-aliasing-problem.png" alt="encapsulation aliasing problem" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Damit wird der Startpunkt der Linie verändert, obwohl es keine Setter-Methoden in <code>Line</code> gibt und die Klasse somit den Anschein erweckt, unveränderlich zu sein.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Datenkapselung mittels <code>private</code> erstreckt sich also nur auf die jeweiligen Attribute, aber nicht auf die Objekte, auf die diese Attribute verweisen.</p>
+</div>
+<div class="paragraph">
+<p>Um die Invariante in <code>Line</code> durchzusetzen (ohne <code>Point</code> zu verändern), müssten auch die Getter-Methoden defensive copying verwenden:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="nc">Point</span> <span class="nf">getStart</span><span class="o">()</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="k">new</span> <span class="nf">Point</span><span class="o">(</span><span class="n">start</span><span class="o">.</span><span class="na">x</span><span class="o">,</span> <span class="n">start</span><span class="o">.</span><span class="na">y</span><span class="o">);</span>
+<span class="o">}</span>
+
+<span class="kd">public</span> <span class="nc">Point</span> <span class="nf">getEnd</span><span class="o">()</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="k">new</span> <span class="nf">Point</span><span class="o">(</span><span class="n">end</span><span class="o">.</span><span class="na">x</span><span class="o">,</span> <span class="n">end</span><span class="o">.</span><span class="na">y</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Nur so ist die <code>Line</code>-Klasse vollständig gekapselt, da keine Referenzen zu den <code>Point</code>-Objekten mehr die Klasse verlassen.
+Du siehst aber auch, dass diese Lösung je nach Client-Code ineffizient sein kann, da nun nicht mehr nur beim Initialisieren, sondern bei <em>jedem Zugriff</em> auf die Punkte Objekt-Kopien erstellt werden.
+Das kann einen substanziellen Einfluss auf die Laufzeit und den Speicherverbrauch des Programms haben.</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Moderne Implementationen der Java-Laufzeitumgebung (JVM) können zum Teil <a href="https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html#GUID-6BD8FCB5-995B-4AE9-BFAA-B2C7DE2BA5CD" target="_blank" rel="noopener">erkennen</a>, wenn das Kopieren eines Objekts unnötig ist (unter anderem, wenn der Client-Code es nicht modifiziert) und optimieren dann die Kopieroperation weg.
+Die Bedingungen dafür sind aber komplex und Du solltest im Allgemeinen besser nicht davon ausgehen, dass Kopieroperationen wegoptimiert werden.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="immutable-objects">7. Unveränderliche Objekte</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Mit den möglichen Nachteilen von defensive copying im Hinterkopf, lernst Du zum Schluss noch einen zweiten Ansatz zum Vermeiden von Aliasing-Problemen und damit auch zum Durchsetzen von bestimmten Klasseninvarianten: <em>Unveränderlichkeit</em> (engl. <em>immutability</em>).</p>
+</div>
+<div class="sect2">
+<h3 id="_unveränderliche_objekte_aliasing">7.1. Unveränderliche Objekte &amp; Aliasing</h3>
+<div class="paragraph">
+<p>Gehen wir nochmals zurück zur <a href="#composition-naive">ersten Version</a> von <code>Line</code>, ohne defensive copying.
+Wir haben die dadurch vorhandenen Aliasing-Probleme bisher ausschliesslich aus der Perspektive der <em>Referenzen</em> betrachtet.
+Im <a href="#overlapping-state">ersten Fall</a> war das Problem, dass zwei Objekte Referenzen auf das gleiche interne Objekt enthalten, im <a href="#encapsulation-aliasing-problem">zweiten Fall</a>, dass der <em>Client-Code</em> eine Referenz auf ein internes Objekt hat:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/aliasing-problems-references.png" alt="aliasing problems references" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>In beiden Fällen sind diese «gefährlichen» Referenzen aber nur ein Problem, weil sie es erlauben, die Objekte zu verändern, auf die sie verweisen.
+Als zweite Perspektive betrachten wir deshalb die <em>veränderbaren Elemente</em> der Objektzustände.</p>
+</div>
+<div class="paragraph">
+<p>Ohne weitere Einschränkungen ist der gesamte Zustand von <em>allen</em> Objekten veränderbar:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/aliasing-problems-mutable-state.png" alt="aliasing problems mutable state" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>Der zweite Lösungsansatz besteht nun darin, bestimmte Objekte <em>unveränderlich</em> zu machen.
+Betrachte dazu folgende Version der <code>Point</code>-Klasse:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Point</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">x</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">y</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Point</span><span class="o">(</span><span class="kt">double</span> <span class="n">x</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">y</span> <span class="o">=</span> <span class="n">y</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">getX</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">x</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">getY</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">y</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In dieser Version gibt es keine Setter-Methoden und die Attribute sind <code>private</code>.
+Es gilt also die Invariante, dass die Koordinaten eines <code>Point</code>-Objekts nach der Initialisierung nie mehr verändert werden können.
+Mit dieser Version von <code>Point</code> sieht das Bild von vorher so aus (unveränderliche Objekte sind mit dem <span class="image"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="12"><!--! Font Awesome Free 6.7.2 by @fontawesome - <a href="https://fontawesome.com" class="bare">https://fontawesome.com</a> License - <a href="https://fontawesome.com/license/free" class="bare">https://fontawesome.com/license/free</a> (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M224 0c17.7 0 32 14.3 32 32l0 30.1 15-15c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-49 49 0 70.3 61.4-35.8 17.7-66.1c3.4-12.8 16.6-20.4 29.4-17s20.4 16.6 17 29.4l-5.2 19.3 23.6-13.8c15.3-8.9 34.9-3.7 43.8 11.5s3.8 34.9-11.5 43.8l-25.3 14.8 21.7 5.8c12.8 3.4 20.4 16.6 17 29.4s-16.6 20.4-29.4 17l-67.7-18.1L287.5 256l60.9 35.5 67.7-18.1c12.8-3.4 26 4.2 29.4 17s-4.2 26-17 29.4l-21.7 5.8 25.3 14.8c15.3 8.9 20.4 28.5 11.5 43.8s-28.5 20.4-43.8 11.5l-23.6-13.8 5.2 19.3c3.4 12.8-4.2 26-17 29.4s-26-4.2-29.4-17l-17.7-66.1L256 311.7l0 70.3 49 49c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-15-15 0 30.1c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-30.1-15 15c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l49-49 0-70.3-61.4 35.8-17.7 66.1c-3.4 12.8-16.6 20.4-29.4 17s-20.4-16.6-17-29.4l5.2-19.3L48.1 395.6c-15.3 8.9-34.9 3.7-43.8-11.5s-3.7-34.9 11.5-43.8l25.3-14.8-21.7-5.8c-12.8-3.4-20.4-16.6-17-29.4s16.6-20.4 29.4-17l67.7 18.1L160.5 256 99.6 220.5 31.9 238.6c-12.8 3.4-26-4.2-29.4-17s4.2-26 17-29.4l21.7-5.8L15.9 171.6C.6 162.7-4.5 143.1 4.4 127.9s28.5-20.4 43.8-11.5l23.6 13.8-5.2-19.3c-3.4-12.8 4.2-26 17-29.4s26 4.2 29.4 17l17.7 66.1L192 200.3l0-70.3L143 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l15 15L192 32c0-17.7 14.3-32 32-32z"/></svg></span> -Symbol für «eingefroren» gekennzeichnet):</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/immutable-objects.png" alt="immutable objects" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>Der Zustand der <code>Line</code>-Objekte besteht weiterhin aus allen Objekten innerhalb der gestrichelten Linien, aber nur Attribute, welche sich direkt in den <code>Line</code>-Objekten selbst befinden, sind veränderbar.
+Es ist also nicht mehr möglich, ein <code>Line</code>-Objekt indirekt über die Modifikation eines <code>Point</code>-Objekts zu ändern.
+Stattdessen könnte der Client-Code neu so aussehen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Point</span> <span class="n">origin</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span>
+<span class="nc">Line</span> <span class="n">line1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Line</span><span class="o">(</span><span class="n">origin</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">1</span><span class="o">,</span> <span class="mi">2</span><span class="o">));</span>
+<span class="nc">Line</span> <span class="n">line2</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Line</span><span class="o">(</span><span class="n">origin</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">3</span><span class="o">,</span> <span class="mi">4</span><span class="o">));</span>
+
+<span class="c1">// move line1 by 10 units to the right</span>
+<span class="n">line1</span><span class="o">.</span><span class="na">start</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="n">line1</span><span class="o">.</span><span class="na">start</span><span class="o">.</span><span class="na">getX</span><span class="o">()</span> <span class="o">+</span> <span class="mi">10</span><span class="o">,</span> <span class="n">line1</span><span class="o">.</span><span class="na">start</span><span class="o">.</span><span class="na">getY</span><span class="o">());</span>
+<span class="n">line1</span><span class="o">.</span><span class="na">end</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="n">line1</span><span class="o">.</span><span class="na">end</span><span class="o">.</span><span class="na">getX</span><span class="o">()</span> <span class="o">+</span> <span class="mi">10</span><span class="o">,</span> <span class="n">line1</span><span class="o">.</span><span class="na">end</span><span class="o">.</span><span class="na">getY</span><span class="o">());</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Es müssen also <em>neue</em> Objekte erstellt und in <code>line1</code> gespeichert werden, anders können <code>Line</code>s nicht mehr geändert werden.
+Nach diesem Programmsegment sieht das Objektdiagramm so aus:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/immutable-objects-replaced.png" alt="immutable objects replaced" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Die vorherigen <code>Point</code>-Objekte von <code>line1</code> sind weiterhin da, aber <code>line1</code> enthält jetzt Referenzen auf zwei <em>neue</em> <code>Point</code>-Objekte.
+Dadurch wird <code>line2</code> nicht von der Änderung beeinflusst.
+Tatsächlich spielt es nun gar keine Rolle mehr, ob sich die Zustände von <code>line1</code> und <code>line2</code> überschneiden, <em>solange die Überschneidung nur unveränderliche Objekte betrifft</em>.</p>
+</div>
+<div class="paragraph">
+<p>Genauso können unveränderliche Objekte das Problem von unvollständiger Kapselung durch direkte Referenzen auf interne Objekte lösen.
+Selbst wenn der Client-Code eine Referenz auf ein internes Objekt hat, kann er dessen Zustand nicht verändern.
+Klasseninvarianten können so auch ohne defensive copying durchgesetzt werden.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_denken_in_unveränderlichen_objekten">7.2. Denken in unveränderlichen Objekten</h3>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Unveränderliche Objekte machen es Dir leichter, über den Programmzustand nachzudenken.
+Im <code>Line</code>-<code>Point</code>-Beispiel musst Du dank der Unveränderlichkeit von <code>Point</code> nur noch über den Zustand der <code>Line</code>-Objekte selbst nachdenken; die <code>Point</code>-Objekte kannst Du hingegen wie einfache <em>Werte</em> betrachten, ähnlich den primitiven Datentypen <code>int</code>, <code>double</code>, etc.:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/objects-as-values.png" alt="objects as values" width="300">
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Tatsächlich gibt es eine Menge von zusammengesetzten Daten, welche sich (die meisten) Menschen eher als Werte statt als veränderliche Objekte vorstellen, zum Beispiel:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Strings, z. B. <em>Programmieren 1</em>.
+Das ist auch der Grund, weshalb wir Strings bisher (mit <a href="#strings-as-objects">Ausnahmen</a>) nicht als separate Objekte dargestellt haben.</p>
+</li>
+<li>
+<p>Datumsangaben, z. B. <em>1. Januar 1970</em></p>
+</li>
+<li>
+<p>Uhrzeiten, z. B. <em>18:00 Uhr</em></p>
+</li>
+<li>
+<p>Pfade in Dateisystemen, z. B. <em>C:\Users\Alice\Documents</em></p>
+</li>
+<li>
+<p>RGB-Farben, z. B. <em>(255, 0, 0)</em></p>
+</li>
+<li>
+<p>Geldbeträge inkl.
+Währung, z. B. <em>100 CHF</em></p>
+</li>
+<li>
+<p>Und eben geometrische Objekte, und zwar nicht nur Punkte, sondern tatsächlich auch Linien, Rechtecke, Kreise, etc.
+Je nachdem, wie <code>Line</code>-Objekte im <code>Line</code>-<code>Point</code>-Beispiel verwendet werden, könnte es also sinnvoll sein, auch <code>Line</code> unveränderlich zu machen.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In Java gibt es für viele von diesen Daten bereits vordefinierte Klassen, die tatsächlich unveränderlich sind: <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" target="_blank" rel="noopener">String</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" target="_blank" rel="noopener">LocalDate</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalTime.html" target="_blank" rel="noopener">LocalTime</a></code> und <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" target="_blank" rel="noopener">Path</a></code>.
+Allerdings hat sich die Einsicht, solche Objekte besser unveränderlich zu machen, zum Teil erst im Laufe der Zeit durchgesetzt; Objekte von gewissen älteren Klassen wie <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Date.html" target="_blank" rel="noopener">java.util.Date</a></code> und <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" target="_blank" rel="noopener">Point</a></code> (ja, gibt es tatsächlich schon) sind beispielsweise veränderlich.
+Das wird mittlerweile als schwerer Designfehler angesehen und hat dazu geführt, dass diese Klassen praktisch nicht mehr verwendet werden (ausser aus Legacy-Gründen).</p>
+</div>
+<div class="paragraph">
+<p>Später im Studium wirst Du die Möglichkeit haben, <a href="https://www.fhnw.ch/de/studium/module/9114929" target="_blank" rel="noopener"><em>funktionale Programmierung</em></a> zu lernen.
+In diesen Programmiersprachen gilt Unveränderlichkeit als Standard, nicht mal lokale «Variablen» können verändert werden.
+So weit gehen wir in diesem Modul nicht, aber Du solltest die Denkweise der Unveränderlichkeit als Werkzeug in Deiner Programmier-Toolbox haben.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_klassen_für_unveränderliche_objekte_entwerfen">7.3. Klassen für unveränderliche Objekte entwerfen</h3>
+<div class="paragraph">
+<p>Um die Arbeit mit unveränderlichen Objekten zu verbessern, lernst Du zum Schluss noch zwei bewährte Vorgehensweisen beim Entwerfen von solchen Klassen.</p>
+</div>
+<div class="sect3">
+<h4 id="_objekte_ableiten">Objekte ableiten</h4>
+<div class="paragraph">
+<p>Betrachte nochmals den Client-Code zum Verschieben einer <code>Line</code> von vorher:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Point</span> <span class="n">origin</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span>
+<span class="nc">Line</span> <span class="n">line1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Line</span><span class="o">(</span><span class="n">origin</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">1</span><span class="o">,</span> <span class="mi">2</span><span class="o">));</span>
+<span class="nc">Line</span> <span class="n">line2</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Line</span><span class="o">(</span><span class="n">origin</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="mi">3</span><span class="o">,</span> <span class="mi">4</span><span class="o">));</span>
+
+<span class="c1">// move line1 by 10 units to the right</span>
+<span class="n">line1</span><span class="o">.</span><span class="na">start</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="n">line1</span><span class="o">.</span><span class="na">start</span><span class="o">.</span><span class="na">getX</span><span class="o">()</span> <span class="o">+</span> <span class="mi">10</span><span class="o">,</span> <span class="n">line1</span><span class="o">.</span><span class="na">start</span><span class="o">.</span><span class="na">getY</span><span class="o">());</span>
+<span class="n">line1</span><span class="o">.</span><span class="na">end</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="o">(</span><span class="n">line1</span><span class="o">.</span><span class="na">end</span><span class="o">.</span><span class="na">getX</span><span class="o">()</span> <span class="o">+</span> <span class="mi">10</span><span class="o">,</span> <span class="n">line1</span><span class="o">.</span><span class="na">end</span><span class="o">.</span><span class="na">getY</span><span class="o">());</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das Erstellen von neuen <code>Point</code>-Objekten auf diese Art ist nicht nur umständlich, das Programm kommuniziert auch die Intention (Verschieben der beiden Linienpunkte) nicht mehr klar.
+Mit der originalen, veränderlichen Version von <code>Point</code> war das besser: <code>line1.start.x += 10;</code>.</p>
+</div>
+<div class="paragraph">
+<p>Um das «Ableiten» neuer Objekte von bestehenden zu erleichtern und den Client-Code klarer zu machen, kannst Du in der <code>Point</code>-Klasse Hilfsmethoden definieren, z. B. eine Methode <code>move</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Point</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">x</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kt">double</span> <span class="n">y</span><span class="o">;</span>
+
+    <span class="c1">// ...</span>
+
+    <span class="kd">public</span> <span class="nc">Point</span> <span class="nf">move</span><span class="o">(</span><span class="kt">double</span> <span class="n">dx</span><span class="o">,</span> <span class="kt">double</span> <span class="n">dy</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="k">new</span> <span class="nf">Point</span><span class="o">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">dx</span><span class="o">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">dy</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Damit lässt sich der Client-Code zum Verschieben von <code>line1</code> so schreiben:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="n">line1</span><span class="o">.</span><span class="na">start</span> <span class="o">=</span> <span class="n">line1</span><span class="o">.</span><span class="na">start</span><span class="o">.</span><span class="na">move</span><span class="o">(</span><span class="mi">10</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span>
+<span class="n">line1</span><span class="o">.</span><span class="na">end</span> <span class="o">=</span> <span class="n">line1</span><span class="o">.</span><span class="na">end</span><span class="o">.</span><span class="na">move</span><span class="o">(</span><span class="mi">10</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Vielleicht findest Du eine Methode <code>move</code> auf einem unveränderlichen Objekt unintuitiv, weil sie suggeriert, das Objekt zu verändern.
+Solche Methoden, welche eine «Veränderung» durch das Erstellen und Zurückgeben eines neuen Objekts ausdrücken, sind aber enorm gebräuchlich.
+Denke nur an die <code>String</code>-Klasse in Java, welche zahlreiche solche Methoden hat, z. B. <code>toUpperCase</code>, <code>trim</code> oder <code>replace</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_unveränderlichkeit_ausdrücken">Unveränderlichkeit ausdrücken</h4>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Durch Datenkapselung kannst Du den Zugriff auf Attribute auf den Klassen-Code beschränken.
+Das macht es relativ einfach, Unveränderlichkeit durchzusetzen; Du musst einfach darauf achten, die Attribute in den Methoden der Klasse nicht zu verändern.</p>
+</div>
+<div class="paragraph">
+<p>Um die Absicht der Unveränderlichkeit allerdings klarer zu kommunizieren und versehentliche Veränderungen zu verhindern, bieten viele Programmiersprachen zusätzliche Sprachmittel an.
+In Java kannst Du Attribute mit dem Modifier <code>final</code> deklarieren:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Point</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">double</span> <span class="n">x</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">double</span> <span class="n">y</span><span class="o">;</span>
+    <span class="c1">// ...</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Der Java-Compiler prüft für <code>final</code>-Attribute zwei Dinge:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ausserhalb von Konstruktoren dürfen keine Zuweisungen zu dem Attribut gemacht werden.
+(Initialisierungen bei der Deklaration sind erlaubt.)</p>
+</li>
+<li>
+<p>Das Attribut muss initialisiert werden, entweder direkt bei der Deklaration oder <em>genau einmal</em> im Konstruktor (sofern keine Exception geworfen wird).
+Der Compiler führt eine relativ komplexe Analyse der Konstruktoren durch und kann zum Beispiel folgende Fälle unterscheiden:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="nf">Duration</span><span class="o">(</span><span class="kt">double</span> <span class="n">seconds</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">seconds</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">seconds</span> <span class="o">=</span> <span class="n">seconds</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">seconds</span> <span class="o">=</span> <span class="o">-</span><span class="n">seconds</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="c1">// OK: this.seconds in jedem Fall initialisiert</span>
+<span class="o">}</span>
+
+<span class="kd">public</span> <span class="nf">Duration</span><span class="o">(</span><span class="kt">double</span> <span class="n">seconds</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">seconds</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">seconds</span> <span class="o">=</span> <span class="n">seconds</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="c1">// Fehler: this.seconds evtl. nicht initialisiert</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Beachte, dass <code>final</code> sich nur auf das Attribut selbst bezieht; wenn das Attribut eine Referenz auf ein Objekt enthält, kann der Zustand <em>jenes Objekts</em> weiterhin verändert werden, sofern es nicht selbst unveränderlich ist.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

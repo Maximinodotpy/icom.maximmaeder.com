@@ -1,0 +1,1236 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Vertiefungsaufgaben - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Vertiefungsaufgaben">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w11-standardschnittstellen-und-callback/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w11-standardschnittstellen-und-callback/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/" class="active">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/vertiefungsaufgaben.html" class="active">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Vertiefungsaufgaben">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w11-standardschnittstellen-und-callback/vertiefungsaufgaben.html" itemprop="url">Vertiefungsaufgaben
+</a>
+          </h1>
+          
+    <a href="vertiefungsaufgaben.pdf"
+       class="pdf-download" download="Vertiefungsaufgaben.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#labyrinthe_mit_schlaufen">1. Labyrinthe mit Schlaufen</a></li><li><a href="#_flood_fill">2. Flood Fill</a></li><li><a href="#_flood_fill_iterativ">3. Flood Fill iterativ</a></li><li><a href="#_to_do_app_mit_task_prioritäten">4. To-do-App mit Task-Prioritäten</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="labyrinthe_mit_schlaufen">1. Labyrinthe mit Schlaufen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Du denkst vielleicht, dass Dein <code><a href="../w10-polymorphie-und-interfaces/vertiefungsaufgaben.html#labyrinth">BacktrackingAlgorithm</a></code> für beliebige Labyrinthe funktioniert.
+Auch für folgende?</p>
+</div>
+<table class="tableblock frame-none grid-none stripes-even fit-content center">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/labyrinth-loop-1.png" alt="labyrinth loop 1" width="200">
+</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/labyrinth-loop-2.png" alt="labyrinth loop 2" width="200">
+</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="resources/labyrinth-loop-3.png" alt="labyrinth loop 3" width="200">
+</div>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Probier es aus, indem Du die Level-Definitionen in der <code>LabyrinthApp</code>-Klasse durch folgende ersetzt (es hat noch zwei zusätzliche, einfachere dabei):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span><span class="o">[][][]</span> <span class="no">MAPS</span> <span class="o">=</span> <span class="o">{{</span>
+        <span class="o">{</span><span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">1</span><span class="o">,</span> <span class="mi">2</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">3</span><span class="o">},</span>
+<span class="o">},</span> <span class="o">{</span>
+        <span class="o">{</span><span class="mi">3</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">2</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+<span class="o">},</span> <span class="o">{</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">0</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">3</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">2</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+<span class="o">},</span> <span class="o">{</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">2</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">3</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">0</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+<span class="o">},</span> <span class="o">{</span>
+        <span class="o">{</span><span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">3</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">1</span><span class="o">,</span> <span class="mi">2</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+        <span class="o">{</span><span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">1</span><span class="o">},</span>
+<span class="o">}};</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Dein Algorithmus bereits funktioniert, Gratulation!💪🏼 Andernfalls wendest Du in dieser Aufgabe Dein neues Wissen über Javas Standardschnittstellen an und übst nochmals Rekursion, Backtracking und den Einsatz von Collections.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Studiere das Verhalten von Deinem Algorithmus in den neuen Labyrinthen.
+Wo und warum versagt er?
+Wie könntest Du ihn anpassen, damit er auch in diesen Labyrinthen funktioniert?</p>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wenn Du Deinen Backtracking-Algorithmus so implementiert hast, wie wir das vorgesehen haben, dann wird er in Labyrinthen mit Wegschlaufen nicht zuverlässig funktionieren, da er in eine <em>Endlosrekursion</em> geraten kann.</p>
+</div>
+<div class="paragraph">
+<p>Um das zu verhindern, muss sich der Algorithmus merken, welche Positionen er bereits besucht hat.
+Sobald er auf eine bereits besuchte Position trifft, kann (muss!) er die Suche in diese Richtung abbrechen und sofort backtracken.
+In einem physischen Labyrinth könnte man das mit einer Markierung der Kreuzung machen, hier braucht es eine geeignete Collection.</p>
+</div>
+</div>
+</details>
+</li>
+<li>
+<p>Erstelle eine neue Klasse <code>BacktrackingAlgorithmWithMemory</code> und implementiere die benötigte Erweiterung.
+Welcher Collection-Typ bietet sich an, um die besuchten Positionen zu speichern?
+Implementiere zum Repräsentieren der Positionen im Labyrinth eine (<a href="../w04-objekte-verbinden-kapseln/lernprogramm.html#immutable-objects">unveränderliche!</a>) Klasse <code>Position</code> und implementiere die benötigten Standardschnittstellen, damit Deine <code>Position</code>-Objekte in der von Dir gewählten Collection verwendet werden können.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_flood_fill">2. Flood Fill</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In dieser Aufgabe erweiterst Du eine einfache Mal-App um ein nützliches Feature namens <em>Flood Fill</em>, das Du wahrscheinlich aus Bildbearbeitungsprogrammen kennst und dort meistens ein Kübel-Symbol hat: <span class="image invert-in-dark"><img src="resources/fill-drip-solid.svg" alt="fill drip solid" width="20"></span></p>
+</div>
+<div class="imageblock text-center no-bg-in-dark">
+<div class="content">
+<img src="resources/draw-flood-fill.webp" alt="draw flood fill" width="400">
+</div>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Probiere das vorhandene Programm im Package <code>….floodfill</code> aus und studiere anschliessend die Implementation.</p>
+<details>
+<summary class="title"><strong>Hinweise zur Nutzung</strong></summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Mit einem Linksklick auf die Zeichenfläche füllst Du einzelne Pixel.</p>
+</li>
+<li>
+<p>Mit <kbd>←</kbd> und <kbd>→</kbd> wechselst Du die Farbe.</p>
+</li>
+<li>
+<p>Mit einem Rechtsklick füllst Du alle Pixel mit der gleichen Farbe wie das angeklickte Pixel.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Die bisherige Füllfunktion ist kein Flood Fill, sondern eine einfache Farbersetzung, die nicht darauf achtet, welche Pixel miteinander verbunden sind.
+Du siehst den Unterschied im GIF oben: Das Herz wird einmal schwarz und einmal rot «geflutet», der weisse Hintergrund wird hingegen mit der Farbersetzung komplett gelb eingefärbt, inklusive der nicht verbundenen Bereiche in den Buchstaben ‹p›, ‹o› und ‹g›.</p>
+</div>
+</li>
+<li>
+<p>Um die App um eine Flood-Fill-Funktion zu erweitern (ohne die Farbersetzung zu entfernen), musst Du erstmal ein paar Umbauarbeiten machen – und übst dabei nochmals den Umgang mit Interfaces!</p>
+<div class="paragraph">
+<p>Erstelle ein Interface <code>FillAlgorithm</code>, welches die Methode <code>fill</code> aus <code>ColorReplace</code> deklariert und ändere die Klasse <code>ColorReplace</code> so ab, dass sie dieses Interface implementiert.
+Man nennt das «<em>ein Interface aus einer Klasse extrahieren</em>».
+Füge dann eine weitere Klasse <code>RecursiveFloodFill</code> hinzu, welche das Interface ebenfalls implementiert, aber vorerst noch nichts macht:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<svg contentStyleType='text/css' data-diagram-type='CLASS' preserveAspectRatio='none' version='1.1' viewBox='0 0 387 165' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg' zoomAndPan='magnify' width="387" height="165"><defs/><g><g class='entity' data-entity='FillAlgorithm' data-source-line='6' data-uid='ent0002' id='entity_FillAlgorithm'><rect fill='#F1F1F1' height='58.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='373.4453' x='7' y='7'/><ellipse cx='139.0234' cy='23' fill='#B4A7E5' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M135.3672,19.3594 L135.3672,17.3281 L142.3203,17.3281 L142.3203,19.3594 L139.9922,19.3594 L139.9922,26.9688 L142.3203,26.9688 L142.3203,29 L135.3672,29 L135.3672,26.9688 L137.6953,26.9688 L137.6953,19.3594 L135.3672,19.3594 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='159.5234' y='28.5391'>FillAlgorithm</text><line style='stroke:#181818;stroke-width:0.5;' x1='8' x2='379.4453' y1='39' y2='39'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='13' y='57.8516'>fill(img: Image, x: int, y: int, newColor: Color)</text></g><g class='entity' data-entity='ColorReplace' data-source-line='10' data-uid='ent0003' id='entity_ColorReplace'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='137.7813' x='28.5' y='126'/><ellipse cx='43.5' cy='142' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M45.9531,147.6563 Q45.4063,147.9375 44.7969,148.0781 Q44.2031,148.2344 43.5313,148.2344 Q41.1719,148.2344 39.9219,146.6719 Q38.6875,145.1094 38.6875,142.1719 Q38.6875,139.2344 39.9219,137.6875 Q41.1719,136.125 43.5313,136.125 Q44.2031,136.125 44.8125,136.2656 Q45.4219,136.4063 45.9531,136.6875 L45.9531,139.25 Q45.3594,138.7031 44.7969,138.4531 Q44.2344,138.1875 43.6406,138.1875 Q42.375,138.1875 41.7344,139.2031 Q41.0938,140.2031 41.0938,142.1719 Q41.0938,144.1406 41.7344,145.1563 Q42.375,146.1563 43.6406,146.1563 Q44.2344,146.1563 44.7969,145.9063 Q45.3594,145.6406 45.9531,145.0938 L45.9531,147.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='57.5' y='147.5391'>ColorReplace</text></g><g class='entity' data-entity='RecursiveFloodFill' data-source-line='11' data-uid='ent0005' id='entity_RecursiveFloodFill'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='176.4922' x='201.5' y='126'/><ellipse cx='216.5' cy='142' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M218.9531,147.6563 Q218.4063,147.9375 217.7969,148.0781 Q217.2031,148.2344 216.5313,148.2344 Q214.1719,148.2344 212.9219,146.6719 Q211.6875,145.1094 211.6875,142.1719 Q211.6875,139.2344 212.9219,137.6875 Q214.1719,136.125 216.5313,136.125 Q217.2031,136.125 217.8125,136.2656 Q218.4219,136.4063 218.9531,136.6875 L218.9531,139.25 Q218.3594,138.7031 217.7969,138.4531 Q217.2344,138.1875 216.6406,138.1875 Q215.375,138.1875 214.7344,139.2031 Q214.0938,140.2031 214.0938,142.1719 Q214.0938,144.1406 214.7344,145.1563 Q215.375,146.1563 216.6406,146.1563 Q217.2344,146.1563 217.7969,145.9063 Q218.3594,145.6406 218.9531,145.0938 L218.9531,147.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='230.5' y='147.5391'>RecursiveFloodFill</text></g><g class='link' data-entity-1='FillAlgorithm' data-entity-2='ColorReplace' data-source-line='10' data-uid='lnk4' id='link_FillAlgorithm_ColorReplace'><path d='M154.7676,79.2556 C136.7876,98.6356 125.97,110.3 111.46,125.95' fill='none' id='FillAlgorithm-backto-ColorReplace' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='167.01,66.06,150.3691,75.1748,159.1662,83.3364,167.01,66.06' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='FillAlgorithm' data-entity-2='RecursiveFloodFill' data-source-line='11' data-uid='lnk6' id='link_FillAlgorithm_RecursiveFloodFill'><path d='M232.2324,79.2556 C250.2124,98.6356 261.03,110.3 275.54,125.95' fill='none' id='FillAlgorithm-backto-RecursiveFloodFill' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='219.99,66.06,227.8338,83.3364,236.6309,75.1748,219.99,66.06' style='stroke:#181818;stroke-width:1;'/></g></g></svg>
+</div>
+</div>
+<div class="paragraph">
+<p>Ändere die <code>DrawingApp</code> so ab, dass sie je ein Objekt von <code>ColorReplace</code> und <code>RecursiveFloodFill</code> enthält und man mit <kbd>↑</kbd> und <kbd>↓</kbd> zwischen den beiden Algorithmen wechseln kann.
+Versuche das analog zur bereits vorhandenen Logik für die Farbauswahl zu lösen und nutze die <code><a href="lernprogramm.html#toString">toString</a></code>-Schnittstelle zum Anzeigen des aktuell ausgewählten Algorithmus in der Statuszeile.</p>
+</div>
+</li>
+<li>
+<p>Implementiere die <code>fill</code>-Methode in <code>RecursiveFloodFill</code>.
+Nutze die Gelegenheit, um nochmals die Technik der Rekursion zu üben und löse das Problem möglichst selbstständig!
+Denke an die <a href="../w09-rekursion-backtracking/lernprogramm.html#recursion-components">Bestandteile einer rekursiven Lösung</a>.</p>
+<div class="paragraph">
+<p>Falls Du nicht weiterkommst, dann kannst Du z. B. immer nach 15 Minuten den nächsten der folgenden Tipps aufklappen:</p>
+</div>
+<details>
+<summary class="title"><strong>Tipp 1</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Erstmal musst Du das zu lösende Problem genau verstehen: Beim Flood-Fill-Algorithmus geht es darum, alle Pixel einzufärben, die mit dem angeklickten Pixel über eine Kette von benachbarten Pixeln der gleichen Farbe verbunden sind.
+Die <code>fill</code>-Methode muss also alle Pixel finden, die vom angeklickten Pixel aus <em>ohne Farbwechsel erreichbar sind</em> (und diese einfärben).
+Es werden dabei jeweils nur die vier direkt benachbarten Pixel betrachtet, nicht die diagonalen Nachbarn:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/flood-fill-neighbors.png" alt="flood fill neighbors" width="300">
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Tipp 2</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wie könnte eine <a href="../w09-rekursion-backtracking/lernprogramm.html#recursive-solutions">rekursive Lösung</a> für dieses Problem aussehen, bzw. wie kannst Du das Problem in kleinere <em>Teilprobleme</em> zerlegen?</p>
+</div>
+<div class="paragraph">
+<p>Zum Beispiel so: Wenn das Pixel mit den Koordinaten (<em>x</em>, <em>y</em>) die gesuchte Farbe hat, dann sind die erreichbaren Pixel von (<em>x</em>, <em>y</em>) aus das Pixel bei (<em>x</em>, <em>y</em>) selbst, plus die erreichbaren Pixel von den (bis zu) vier direkten Nachbarn (<em>x</em>, <em>y</em> − 1), (<em>x</em> + 1, <em>y</em>), (<em>x</em>, <em>y</em> + 1) und (<em>x</em> − 1, <em>y</em>):</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/flood-fill-recursion.png" alt="flood fill recursion" width="350">
+</div>
+</div>
+<div class="paragraph">
+<p>Allerdings musst Du sicherstellen, dass Du von einem Nachbarn aus nicht wieder zu (<em>x</em>, <em>y</em>) zurückkehrst, sonst wird das zu lösende Problem nicht verkleinert und es gibt keinen Fortschritt (sondern eine Endlosrekursion).</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Tipp 3</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wann soll die Rekursion abbrechen, also wie lautet der <em>Basisfall</em>?
+Ganz einfach: Wenn das Pixel mit den Koordinaten (<em>x</em>, <em>y</em>) eine andere Farbe hat als das Startpixel – dann gibt es für diese Koordinaten nichts mehr zu tun.</p>
+</div>
+<div class="paragraph">
+<p>Das Problem der Endlosrekursion löst Du am einfachsten, indem Du das Pixel mit den Koordinaten (<em>x</em>, <em>y</em>) einfärbst, <em>bevor</em> Du zu den Nachbarn übergehst: Wenn die Rekursion zu einem bereits besuchten Pixel zurückkehrt, dann hat dieses Pixel bereits die neue Farbe und der Basisfall tritt ein.
+Dadurch wird auch jedes Pixel nur einmal eingefärbt und seine Nachbarn nur einmal weiterverfolgt, selbst wenn es von mehreren Nachbarn aus erreicht wird.</p>
+</div>
+<div class="paragraph">
+<p>Zusätzlich musst Du natürlich noch sicherstellen, dass die Rekursion nicht über den Bildbereich hinausläuft.
+Das kannst Du entweder als zusätzlichen Basisfall formulieren oder vor einem Rekursionsaufruf prüfen.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Tipp 4</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Da man für den Basisfall prüfen muss, ob das Pixel die gleiche Farbe hat wie das angeklickte Pixel, muss die Farbe des angeklickten Pixels bei der Rekursion «mitgegeben» werden.</p>
+</div>
+<div class="paragraph">
+<p>Die vom Interface vorgegebene <code>fill</code>-Methode hat aber als Parameter nur das Bild, die Koordinaten und die <em>neue</em> Farbe.
+Du kannst das Problem lösen, indem Du die vorgegebene <code>fill</code>-Methode nur als <em>Fassade</em> verwendest, welche die Farbe des angeklickten Pixels ermittelt und dann eine private Hilfsmethode mit einem zusätzlichen Parameter <code>oldColor</code> aufruft, welche die eigentliche Rekursion implementiert.</p>
+</div>
+</div>
+</details>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_flood_fill_iterativ">3. Flood Fill iterativ</h2>
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Diese Aufgabe baut auf der vorherigen auf.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Deine bisherige Implementierung des Flood-Fill-Algorithmus hat ein Problem, das sie für die Praxis unbrauchbar macht.
+In dieser Aufgabe implementierst Du mehrere weitere Flood-Fill-Varianten und arbeitest nochmals mit verschiedenen Arten von Schnittstellen.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Worin könnte das Problem der rekursiven Implementierung liegen und wann tritt es auf?</p>
+<div class="paragraph">
+<p>Wenn Du keine Idee hast, dann versuche Folgendes: Ändere in <code>DrawingApp</code> die Bildgrösse, indem Du die Konstanten <code>IMG_WIDTH</code> und <code>IMG_HEIGHT</code> auf je 100 setzt (und ggf. die <code>SCALE</code>-Konstante reduzierst).
+Starte die App und «flute» das Bild mit einer neuen Farbe.
+(Evtl. musst Du die Bildgrösse weiter erhöhen, damit das Problem sichtbar wird.) Was stellst Du fest?</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Bei einer grossen zu füllenden Fläche kann die rekursive Implementierung einen <em>Stack-Overflow</em> erzeugen:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/flood-fill-stack-overflow.gif" alt="flood fill stack overflow" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Das Problem ist, dass die Rekursionstiefe im Worst Case gleich der Anzahl der zu füllenden Pixel ist, d. h. dass für <em>jedes Pixel</em> ein neues Frame auf den <a href="../w09-rekursion-backtracking/lernprogramm.html#call-stack">Call-Stack</a> gelegt wird.</p>
+</div>
+<div class="paragraph">
+<p>Der Worst Case tritt ein, wenn die ganze Fläche quasi «in einem Rutsch» gefüllt werden kann.
+Im Gegensatz dazu kann es vorkommen, dass mehrere Teilflächen nacheinander gefüllt werden; dann ist die Rekursionstiefe kleiner, da verschiedene Teilflächen von verschiedenen Aufrufketten gefüllt werden:</p>
+</div>
+<div class="imageblock text-center no-bg-in-dark">
+<div class="content">
+<img src="resources/flood-fill-no-stack-overflow.webp" alt="flood fill no stack overflow" width="300">
+</div>
+</div>
+<div class="paragraph">
+<p>Die Details hängen von der genauen Implementierung ab, d. h. von der Reihenfolge, in der die Nachbarn besucht werden.
+Die in den GIFs gezeigte Implementierung besucht die Nachbarn im Uhrzeigersinn, beginnend mit dem Nachbarn oben.</p>
+</div>
+</div>
+</details>
+</li>
+<li>
+<p>Implementiere in einer neuen Klasse <code>IterativeFloodFill</code> eine <em>iterative Variante</em> des Flood-Fill-Algorithmus.
+Diese Klasse soll ebenfalls das <code>FillAlgorithm</code>-Interface implementieren und in <code>DrawingApp</code> auswählbar sein.</p>
+<div class="paragraph">
+<p>Im Gegensatz zur rekursiven Variante, die den Call-Stack nutzt, um sich zu merken, welche Pixel alle noch verarbeitet werden müssen, sollst Du für die iterative Variante eine eigene Datenstruktur, eine sogenannte <em>Worklist</em>, verwenden.
+In Pseudocode ausgedrückt funktioniert das so:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">erstelle eine leere Worklist von Koordinaten
+füge die Koordinaten des angeklickten Pixels hinzu
+
+solange die Worklist nicht leer ist:
+    hole und entferne ein Element der Worklist
+    wenn das entsprechende Pixel die gesuchte Farbe hat:
+        färbe das Pixel mit der neuen Farbe
+        füge die (bis zu) vier Nachbarn zur Worklist hinzu</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Verwende in einer ersten Version eine <code>ArrayList</code> als Worklist und erstelle eine geeignete Klasse <code>Coord</code> zum Repräsentieren der Koordinaten.
+Implementiere die Logik so, dass die Elemente <em>am Ende der Liste</em> hinzugefügt und entfernt werden; damit verhält sich die Worklist wie ein Stack und die Reihenfolge der Pixelbesuche ist dieselbe wie bei der rekursiven Variante (wenn Du die Nachbarn in der richtigen Reihenfolge hinzufügst).</p>
+</div>
+<div class="paragraph">
+<p>Prüfe, dass die iterative Variante gleich wie die rekursive Variante funktioniert, aber ohne Stack-Overflow – auch bei grossen Bildern.</p>
+</div>
+</li>
+<li>
+<p>Die iterative Variante ist nicht nur robuster als die rekursive, sondern auch flexibler: Statt die Elemente am Ende der Liste zu entfernen, kannst Du sie auch am Anfang entfernen.
+Oder Du kannst eine ganz andere Datenstruktur verwenden (bzw. <em>solltest</em> Du das auch tun, schliesslich ist eine <code>ArrayList</code> z. B. für das Entfernen von Elementen am Anfang der Liste <a href="../w06-listen-sets-maps/lernprogramm.html#arraylist-operations">ungeeignet</a>).
+Dadurch ändert sich die Reihenfolge, in der die Pixel besucht werden, was zu unterschiedlichsten Füllmustern führt:</p>
+<div class="imageblock text-center no-bg-in-dark">
+<div class="content">
+<img src="resources/flood-fill-worklists.webp" alt="flood fill worklists" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>Das Interessante ist, dass die Grundlogik des Algorithmus genau dieselbe bleibt; nur die Initialisierung der Worklist und der Zugriff darauf ändert sich.
+Das kannst Du ausnutzen, um ohne Code-Duplizierung mehrere Untervarianten des iterativen Flood-Fill-Algorithmus zu implementieren.
+Wie machst Du das?
+Natürlich wieder mit einem Interface:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<svg contentStyleType='text/css' data-diagram-type='CLASS' preserveAspectRatio='none' version='1.1' viewBox='0 0 638 202' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg' zoomAndPan='magnify' width="638" height="202"><defs/><g><g class='entity' data-entity='WorkList' data-source-line='6' data-uid='ent0002' id='entity_WorkList'><rect fill='#F1F1F1' height='95.875' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='163.3047' x='225.5' y='7'/><ellipse cx='268.3473' cy='23' fill='#B4A7E5' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M264.691,19.3594 L264.691,17.3281 L271.6441,17.3281 L271.6441,19.3594 L269.316,19.3594 L269.316,26.9688 L271.6441,26.9688 L271.6441,29 L264.691,29 L264.691,26.9688 L267.0191,26.9688 L267.0191,19.3594 L264.691,19.3594 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='288.5355' y='28.5391'>WorkList</text><line style='stroke:#181818;stroke-width:0.5;' x1='226.5' x2='387.8047' y1='39' y2='39'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='231.5' y='57.8516'>add(coord: Coord)</text><text fill='#000000' font-family='' font-size='16' font-style='italic' x='231.5' y='76.4766'>remove(): Coord</text><text fill='#000000' font-family='' font-size='16' font-style='italic' x='231.5' y='95.1016'>isEmpty(): boolean</text></g><g class='entity' data-entity='WorkStack' data-source-line='12' data-uid='ent0003' id='entity_WorkStack'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='117.75' x='7' y='163'/><ellipse cx='22' cy='179' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M24.4531,184.6563 Q23.9063,184.9375 23.2969,185.0781 Q22.7031,185.2344 22.0313,185.2344 Q19.6719,185.2344 18.4219,183.6719 Q17.1875,182.1094 17.1875,179.1719 Q17.1875,176.2344 18.4219,174.6875 Q19.6719,173.125 22.0313,173.125 Q22.7031,173.125 23.3125,173.2656 Q23.9219,173.4063 24.4531,173.6875 L24.4531,176.25 Q23.8594,175.7031 23.2969,175.4531 Q22.7344,175.1875 22.1406,175.1875 Q20.875,175.1875 20.2344,176.2031 Q19.5938,177.2031 19.5938,179.1719 Q19.5938,181.1406 20.2344,182.1563 Q20.875,183.1563 22.1406,183.1563 Q22.7344,183.1563 23.2969,182.9063 Q23.8594,182.6406 24.4531,182.0938 L24.4531,184.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='36' y='184.5391'>WorkStack</text></g><g class='entity' data-entity='WorkQueue' data-source-line='13' data-uid='ent0005' id='entity_WorkQueue'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='126.0156' x='160' y='163'/><ellipse cx='175' cy='179' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M177.4531,184.6563 Q176.9063,184.9375 176.2969,185.0781 Q175.7031,185.2344 175.0313,185.2344 Q172.6719,185.2344 171.4219,183.6719 Q170.1875,182.1094 170.1875,179.1719 Q170.1875,176.2344 171.4219,174.6875 Q172.6719,173.125 175.0313,173.125 Q175.7031,173.125 176.3125,173.2656 Q176.9219,173.4063 177.4531,173.6875 L177.4531,176.25 Q176.8594,175.7031 176.2969,175.4531 Q175.7344,175.1875 175.1406,175.1875 Q173.875,175.1875 173.2344,176.2031 Q172.5938,177.2031 172.5938,179.1719 Q172.5938,181.1406 173.2344,182.1563 Q173.875,183.1563 175.1406,183.1563 Q175.7344,183.1563 176.2969,182.9063 Q176.8594,182.6406 177.4531,182.0938 L177.4531,184.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='189' y='184.5391'>WorkQueue</text></g><g class='entity' data-entity='WorkHashSet' data-source-line='14' data-uid='ent0007' id='entity_WorkHashSet'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='140.0391' x='321' y='163'/><ellipse cx='336' cy='179' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M338.4531,184.6563 Q337.9063,184.9375 337.2969,185.0781 Q336.7031,185.2344 336.0313,185.2344 Q333.6719,185.2344 332.4219,183.6719 Q331.1875,182.1094 331.1875,179.1719 Q331.1875,176.2344 332.4219,174.6875 Q333.6719,173.125 336.0313,173.125 Q336.7031,173.125 337.3125,173.2656 Q337.9219,173.4063 338.4531,173.6875 L338.4531,176.25 Q337.8594,175.7031 337.2969,175.4531 Q336.7344,175.1875 336.1406,175.1875 Q334.875,175.1875 334.2344,176.2031 Q333.5938,177.2031 333.5938,179.1719 Q333.5938,181.1406 334.2344,182.1563 Q334.875,183.1563 336.1406,183.1563 Q336.7344,183.1563 337.2969,182.9063 Q337.8594,182.6406 338.4531,182.0938 L338.4531,184.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='350' y='184.5391'>WorkHashSet</text></g><g class='entity' data-entity='WorkTreeSet' data-source-line='15' data-uid='ent0009' id='entity_WorkTreeSet'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='135.7656' x='496' y='163'/><ellipse cx='511' cy='179' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M513.4531,184.6563 Q512.9063,184.9375 512.2969,185.0781 Q511.7031,185.2344 511.0313,185.2344 Q508.6719,185.2344 507.4219,183.6719 Q506.1875,182.1094 506.1875,179.1719 Q506.1875,176.2344 507.4219,174.6875 Q508.6719,173.125 511.0313,173.125 Q511.7031,173.125 512.3125,173.2656 Q512.9219,173.4063 513.4531,173.6875 L513.4531,176.25 Q512.8594,175.7031 512.2969,175.4531 Q511.7344,175.1875 511.1406,175.1875 Q509.875,175.1875 509.2344,176.2031 Q508.5938,177.2031 508.5938,179.1719 Q508.5938,181.1406 509.2344,182.1563 Q509.875,183.1563 511.1406,183.1563 Q511.7344,183.1563 512.2969,182.9063 Q512.8594,182.6406 513.4531,182.0938 L513.4531,184.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='525' y='184.5391'>WorkTreeSet</text></g><g class='link' data-entity-1='WorkList' data-entity-2='WorkStack' data-source-line='12' data-uid='lnk4' id='link_WorkList_WorkStack'><path d='M209.3515,105.4317 C164.7015,128.0417 128.12,146.56 95.91,162.86' fill='none' id='WorkList-backto-WorkStack' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='225.41,97.3,206.6409,100.0789,212.0621,110.7846,225.41,97.3' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='WorkList' data-entity-2='WorkQueue' data-source-line='13' data-uid='lnk6' id='link_WorkList_WorkQueue'><path d='M264.3121,117.9956 C249.7221,139.1856 243.73,147.9 233.46,162.81' fill='none' id='WorkList-backto-WorkQueue' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='274.52,103.17,259.3702,114.593,269.254,121.3982,274.52,103.17' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='WorkList' data-entity-2='WorkHashSet' data-source-line='14' data-uid='lnk8' id='link_WorkList_WorkHashSet'><path d='M349.6879,117.9956 C364.2779,139.1856 370.27,147.9 380.54,162.81' fill='none' id='WorkList-backto-WorkHashSet' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='339.48,103.17,344.746,121.3982,354.6298,114.593,339.48,103.17' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='WorkList' data-entity-2='WorkTreeSet' data-source-line='15' data-uid='lnk10' id='link_WorkList_WorkTreeSet'><path d='M404.9316,102.4876 C453.7316,125.6476 496.7,146.05 532.32,162.96' fill='none' id='WorkList-backto-WorkTreeSet' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='388.67,94.77,402.359,107.9081,407.5041,97.0671,388.67,94.77' style='stroke:#181818;stroke-width:1;'/></g></g></svg>
+</div>
+</div>
+<div class="paragraph">
+<p>Erstelle das Interface <code>WorkList</code> und baue <code>IterativeFloodFill</code> in einem ersten Schritt so um, dass sie statt einer <code>ArrayList</code> eine <code>WorkList</code> verwendet, die sie als Konstruktorparameter bekommt.
+Implementiere dann die Klasse <code>WorkStack</code>, welche eine <code>ArrayList</code> wie vorher verwendet.</p>
+</div>
+<div class="paragraph">
+<p>Implementiere anschliessend die weiteren Implementierungen von <code>WorkList</code> und sorge dafür, dass sie alle in <code>DrawingApp</code> auswählbar sind und sich ungefähr so verhalten wie im GIF oben.
+Hier ein paar Hinweise zu den verschiedenen Implementierungen:</p>
+</div>
+<table class="tableblock frame-ends grid-none stripes-even fit-content center">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Klasse</th>
+<th class="tableblock halign-left valign-top">Datenstruktur</th>
+<th class="tableblock halign-left valign-top">Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WorkStack</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ArrayList</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Elemente werden am Ende der Liste hinzugefügt und
+entfernt; die Worklist verhält sich wie ein <a href="https://de.wikipedia.org/wiki/Stapelspeicher" target="_blank" rel="noopener">Stack</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WorkQueue</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LinkedList</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Elemente werden am Ende der Liste hinzugefügt und am Anfang entfernt; die Worklist verhält sich wie eine <a href="https://de.wikipedia.org/wiki/Warteschlange_(Datenstruktur)" target="_blank" rel="noopener">Queue</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WorkHashSet</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>HashSet</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Elemente werden mittels <code>iterator()</code> entfernt, also in einer prinzipiell unbestimmten Reihenfolge (die aber de facto von der <code>hashCode</code>-Implementierung von <code>Coord</code> abhängt).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WorkTreeSet</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TreeSet</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Elemente werden in sortierter Reihenfolge entfernt, welche durch die <code>compareTo</code>-Implementierung von <code>Coord</code> bestimmt wird; die Worklist verhält sich wie eine <a href="https://de.wikipedia.org/wiki/Vorrangwarteschlange" target="_blank" rel="noopener">Priority Queue</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_to_do_app_mit_task_prioritäten">4. To-do-App mit Task-Prioritäten</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In <a href="../w03-objekte-klassen/vertiefungsaufgaben.html#to-do-app">Woche 3</a> hast Du eine einfache To-do-App implementiert.
+In der Zwischenzeit ist viel passiert: Du kennst mittlerweile Datenkapselung, Listen, Iteratoren und neu auch <code>Comparable</code> und zusätzliche Collections wie <code>TreeSet</code> – Zeit, die To-do-App zu überarbeiten!</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Kopiere das Package <code>….todo</code> mit Deiner Lösung aus Woche 3 in das Repository mit der Vorlage für diese Woche (siehe <a href="index.html">Index-Seite</a>).
+Als Erstes sollst Du ein <a href="https://de.wikipedia.org/wiki/Refactoring" target="_blank" rel="noopener"><em>Refactoring</em></a> machen, d. h. den Code so umbauen, dass er besser strukturiert ist, ohne dass sich das sichtbare Verhalten ändert.
+Sorge dafür, dass die beiden Klassen sauber gekapselt sind, und ersetze das <code>Task</code>-Array durch eine <code>ArrayList</code>.</p>
+</li>
+<li>
+<p>Erweitere die App um einen <code>mark undone</code>- und einen <code>delete</code>-Befehl.
+Das Intro könnte nun so aussehen:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">---------
+ ToDoApp
+---------
+Available commands:
+  list all           Prints all tasks
+  list to do         Prints the tasks that are not done yet
+  add &lt;description&gt;  Adds a new task with the given description
+  mark done &lt;id&gt;     Marks the task with the given ID as done
+  mark undone &lt;id&gt;   ... or undone
+  delete &lt;id&gt;        Deletes the task with the given ID
+  exit               Exits the app. Warning: Tasks will be lost!</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Der <code>delete</code>-Befehl erfordert einige Umbauarbeiten, da die Task-IDs nicht mehr den Indizes in der Liste entsprechen.
+Verwende eine <code>LinkedList</code> zum Speichern der Tasks, damit das Entfernen eines Tasks keine Verschiebung der nachfolgenden Elemente erfordert (das Suchen nach der ID braucht allerdings weiterhin \(O(n)\) Schritte).
+Behalte die <a href="../w08-collections-iteratoren/lernprogramm.html#tab_listoperations">Effizienz der <code>LinkedList</code>-Operationen</a> im Hinterkopf, wenn Du die Zugriffe auf die Tasks implementierst, und denke insbesondere an Iteratoren.</p>
+</div>
+</li>
+<li>
+<p>Erweitere die App abermals, sodass jeder Task eine <em>Priorität</em> von 1 bis 4 hat.
+Passe den <code>add</code>-Befehl so an, dass die Priorität als zusätzlicher Parameter übergeben wird:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">  add &lt;prio&gt; &lt;description&gt; Adds a new task with the given priority and
+                           description. The priority must be an
+                           integer between 1 (highest) and 4 (lowest).</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn die Tasks mittels <code>list all</code> oder <code>list to do</code> angezeigt werden, sollen sie neu sortiert aufgelistet werden: Zuerst danach, ob sie erledigt sind (offene Tasks zuerst), dann nach Priorität (höchste Priorität zuerst), dann nach Beschreibung (alphabetisch) und – für den Fall, dass zwei Tasks die gleiche Beschreibung haben – nach ID (kleinste ID zuerst):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">todo> <span class="green"><em>list all</em></span>
+  [4] !!! Essen
+  [1] !!  Lernen
+  [0] !   Waschen
+  [3]     Chillen
+  [2]     Gamen
+✓ [5] !!! Kochen
+✓ [6] !!  Zahnarzttermin verschieben</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Ersetze dazu die <code>LinkedList&lt;Task&gt;</code> durch ein <code>TreeSet&lt;Task&gt;</code>, und sorge dafür, dass die <code>Task</code>-Objekte in der gewünschten Reihenfolge im <code>TreeSet</code> einsortiert werden.</p>
+</div>
+<details>
+<summary class="title"><strong>Tipp</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Beachte, dass <code>TreeSet</code>-Elemente <em>nicht</em> verändert werden dürfen, während sie im Set sind – das <code>TreeSet</code> hat keine Möglichkeit, über solche Änderungen informiert zu werden und kann daher Elemente nicht automatisch neu einsortieren.
+Das ist ein ähnliches Problem, wie Du in <a href="basisaufgaben.html#hashset-puzzle">einer der Basisaufgaben</a> gesehen hast.
+Stattdessen musst Du ein Element jeweils <em>entfernen, ändern und wieder hinzufügen</em>.</p>
+</div>
+</div>
+</details>
+</li>
+</ol>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,1833 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Lernprogramm - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Lernprogramm">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w02-dekomposition_und_invarianten/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w02-dekomposition_und_invarianten/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/" class="active">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/lernprogramm.html" class="active">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben: Grundlegende Sortierverfahren
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/challengeaufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Lernprogramm">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w02-dekomposition_und_invarianten/lernprogramm.html" itemprop="url">Lernprogramm
+</a>
+          </h1>
+          
+    <a href="lernprogramm.pdf"
+       class="pdf-download" download="Lernprogramm.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_denkweisen_beim_programmieren_ein_beispiel">1. Denkweisen beim Programmieren - ein Beispiel</a></li><li><a href="#chapter_decomposition">2. Dekomposition</a></li><li><a href="#block-structures">3. Denken in Blockstrukturen</a><ul><li><a href="#_blöcke_lösen_teilaufgaben">3.1. Blöcke lösen Teilaufgaben</a></li><li><a href="#_block_struktur_in_der_programmiersprache">3.2. Block-Struktur in der Programmiersprache</a></li><li><a href="#_diagramme_für_block_strukturen">3.3. Diagramme für Block-Strukturen</a></li><li><a href="#_grenzen_der_block_strukturen_einfach_halten">3.4. Grenzen der Block-Strukturen einfach halten</a></li></ul></li><li><a href="#loop-invariants">4. Schleifen-Invarianten</a><ul><li><a href="#_beispiel_exponent_der_ersten_2er_potenz_oberhalb_einer_schranke">4.1. Beispiel: Exponent der ersten 2er-Potenz oberhalb einer Schranke</a></li><li><a href="#_beispiel_binäre_suche">4.2. Beispiel: Binäre Suche</a></li><li><a href="#_beispiel_zahl_aus_string_lesen">4.3. Beispiel: Zahl aus String lesen</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_denkweisen_beim_programmieren_ein_beispiel">1. Denkweisen beim Programmieren - ein Beispiel</h2>
+<div class="sectionbody">
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Betrachte die folgenden beiden Programme.
+Was denkst Du?</strong></p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> Die beiden Programme kommen nicht immer zum gleichen Resultat.</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Die beiden Programme liefern immer dieselben Resultate, brauchen aber unter Umständen sehr verschieden lange.</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Die beiden Programme liefern immer dieselben Resultate.
+Version A finde ich klarer.</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Die beiden Programme liefern immer dieselben Resultate.
+Version B finde ich klarer.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="triple-search-programs" class="listingblock">
+<div class="title"><strong>Programm A</strong></div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">hasSequence</span><span class="o">(</span><span class="kt">int</span><span class="o">[]</span> <span class="n">nums</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">nums</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">nums</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">==</span> <span class="mi">7</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">nums</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+                <span class="k">if</span> <span class="o">(</span><span class="n">nums</span><span class="o">[</span><span class="n">j</span><span class="o">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+                    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">k</span> <span class="o">=</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="o">;</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">nums</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">k</span><span class="o">++)</span> <span class="o">{</span>
+                        <span class="k">if</span> <span class="o">(</span><span class="n">nums</span><span class="o">[</span><span class="n">k</span><span class="o">]</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="k">return</span> <span class="kc">true</span><span class="o">;</span>
+                    <span class="o">}</span>
+                    <span class="k">break</span><span class="o">;</span>
+                <span class="o">}</span>
+            <span class="o">}</span>
+            <span class="k">break</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="kc">false</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title"><strong>Programm B</strong></div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">hasSequence</span><span class="o">(</span><span class="kt">int</span><span class="o">[]</span> <span class="n">nums</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">nums</span><span class="o">.</span><span class="na">length</span> <span class="o">&amp;&amp;</span> <span class="n">nums</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">!=</span> <span class="mi">7</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">i</span><span class="o">++;</span>
+    <span class="o">}</span>
+    <span class="n">i</span><span class="o">++;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">nums</span><span class="o">.</span><span class="na">length</span> <span class="o">&amp;&amp;</span> <span class="n">nums</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">i</span><span class="o">++;</span>
+    <span class="o">}</span>
+    <span class="n">i</span><span class="o">++;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">nums</span><span class="o">.</span><span class="na">length</span> <span class="o">&amp;&amp;</span> <span class="n">nums</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">!=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">i</span><span class="o">++;</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">nums</span><span class="o">.</span><span class="na">length</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Antwort</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Es handelt sich um zwei korrekt funktionierende Lösungen zu einer der Vertiefungsaufgaben aus Woche 1. Die beiden Programme verhalten sich gleich.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Du das Muster der <em>sequenziellen Suche</em> inzwischen verinnerlicht hast, wirst Du <em>Programm B</em> vermutlich klarer finden, denn Du erkennst dort unschwer, dass einfach drei solche Suchen <em>nacheinander</em> ausgeführt werden, wobei jede abgesuchte Sequenz hinter der vorangegangenen beginnt.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Fängt man beim Lösen einer Aufgabe mit dem Denkprozess bei der Ausgangslage an (ein Array mit Zahlen) und überlegt als nächstes, was ein allererster Schritt sein könnte, (iterieren), um sich anschliessend über den nächsten Schritt Gedanken zu machen, führt das möglicherweise zu <em>Programm A</em>.</p>
+</div>
+<div class="paragraph">
+<p>Das Programm scheint eine Geschichte zu erzählen, die beginnt mit: <em>Schau Dir der Reihe nach alle Elemente des Arrays an.
+Immer, wenn Du dabei auf den Wert 7 stösst, dann musst Du damit etwas Spezielles tun …</em></p>
+</div>
+<div class="paragraph">
+<p>Es stellt sich dann heraus, dass der Start dieser Überlegungen in eine falsche Richtung führt.
+Es soll ja gar nicht für <em>jede</em> gefundene 7 nach einem negativen Element gesucht werden, sondern nur für die <em>erste</em> 7. Deswegen wird eine Korrektur auf dem Weg zum Ziel nötig.
+Das führt dann zu den <code>break</code>-Anweisungen.</p>
+</div>
+<div class="paragraph">
+<p>So entsteht ein Programm, in dem sich die möglichen Pfade, in denen es durchlaufen werden kann, immer weiter verzweigen.
+Es ist aber nur schwer zu erkennen, wie sie wieder zusammengeführt werden.</p>
+</div>
+<details>
+<summary class="title"><strong>Genau genommen</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Die <code>break</code>-Anweisungen sind nicht zwingend notwendig, damit das Programm das korrekte Resultat berechnet.
+Lässt man sie weg, kann es jedoch passieren, dass das Programm sehr viele unnötige Rechenschritte macht.
+Überlege dazu, was passiert, wenn jedes Element im Array eine 7 ist.</p>
+</div>
+<div class="paragraph">
+<p>Ob das beim Testen auffallen würde?</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Die Geschichte, die Programm B erzählt, lautet hingegen eher: <em>Es muss mehrmals nacheinander etwas gesucht werden, beginnend jeweils nach der Position, bei der die vorangegangene Suche fündig geworden ist.</em></p>
+</div>
+<div class="paragraph">
+<p>Daraus ergibt sich eine Abfolge immer gleicher Blöcke, mit je einer anderen sequenziellen Suche.
+Das Programm spiegelt diese Überlegung in seiner Struktur wider.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="chapter_decomposition">2. Dekomposition</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Wie kannst Du also an Programmieraufgaben herangehen?</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Betrachte Schritte, die bei der gegebenen Ausgangslage als sinnvoll erscheinen.
+Wähle einen aus.
+Versuche dann weitere Schritte zu finden, die dann möglich werden, usw.</p>
+<div id="navigate_from_start" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/navigate_from_start.png" alt="navigate from start" width="60%">
+</div>
+<div class="title">Abbildung 1. <strong>Lösungssuche von der Ausgangslage her</strong></div>
+</div>
+</li>
+<li>
+<p>Suche nach Situationen, aus denen sich mit einem Schritt (oder wenigen klaren Schritten) das Ziel des Programms direkt erreichen lässt.
+Wähle eine solche Situation aus und suche wieder nach Situationen, aus denen sich diese erreichen lässt, usw.</p>
+<div id="navigate_towars_goal" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/navigate_towards_goal.png" alt="navigate towards goal" width="60%">
+</div>
+<div class="title">Abbildung 2. <strong>Lösungssuche vom Ziel her</strong></div>
+</div>
+</li>
+<li>
+<p>Zerlege zunächst die Gesamtaufgabe in Zwischenziele.
+Dabei steht jeweils nicht gerade die nächste zu schreibende Programmzeile im Vordergrund, sondern eine Vorstellung davon, welche Ziele sich beispielsweise unabhängig voneinander, oder mit Dir bekannten Verfahren erreichen lassen, wie solche Ziele aufeinander aufbauen können und wie sie gemeinsam einen plausiblen Pfad für die Lösung der Aufgabe ergeben.</p>
+<div class="paragraph">
+<p>Im Gegensatz zu den anderen beiden Varianten, braucht es hier eine klarere Vorstellung, wie genau sich die Zwischenziele beschreiben lassen.
+Im Allgemeinen wird man dabei von Eigenschaften der Variablen ausgehen.
+Das können bestimmte Werte oder Zusammenhänge zwischen den Variablen sein.</p>
+</div>
+<div id="navigate_with_intermediate_goals" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/navigate_with_intermediate_goals.png" alt="navigate with intermediate goals" width="60%">
+</div>
+<div class="title">Abbildung 3. <strong>Lösungssuche über Zwischenziele</strong></div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Der dritte dieser Denkansätze ist <em>Dekomposition</em> einer Aufgabe in kleinere Teilaufgaben, aus denen sich dann ein Lösungsweg ergibt.</p>
+</div>
+<div class="paragraph">
+<p><em>Dekomposition</em> hat den Vorteil, dass Du nicht nur in einzelnen (kleinteiligen Programmschritten) zu denken brauchst, sondern in gröberen Zwischenzielen.
+Der Weg dazwischen braucht nicht von Anfang an vollständig klar zu sein.
+Vielleicht ergibt er sich erst nach weiterer Dekomposition dieser Teilaufgabe.</p>
+</div>
+<div class="paragraph">
+<p>Um sinnvolle Zwischenziele finden zu können, ist es nützlich eine "Werkzeugkiste" mit Standardverfahren zu haben, von <em>Algorithmen</em>.
+Im Modul <em>Programmieren 1</em> wirst Du einige kennenlernen.</p>
+</div>
+<div class="paragraph">
+<p>Angewandt auf das Beispiel vom Anfang, wären gut geeignete Zwischenziele:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Finde den kleinsten Index, bei dem eine 7 steht.</p>
+</li>
+<li>
+<p>Finde den kleinsten Index <em>ab da</em>, bei dem eine negative Zahl steht.</p>
+</li>
+<li>
+<p>Finde den kleinsten Index <em>ab dem nächsten</em>, bei dem eine gerade Zahl steht.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Als Werkzeug kannst Du dreimal hintereinander sequenzielle Suche (als Standard-Algorithmus) einsetzen und erhältst so <em>Programm B</em>.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe:</strong></p>
+</div>
+<div class="paragraph">
+<p>Lies <a href="basisaufgaben.html#number_parsing_task" target="_blank" rel="noopener">die Aufgabe 1 der Basisaufgaben dieser Woche</a>.
+Wir werden diese Aufgabe schrittweise lösen.
+<strong>Für jetzt:</strong> Die Aufgabe lässt sich gut lösen, wenn man sie in zwei Teilaufgaben zerlegt.</p>
+</div>
+<div class="paragraph">
+<p>Worin bestehen diese beiden Aufgaben?</p>
+</div>
+<div class="paragraph">
+<p>1.</p>
+</div>
+<hr>
+<div class="paragraph">
+<p>2.</p>
+</div>
+<hr>
+<div class="paragraph">
+<p>Kannst Du den <em>Programm-Zustand</em> zwischen den beiden Teilen beschreiben, d.h. wenn die erste Teilaufgabe erledigt und die zweite noch nicht begonnen ist?
+Welche Variablen braucht es dazu?
+Welche Aussage verbindest Du mit den jeweiligen Werten?</p>
+</div>
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Antwort</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein Programm zur Lösung dieser Aufgabe lässt sich leicht in zwei Phasen zerlegen.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Finde die erste Ziffer im String.
+Dafür kennst Du bereits den Lösungsansatz: sequenzielle Suche.</p>
+</li>
+<li>
+<p>Interpretiere die Ziffernzeichen ab dieser Position.
+Eine Lösung dafür wirst Du in einem der nächsten Kapitel kennenlernen.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Um den Zustand zwischen den beiden Schritten zu beschreiben, genügt (wieder) eine einzige Indexvariable <code>i</code>:</p>
+</div>
+<div class="paragraph">
+<p><code>i</code> ist entweder gleich der Länge des Strings (dann gibt es darin keine Zahl), oder an der Indexposition <code>i</code> steht die <em>erste Ziffer</em>, die im String vorkommt.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Übrigens</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Das Prinzip der Dekomposition wird in der Methdoe des Stepwise Refinement<sup class="footnote">[<a id="_footnoteref_1" class="footnote" href="#_footnotedef_1" title="View footnote.">1</a>]</sup>  verwendet.
+Im Modul Einführung in die Informatik (eidi) wird diese Methode erklärt.
+Schau dir dazu die Kapitel 3.2 bis und mit 3.5 in diesem kurzen <a href="https://eidi.pages.fhnw.ch/2026fs/docs/w13-das-grosse-ganze/lernprogramm.html#_die_angst_vor_dem_leeren_blatt" target="_blank" rel="noopener">Tutorial</a> an.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="block-structures">3. Denken in Blockstrukturen</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_blöcke_lösen_teilaufgaben">3.1. Blöcke lösen Teilaufgaben</h3>
+<div class="paragraph">
+<p><em>Dekomposition</em> zerlegt eine Aufgabe in kleinere Teilaufgaben.
+Aus deren Lösungen lässt sich dann wieder eine Lösung der ursprünglichen Aufgabe zusammensetzen (<em>komponieren</em>).</p>
+</div>
+<div class="paragraph">
+<p>Die einzelnen Teillösungen lassen sich meist als <em>Programm-Block</em> realisieren.
+Die einzelnen Programm-Blöcke können dann aneinandergereiht werden (<em>Sequenz</em>), alternativ oder nur bedingt ausgeführt werden (<em>Fallunterscheidung</em>) oder mehrfach hintereinander (<em>Wiederholungsanweisung</em>).</p>
+</div>
+<div class="paragraph">
+<p><em>Programm-Blöcken</em> sind deswegen ein zentrales Strukturelement der <em>strukturierten Programmierung</em>.</p>
+</div>
+<div class="paragraph">
+<p>Ein Block ist ein Programmteil, der in sich geschlossen ist und einen klar definierten Eintrittspunkt oben und einen eindeutigen Austrittspunkt unten hat.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_block_struktur_in_der_programmiersprache">3.2. Block-Struktur in der Programmiersprache</h3>
+<div class="paragraph">
+<p>Viele Programmiersprachen haben ein Block-Konstrukt in der Sprach-Syntax.
+In Java werden Blöcke in geschweifte Klammern eingeschlossen.</p>
+</div>
+<div class="paragraph">
+<p>Üblicherweise wird die Block-Struktur zusätzlich durch Einrückung erkennbar gemacht.
+Die Programmiersprache Python verwendet nur diese Einrückung, um die Block-Struktur zu kennzeichnen, also keine zusätzlichen Symbole (Klammern).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="c1">// begin of outermost block (finds max element in arr, given arr.length &gt; 0)</span>
+<span class="kt">int</span> <span class="n">maxPos</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="kt">int</span> <span class="n">max</span> <span class="o">=</span> <span class="n">arr</span><span class="o">[</span><span class="n">maxPos</span><span class="o">];</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="c1">// begin of middle block (testing and updating max &amp; maxPos)</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">arr</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">&gt;</span> <span class="n">max</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// begin of inner block (setting new max &amp; maxPos)</span>
+        <span class="n">maxPos</span> <span class="o">=</span> <span class="n">i</span><span class="o">;</span>
+        <span class="n">max</span> <span class="o">=</span> <span class="n">arr</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+        <span class="c1">// end of inner block</span>
+    <span class="o">}</span>
+    <span class="c1">// end of middle block</span>
+<span class="o">}</span>
+<span class="c1">// end of outermost block</span></code></pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Python - nur mal zum Vergleich</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="python"><span class="c1"># begin of outermost block (finds max element in arr, given len(arr) &gt; 0)
+</span><span class="n">maxPos</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="nb">max</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">maxPos</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nf">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)):</span>
+    <span class="c1"># begin of middle block (testing and updating max &amp; maxPos)
+</span>    <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">:</span>
+        <span class="c1"># begin of inner block (setting new max &amp; maxPos)
+</span>        <span class="n">maxPos</span> <span class="o">=</span> <span class="n">i</span>
+        <span class="nb">max</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="c1"># end of inner block
+</span>    <span class="c1"># end of middle block
+# end of outermost block</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_diagramme_für_block_strukturen">3.3. Diagramme für Block-Strukturen</h3>
+<div class="paragraph">
+<p>Ein standardisierter Diagrammtyp, um Blockstrukturen zu zeichnen, sind <a href="https://de.wikipedia.org/wiki/Nassi-Shneiderman-Diagramm" target="_blank" rel="noopener">Nassi-Shneiderman-Diagramme bzw. Struktogramme</a>.
+Sie sind recht ähnlich, zu den Blöcken, die Du vielleicht aus der <em>Einführung in die Informatik</em> oder aus einem anderen Programmierkurs kennst.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div id="structogram_overview" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/structogram_overview.png" alt="structogram overview" width="60%">
+</div>
+<div class="title">Abbildung 4. <strong>Übersicht über wichtigste Blöcke in Struktogrammen</strong></div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Struktogramme werden in der Praxis selten verwendet, um Programmabläufe im Detail zu zeichnen.
+Als Skizzen, um eine Struktur sichtbar zu machen, die dann idealerweise auch wieder im Programmtext sichtbar sein sollte, sind sie jedoch nützlich.</p>
+</div>
+<div class="paragraph">
+<p>Ein Vorteil von Struktogrammen ist, dass Du alternativ ausgeführte Programmteile (Blöcke!) <em>nebeneinander</em> zeichnen kannst, während sie im Programmtext untereinander stehen und explizit mit Schlüsselwörtern und Einrückung gekennzeichnet werden müssen (<a href="#structogram_vs_java">Abbildung 5</a>).
+Insofern lohnt es zumindest, die Struktogramm-Darstellung im Hinterkopf zu haben und solche Programmtexte sich bewusst um 90 Grad gedreht vorzustellen.
+So sieht man zuerst die grobe Struktur des Programms und braucht dann allenfalls nur einzelne Blöcke innerhalb der Struktur anzuschauen und gar nicht alle.</p>
+</div>
+<div id="structogram_vs_java" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/structogram_vs_java.png" alt="structogram vs java" width="90%">
+</div>
+<div class="title">Abbildung 5. <strong>Geschachtelte Fallunterscheidung als Struktogramm und als Java-Programm</strong></div>
+</div>
+<div class="paragraph">
+<p>Skizziert man so die Strukturen der beiden <a href="#triple-search-programs"><em>Programme A</em> und <em>B</em></a> vom Anfang, werden die Unterschiede klar sichtbar:</p>
+</div>
+<div id="structogram_nested_loops" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/structogram_nested_loops.png" alt="structogram nested loops" width="40%">
+</div>
+<div class="title">Abbildung 6. <strong>Struktogramm zu Programm A (ohne <code>break</code>)</strong></div>
+</div>
+<div id="structogram_seq_of_loops" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/structogram_seq_of_loops.png" alt="structogram seq of loops" width="30%">
+</div>
+<div class="title">Abbildung 7. <strong>Struktogramm zu Programm B</strong></div>
+</div>
+<div class="paragraph">
+<p>Jeder Block hat einen eindeutigen Eingang.
+Das heisst, jede Ausführung des darin enthaltenen Programms startet am selben Ort, nämlich oben.</p>
+</div>
+<div class="paragraph">
+<p>Die Programmausführung endet nach der letzten Anweisung unten.
+Sollen sich Leser darauf verlassen können, darf der Programmblock <em>keine strukturbrechenden Anweisungen</em> enthalten, wie <code>continue</code>, <code>break</code> oder <code>return</code>.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Du Programmtext vollständig von vorne nach hinten liest, stören Dich solche Strukturbrüche vermutlich wenig.
+Versuchst Du aber ein grösseres Programm zu erfassen, hilft es, wenn Du rasch die generelle Struktur erfassen kannst, um dann gezielt einzelne Teile (innere Blöcke) zu analysieren.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe:</strong></p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Vorhin hast Du überlegt, wie sich die <a href="basisaufgaben.html#number_parsing_task" target="_blank" rel="noopener">Aufgabe 1 der Basisaufgaben dieser Woche</a> mit Dekomposition aufteilen lässt.
+Welches der folgenden Struktogramme beschreibt, wie die Lösung wohl aussehen sollte?</p>
+<div id="structogram_choice_1" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/structogram_choice_1.png" alt="structogram choice 1" width="45%">
+</div>
+<div class="title">Abbildung 8. <strong>Einige mögliche Struktogramme</strong></div>
+</div>
+</li>
+<li>
+<p>Hast Du vorige Woche die <a href="../w01-programmieren/basisaufgaben.html#basisaufgabe_steuersatz" target="_blank" rel="noopener">Basisaufgabe <em>Steuersatz</em></a> gelöst?
+Welches dieser Struktogramme beschreibt, wie die Lösung wohl aussehen sollte?</p>
+<div id="structogram_choice_2" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/structogram_choice_2.png" alt="structogram choice 2">
+</div>
+<div class="title">Abbildung 9. <strong>Einige mögliche Struktogramme</strong></div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_grenzen_der_block_strukturen_einfach_halten">3.4. Grenzen der Block-Strukturen einfach halten</h3>
+<div class="paragraph">
+<p>Es ist eine gute Idee, Programm-Blöcke auch zur inhaltlichen Abgrenzung zu nutzen.
+Möglichst viele Details <em>vollständig innerhalb eines Blocks</em> zu beschreiben, erleichtert bei der Programmanalyse den Block als "Blackbox" zu betrachten.
+Man muss dann nicht alle Details studierenden, wenn man nur wissen muss, was im Programm-Block erreicht wird.</p>
+</div>
+<div class="paragraph">
+<p>Umgekehrt hilft es, wenn die Abhängigkeiten eines Blocks von seiner Umgebung möglichst gering sind, weil man sich bei der Analyse des Programm-Blocks dann nur mit wenig anderem beschäftigen muss, als dem klar abgegrenzten Programmstück selbst.</p>
+</div>
+<div class="paragraph">
+<p>Betrachte als Beispiel die folgenden beiden Programme:</p>
+</div>
+<div class="paragraph">
+<p><strong>Programm mit Block, der drei "äussere" Variablen bearbeitet:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">low</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="o">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="na">length</span><span class="o">;</span>
+<span class="kt">int</span> <span class="n">m</span> <span class="o">=</span> <span class="o">(</span><span class="n">low</span> <span class="o">+</span> <span class="n">high</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">low</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">!=</span> <span class="n">high</span><span class="o">)</span> <span class="o">{</span>
+    <span class="c1">// begin of block using and updating m, low, high</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">data</span><span class="o">[</span><span class="n">m</span><span class="o">]</span> <span class="o">&lt;</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">low</span> <span class="o">=</span> <span class="n">m</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="n">high</span> <span class="o">=</span> <span class="n">m</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="o">(</span><span class="n">low</span> <span class="o">+</span> <span class="n">high</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="c1">// end of block</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Programm mit Block, der nur zwei "äussere" Variablen bearbeitet:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">low</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="o">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="na">length</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">low</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">!=</span> <span class="n">high</span><span class="o">)</span> <span class="o">{</span>
+    <span class="c1">// begin of block using and updating low, high</span>
+    <span class="kt">int</span> <span class="n">m</span> <span class="o">=</span> <span class="o">(</span><span class="n">low</span> <span class="o">+</span> <span class="n">high</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">data</span><span class="o">[</span><span class="n">m</span><span class="o">]</span> <span class="o">&lt;</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">low</span> <span class="o">=</span> <span class="n">m</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="n">high</span> <span class="o">=</span> <span class="n">m</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="c1">// end of block</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Allgemein formuliert:<br>
+Ein Muster, das Du, wenn möglich, vermeiden solltest (in <em>seltenen</em> Fällen geht es nicht anders, aber dann kannst Du begründen, warum nicht) ist:</p>
+</div>
+<div class="listingblock source">
+<div class="content">
+<pre class="nowrap">stelle Vorbedingung für Arbeit bei erster Wiederholung her
+wiederhole:
+    erledige die eigentliche Arbeit
+    stelle Vorbedingung für Arbeit bei nächster Wiederholung her</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Programmiere stattdessen:</p>
+</div>
+<div class="listingblock source">
+<div class="content">
+<pre class="nowrap">wiederhole:
+    stelle Vorbedingung für die eigentliche Arbeit her
+    erledige die eigentliche Arbeit</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="loop-invariants">4. Schleifen-Invarianten</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Innerhalb von Wiederholungsanweisungen tritt eine spezielle Form von <em>Zwischenschritten</em> auf: Das Ergebnis wird in einzelnen aber <em>immer wieder gleichartigen Schritten</em> erreicht.</p>
+</div>
+<div class="paragraph">
+<p>Sollen beispielsweise Elemente eines <code>int</code>-Arrays aufsummiert werden, geht das nicht in einem einzigen Schritt.
+Es können aber Schritt für Schritt die Werte je eines einzelnen Array-Elements zum Wert einer Summen-Variablen addiert werden.</p>
+</div>
+<div class="paragraph">
+<p>Das Ziel ist erreicht, wenn die Werte <em>aller</em> Elemente aufaddiert wurden.
+In der Startsituation wurde noch <em>kein</em> Element verarbeitet.
+Die Zwischenschritte sind dadurch charakterisiert, dass jeweils bereits die ersten 1, 2, 3 usw.
+Elemente addiert wurden, aber eben noch nicht alle.</p>
+</div>
+<div class="paragraph">
+<p>Die Zwischenschritte erreichen also gleichförmige <em>Teilziele</em>, wie z.B. eine Summen-Variable enthält die Summe <em>der ersten <code>i</code> Zahlen</em>.
+Es hilft beim Programmieren, solche Teilziele zu definieren.</p>
+</div>
+<div id="intermediate_steps_in_loop" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/intermediate_steps_in_loop.png" alt="intermediate steps in loop" width="50%">
+</div>
+<div class="title">Abbildung 10. <strong>Skizze der Systematik von Dekomposition in gleichartige Zwischenschritte</strong></div>
+</div>
+<div class="paragraph">
+<p>Der Wert der Variablen <code>i</code> in der abstrakten Darstellung in <a href="#intermediate_steps_in_loop">Abbildung 10</a> markiert, wie weit die Aufgabe schon gelöst ist.</p>
+</div>
+<div class="paragraph">
+<p>Im Summen-Beispiel wäre der Wert einer <code>int</code>-Variablen <code>i</code> die <em>Anzahl bereits addierter Elemente</em>.
+In einem Array, das ab 0 indiziert ist, entspricht das zugleich dem Index des als Nächstes zu addierenden Elements.</p>
+</div>
+<div class="paragraph">
+<p>Dieser Zusammenhang zwischen den Werten von <code>i</code> und einer Summen-Variablen <code>sum</code>, in der die Elemente aufaddiert werden, gilt für <em>alle Zwischenzustände</em> gleichermassen.</p>
+</div>
+<div class="paragraph">
+<p>Der Wahrheitsgehalt der Aussage "<em><code>sum</code> enthält die Summe der ersten <code>i</code> Elemente im Array</em>" ändert sich nicht von Schritt zu Schritt.
+Die Aussage gilt <em>invariant</em>.
+Man bezeichnet eine solche Aussage daher als <em>Invariante dieser Schleife</em>.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Eine <em>Invariante</em> ist eine Aussage über den Programm-Zustand (die Werte der Variablen), die <em>wahr ist, auch wenn sich der Zustand selbst möglicherweise verändert</em>.</p>
+</div>
+<div class="paragraph">
+<p>Eine <em>Schleifen-Invariante</em> ist eine invariante, die <em>vor und nach jeder Ausführung</em> des Blocks innerhalb der Schleife gilt.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p><em>Invarianten</em> sind eine hilfreiche Denkweise beim Programmieren mit Wiederholungsanweisungen.
+Sie ermöglichen Dir eine <em>Dekomposition des Programms in drei Einzelaufgaben</em>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Im <em>Startzustand</em> müssen die Werte der betroffenen Variablen bereits die <em>Invariante erfüllen</em>.
+Die entsprechende Aussage muss also bereits dann wahr sein.</p>
+<div class="paragraph">
+<p>Das ist oft leicht zu erreichen.
+Im Summen-Beispiel heisst das: <em>Setze die Summen-Variable so, dass ihr Wert noch kein aufsummiertes Element enthält und <code>i</code> auf 0.</em></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Innerhalb der Schleife musst Du den <em>Fortschritt</em> programmieren, der von einem Zwischenziel zum nächsten führt.
+Die zu beantwortende Frage lautet hier: <em>Wie müssen die Variablen verändert werden, sodass der Zustand dem Ziel einen Schritt näher kommt?</em></p>
+<div class="paragraph">
+<p>Im Summen-Beispiel muss der <code>i</code>-te Wert aus dem Array zu <code>sum</code> addiert werden und dann <code>i</code> um eins erhöht werden, damit die Invariante wieder gilt.
+War die Aussage der Invariante vorher gültig, ist sie es nach diesen beiden Operationen immer noch.</p>
+</div>
+<div class="paragraph">
+<p>Du musst hier auf die Reihenfolge der beiden Teilschritte achten.
+Um Fehler zu vermeiden, hilft dann oft eine Skizze wie die in <a href="#intermediate_steps_in_loop">Abbildung 10</a>, in der man die genaue Bedeutung der Variablen <code>i</code> ablesen kann.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java">    <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Dieses Programm aus 2. muss so oft wiederholt werden, bis das Ziel erreicht ist.
+Dazu musst Du überlegen, wie an den Variablenwerten abzulesen ist, dass es keine weiteren Wiederholungen mehr braucht.</p>
+<div class="paragraph">
+<p>Im Summen-Beispiel ist das der Fall, wenn <code>i</code> gleich der Länge des Arrays ist.
+Solange das nicht der Fall ist, muss die Schleife einfach weiterlaufen.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Nun kannst Du diese drei Überlegungen zusammenfügen und erhältst ein funktionierendes Programm.
+Dafür, dass die Teile unmittelbar zusammenpassen, sorgt wie eine Klammer die Invariante:</p>
+</div>
+<div id="loop-invariant-sum" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>  <span class="c1">// sum = Σ {}</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">!=</span> <span class="n">arr</span><span class="o">.</span><span class="na">length</span><span class="o">)</span> <span class="o">{</span>   <span class="c1">// sum = Σ {arr[0],...,arr[i-1]})</span>
+    <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">;</span>
+<span class="o">}</span>
+<span class="c1">// sum = Σ {arr[0],...,arr[arr.length-1]})</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><em>Anmerkung:</em> Natürlich kannst Du dieses Programm auch mit einer <code>for</code>-Anweisung formulieren.
+Alle gemachten Überlegungen funktionieren damit genauso, nur ist die jeweils gemeinsame Veränderung von <code>sum</code> und <code>i</code> dann nicht mehr so direkt erkennbar.</p>
+</div>
+<details>
+<summary class="title"><strong>Alternative mit <code>for</code></strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">arr</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="c1">// sum = Σ {arr[0],...,arr[i-1]})</span>
+    <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+<span class="o">}</span>
+<span class="c1">// sum = Σ {arr[0],...,arr[arr.length-1]})----</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Die <em>Invariante</em> gilt immer am Anfang und am Ende einer Schleifenausführung.
+Dazwischen muss sie auch vorübergehend ungültig werden können.
+Im Beispiel passiert das immer zwischen den beiden Zuweisungen in der Schleife, wenn <code>sum</code> schon weiter berechnet wurde, <code>i</code> aber noch nicht.</p>
+</div>
+<div class="paragraph">
+<p>Du kannst Dir das so vorstellen, dass die Invariante vor allem dann gilt, wenn der Kontrollfluss gerade auf dem Weg "nach oben" ist, zurück zum Schleifenanfang.
+Wenn Du dort eine "Pausentaste" drücken würdest, kannst Du jeweils die gültige Invariante beobachten.</p>
+</div>
+<div id="loop_invariant_control_flow" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/loop_invariant_control_flow.png" alt="loop invariant control flow" width="40%">
+</div>
+<div class="title">Abbildung 11. <strong>Schleifen-Invarianten gelten am Ende und Anfang der Schleife</strong></div>
+</div>
+<div class="sect2">
+<h3 id="_beispiel_exponent_der_ersten_2er_potenz_oberhalb_einer_schranke">4.1. Beispiel: Exponent der ersten 2er-Potenz oberhalb einer Schranke</h3>
+<div class="paragraph">
+<p>In einer der kleinen Aufgaben der vergangenen Woche solltest Du eine sequenzielle Suche nach der ersten 2er-Potenz oberhalb einer Schranke programmieren.
+Das lässt sich leicht durch <em>Absuchen der Sequenz von 2er-Potenzen</em> erreichen, die sich wiederum leicht <em>Schritt für Schritt</em> berechnen lässt:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wäre nun stattdessen nicht nach der 2er-Potenz selbst, sondern nach dem <em>Exponenten</em> <code>i</code> gefragt, solltest Du der Versuchung wiederstehen, die Sequenz der Exponenten abzusuchen und in jedem Schleifendurchlauf \(2^i\) direkt zu berechnen.
+Stattdessen kannst Du das obige Programm einfach mit einer Variablen <code>i</code> ergänzen, für die <em>invariant</em> gilt: \(2^i = x\):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="o">;</span>
+<span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="c1">// 2^0 = 1</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="o">)</span> <span class="o">{</span>  <span class="c1">// Inv: 2^i = x</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Genau genommen</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>In vielen Programmiersprachen, so auch Java, gibt es eine hocheffiziente Möglichkeit 2er-Potenzen mit einer Shift-Anweisung zu berechnen: \(2^i =\)&nbsp;<code>1 &lt;&lt; i</code>.
+Das wäre eine Alternative zur im Beispiel oben gezeigten Strategie.</p>
+</div>
+<div class="paragraph">
+<p>Allerdings funktioniert das eben auch nur für 2er-Potenzen (und, ja, auch für Potenzen von 2er-Potenzen).
+Das Konzept mit der Invarianten kann hingegen unmittelbar für beliebige Basen verwendet werden.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_beispiel_binäre_suche">4.2. Beispiel: Binäre Suche</h3>
+<div class="paragraph">
+<p>Um über Invarianten nachzudenken, sind oft kleine Konstruktionszeichnungen hilfreich.
+Du hast das in der vergangenen Woche mit der <em>binären Suche</em> bereits ausprobiert.
+Probiere das jetzt noch einmal mit einer sehr allgemeinen Variante des Verfahrens aus.</p>
+</div>
+<div class="paragraph">
+<p>Als einfache Anwendung für den <em>binary Search</em>-Algorithmus hast Du das Suchen in einer Folge aufsteigend angeordneter Werte, z.&nbsp;B. Zahlen kennengelernt.
+Tatsächlich ist das ein sehr spezieller Fall.
+Der Algorithmus lässt sich nutzen, sobald die Daten-Folge sich klar <em>in zwei Bereiche</em> unterteilen lässt.
+Bei aufsteigend geordneten Zahlen können das ein Bereich mit allen Werte <em>kleiner als</em> ein gesuchter Wert <em>x</em> und ein Bereich mit allen Werten <em>grösser oder gleich</em> diesem <em>x</em> sein.
+Es könnte aber genauso gut in einem Array <code>String[]</code> ein Bereich mit tatsächlichen Strings und ein Bereich mit <code>null</code>-Werten sein.</p>
+</div>
+<div class="paragraph">
+<p>Abstrakt formuliert: <em>Die Voraussetzung</em> (<em>Vorbedingung</em>), dass binäre Suche ein sinnvolles Ergebnis liefern kann, ist, dass sich die abzusuchenden Daten anhand irgendeiner Eigenschaft so unterscheiden lassen, dass alle Werte, welche diese Eigenschaft haben, sich vor allen Werten befinden, welche diese Eigenschaft nicht haben.
+Oder gerade umgekehrt.</p>
+</div>
+<div class="paragraph">
+<p>Die oberste Zeichnung in <a href="#binsearch_sketches">Abbildung 12</a> zeigt eine solche Aufteilung.
+Binäre Suche ist dann ein effizientes Verfahren, um die dort eingezeichnete Grenze zwischen eben diesen Bereichen zu finden.</p>
+</div>
+<div class="paragraph">
+<p>Ist die Vorbedingung nicht erfüllt, wird der Algorithmus irgendein zufälliges Resultat liefern.
+Du bist also dafür verantwortlich, das Verfahren nur mit dafür geeigneten Daten zu starten.</p>
+</div>
+<div class="paragraph">
+<p>In <a href="#binsearch_sketches">Abbildung 12</a>
+ist eine der vier grundsätzlich frei wählbaren Möglichkeiten skizziert, das Verfahren zur programmieren.</p>
+</div>
+<div id="binsearch_sketches" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/binsearch_sketches.png" alt="binsearch sketches" width="50%">
+</div>
+<div class="title">Abbildung 12. <strong>Skizzen zum Algorithmus "Binäre Suche"</strong></div>
+</div>
+<div class="paragraph">
+<p><code>E(x)</code> bezeichnet eine <em>Eigenschaft</em>, die ein Wert <code>x</code> entweder hat (<code>E(x)</code> gilt) oder nicht hat (<code>E(x)</code> gilt nicht bzw. <code>¬E(x)</code> gilt).</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Welche Invariante kannst Du anhand von <a href="#binsearch_sketches">Abbildung 12</a> formulieren?</p>
+</div>
+<div class="paragraph">
+<p>Für alle Werte <code>x</code>, deren Index &#8230;&#8203;</p>
+</div>
+<hr>
+<hr>
+<hr>
+<div class="paragraph">
+<p>und für alle Werte <code>x</code>, deren Index &#8230;&#8203;</p>
+</div>
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Antwort</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Für alle Werte <code>x</code>, deren Index <em>kleiner als</em> <code>i</code> ist, gilt <code>E(x)</code>,</p>
+</div>
+<div class="paragraph">
+<p>und für alle Werte <code>x</code>, deren Index <em>grösser oder gleich</em> <code>j</code> ist, gilt <code>E(x)</code> nicht.</p>
+</div>
+</div>
+</details>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p><strong>Binäre Suche ist allgemeiner als Zahlenraten</strong></p>
+</div>
+<div class="paragraph">
+<p>Das Verfahren kann grundsätzlich überall dort angewandt werden, wo eine <strong>Grenze zwischen zwei homogenen Bereichen</strong> gesucht werden muss.</p>
+</div>
+<div class="paragraph">
+<p><a href="#binsearch_sketches">Abbildung 12</a> zeigt deswegen eine <strong>allgemeine Situation</strong>: <code>E(x)</code> bezeichnet irgendeine <em>Eigenschaft</em> der Werte von <code>x</code>, anhand welcher die Werte "links" von jenen "rechts" unterschieden werden können. <strong>Möglichkeiten</strong> solcher Eigenschaften sind:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>x &lt; value</code><br>
+funktioniert z.&nbsp;B. auf aufsteigend geordneten Zahlen: [-3,&nbsp;-1,&nbsp;5,&nbsp;17]</p>
+</li>
+<li>
+<p><code>x != 0</code><br>
+funktioniert auf einer Liste von Zahlen ungleich 0 gefolgt von ausschliesslich 0: [4,&nbsp;7,&nbsp;-3,&nbsp;2,&nbsp;1,&nbsp;0,&nbsp;0,&nbsp;0,&nbsp;0]</p>
+</li>
+<li>
+<p><code>x != null</code><br>
+kannst Du Dir denken, welche Voraussetzung die Daten hierfür erfüllen müssen und selbst ein Beispiel formulieren?</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Du kannst Dir <code>E(x)</code> als eine Methode mit <code>boolean</code>-Resultat vorstellen.</p>
+</div>
+<div class="paragraph">
+<p><em>Nochmal zusammengefasst:</em></p>
+</div>
+<div class="paragraph">
+<p>Die <strong>Voraussetzung</strong> für die Anwendung binärer Suche ist also eigentlich nur, dass es <strong>genau eine Grenze</strong> gibt, welche die Elemente <code>x</code> mit der Eigenschaft <code>E</code> von jenen ohne diese Eigenschaft trennt.</p>
+</div>
+<div class="paragraph">
+<p>Die Suche in einer aufsteigend geordneten Zahlenfolge ist nur ein <strong>Spezialfall</strong> davon!</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Derartige Zeichnungen helfen Dir, erst einmal in Zuständen zu denken, statt gleich in Anweisungen und Operationen.
+Durch die Programmausführung werden die Zustände der Variablen im Speicher verändert.
+Wenn Du verstanden hast, welche Zustandsänderungen nötig sind, beispielsweise um eben eine invariant geltende Aussage wieder wahrzumachen, kannst Du sie auch programmieren.</p>
+</div>
+<div class="paragraph">
+<p>In <a href="#binsearch_sketches">Abbildung 12</a> steckt wesentliche Information.
+Sie zeigt <em>konsistent</em>, was die Bedeutung der Index-Variablen <code>i</code> und <code>j</code> ist.
+Diese Variablen stehen <em>immer</em> auf derselben Seite der Grenzlinie, die sie bezeichnen.
+Das kannst Du leicht überprüfen und dann als Grundlage Deines Programmtextes nutzen.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Startsituation</strong></p>
+</div>
+<div class="paragraph">
+<p>Schaue <a href="#binsearch_sketches">Abbildung 12</a> an und entscheide, wie das zugehörige Programm beginnen muss:</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> <code>int i = -1, j = arr.length - 1;</code></p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>int i = 0, j = arr.length - 1;</code></p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>int i = 1, j = arr.length - 1;</code></p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>int i = -1, j = arr.length;</code></p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>int i = 0, j = arr.length;</code></p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>int i = 1, j = arr.length;</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Von Zwischensituation zu Zwischensituation</strong></p>
+</div>
+<div class="paragraph">
+<p>Schaue <a href="#binsearch_sketches">Abbildung 12</a> an und entscheide, wie die Fallunterscheidung in der Schleife formuliert werden muss, nach <code>int m = (i + j) / 2;</code>:</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> <code>if (E(arr[m])) i = m + 1; else j = m - 1;</code></p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>if (E(arr[m])) i = m; else j = m - 1;</code></p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>if (E(arr[m])) i = m + 1; else j = m;</code></p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>if (E(arr[m])) i = m; else j = m;</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Ende des Programms</strong></p>
+</div>
+<div class="paragraph">
+<p>Schaue <a href="#binsearch_sketches">Abbildung 12</a> an und entscheide, wie lange die Anweisungen in der Schleife wiederholt werden müssen:</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> <code>while (i + 1 &lt; j) {</code> &#8230;&#8203;</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>while (i &lt; j) {</code> &#8230;&#8203;</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>while (i &lt;= j) {</code> &#8230;&#8203;</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Resultat des Programms</strong></p>
+</div>
+<div class="paragraph">
+<p>Nehmen wir an, das Programm soll die Frage beantworten, wie viele der Elemente die Eigenschaft <code>E</code> haben.</p>
+</div>
+<div class="paragraph">
+<p>Schaue <a href="#binsearch_sketches">Abbildung 12</a> an und entscheide, wie das Resultat zu ermitteln ist:</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> <code>return i - 1;</code> &#8230;&#8203;</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>return i;</code> &#8230;&#8203;</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>return i + 1;</code> &#8230;&#8203;</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Der Wert von <code>i</code> hilft nicht weiter, man muss den von <code>j</code> verwenden.</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Weder der Wert von <code>i</code> noch der von <code>j</code> hilft hier weiter.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Aus den Antworten auf diese Fragen kannst Du nun sofort das vollständige Programm zusammenschreiben.
+Setze dabei die Existenz einer Methode <code>E</code> voraus, die Du aufrufen kannst:</p>
+</div>
+<div class="paragraph">
+<p><code>boolean E(SomeType x) { &#8230;&#8203; }</code></p>
+</div>
+<div class="paragraph">
+<p><code>int numberOfElementsMeetingConditionE (SomeType[] arr) {</code></p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<div class="paragraph">
+<p><code>}</code></p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Derartige Programme der binären Suche solltest Du nun also in wenigen Minuten auf Anhieb korrekt programmieren können.
+Beginne einfach jeweils damit, Dir eine Skizze wie in <a href="#binsearch_sketches">Abbildung 12</a> zu machen.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_beispiel_zahl_aus_string_lesen">4.3. Beispiel: Zahl aus String lesen</h3>
+<div class="paragraph">
+<p>Um die <a href="basisaufgaben.html#number_parsing_task" target="_blank" rel="noopener">Aufgabe 1 der Basisaufgaben</a> zu lösen, benötigst Du ein Programmstück, das eine Folge von Zeichen, die jeweils eine Ziffer zwischen 0 und 9 darstellen, in einen <code>int</code>-Wert umwandeln kann.</p>
+</div>
+<div class="paragraph">
+<p><strong>Löse hier zunächst eine etwas vereinfachte Aufgabe:</strong>
+In einem Zeichen-Array <code>char[]&nbsp;c</code> sei einzig eine ganze positive Zahl repräsentiert. <code>c[0]</code> enthält die erste Ziffer der Zahl, <code>c[c.length&nbsp;-&nbsp;1]</code> die letzte.</p>
+</div>
+<div class="paragraph">
+<p>Diese Zahl soll in eine Variable <code>int&nbsp;x</code> "eingelesen" werden.
+Für Zwecke der Übung, soll das natürlich ohne die Verwendung einschlägiger Methoden passieren, welche die Aufgabe ohnehin auch nicht schneller lösen können.</p>
+</div>
+<div class="paragraph">
+<p>Stell Dir vor, es wurden bereits einige Ziffern gelesen.
+Um diesen Zustand zu repräsentieren, brauchst Du zwei Programm-Variablen: Die Position <code>i</code> im Zeichen-Array bis zu der schon alle Ziffern gelesen wurden und den Zahlenwert <code>x</code>, den diese gelesenen Ziffern zusammen repräsentieren.</p>
+</div>
+<div class="paragraph">
+<p>Es drängt sich also die folgende Invariante auf:</p>
+</div>
+<div class="paragraph">
+<p><em>Der Wert von <code>x</code> enthält den Zahlenwert, den die ersten <code>i</code> Zeichen von <code>c</code> repräsentieren.</em></p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p><a href="#number_parsing_invariant">Abbildung 13</a> zeigt als Beispiel eine Situation, wie sie nach drei Schleifendurchläufen aussehen könnte.</p>
+</div>
+<div id="number_parsing_invariant" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/number_parsing_invariant.png" alt="number parsing invariant" width="40%">
+</div>
+<div class="title">Abbildung 13. <strong>Zustand nach Verarbeitung der ersten 3 Zeichen</strong></div>
+</div>
+<div class="paragraph">
+<p>Das Programm in der Schleife muss <code>i</code> um eins erhöhen, ohne dabei die Invariante zu zerstören.
+Wie muss dieses Programm dann also den Wert von <code>x</code> verändern?
+Eine einzige Anweisung genügt dafür.</p>
+</div>
+<details>
+<summary class="title"><strong>Lösungsansatz</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wenn an der Stelle des Index <code>i</code> eine weitere Ziffer folgt, bedeutet das, dass der in <code>x</code> enthaltene Wert das zehnfache dessen wert ist, als ohne diese Ziffer.
+Dazu muss dann noch der Wert der Ziffer an der Stelle <code>i</code> addiert werden.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Noch ein technischer Tipp: Um den Zahlenwert eines Zeichens <code>ch</code>, das eine der Ziffern 0 bis 9 darstellt, zu erhalten, kannst Du in Java einfach schreiben: <code>ch&nbsp;-&nbsp;'0'</code>.</p>
+</div>
+<details>
+<summary class="title"><strong>Genau genommen</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Java kennt auf dem Datentyp <code>char</code> überhaupt keine Rechenoperationen.
+Stattdessen wird immer dann, wenn ein <code>char</code>-Wert in einer Expression verwendet wird, direkt der diesem Zeichen entsprechende Code-Wert als <code>int</code> verwendet.</p>
+</div>
+<div class="paragraph">
+<p>Da die Zeichen <code>'0'</code> bis <code>'9'</code> in der Code-Tabelle direkt aufeinanderfolgen, ist die Differenz des jeweiligen Zeichen-Codes zu dem des Zeichens <code>'0'</code> gerade der dargestellte Ziffernwert.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Du Dir diese Anweisung überlegt hast, ist der Rest des Programms leicht zu ergänzen und Du erhältst eine einfache wie elegante Lösung für das Lesen von Zahlen aus Strings.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Das ganze Programm lautet:</p>
+</div>
+<div class="paragraph">
+<p><code>char[] c; // assume to be initialized meaningfull</code></p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+<div class="paragraph">
+<p>Mit diesem Programm und Deinem Wissen über sequenzielle Suche solltest Du jetzt die <a href="basisaufgaben.html#number_parsing_task">1. Aufgabe der Basisaufgaben</a> innerhalb weniger Minuten zuverlässig korrekt lösen können.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="footnotes">
+<hr>
+<div class="footnote" id="_footnotedef_1">
+<a href="#_footnoteref_1">1</a>. Wirth, Niklaus (April 1971). "<a href="http://sunnyday.mit.edu/16.355/wirth-refinement.html">Program Development by Stepwise Refinement</a>". <a href="https://en.wikipedia.org/wiki/Communications_of_the_ACM">Communications of the ACM</a>. <strong>14</strong> (4): 221–227. <a href="https://en.wikipedia.org/wiki/Digital_object_identifier">doi</a> : <a href="https://doi.org/10.1145%2F362575.362577">10.1145/362575.362577</a>. <a href="https://en.wikipedia.org/wiki/Hdl_(identifier)">hdl</a> : <a href="https://hdl.handle.net/20.500.11850%2F80846">20.500.11850/80846</a>. <a href="https://en.wikipedia.org/wiki/S2CID_(identifier)">S2CID</a> <a href="https://api.semanticscholar.org/CorpusID:13214445">13214445</a>.
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,2290 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Lernprogramm - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Lernprogramm">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w01-programmieren/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w01-programmieren/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/" class="active">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/lernprogramm.html" class="active">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben: Suchen in Sequenzen
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/trainingsaufgaben.html">
+                                                
+                                                    Trainingsaufgaben zu Sequenzieller und Binärer Suche
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/challengeaufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Lernprogramm">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w01-programmieren/lernprogramm.html" itemprop="url">Lernprogramm
+</a>
+          </h1>
+          
+    <a href="lernprogramm.pdf"
+       class="pdf-download" download="Lernprogramm.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_ziel_des_moduls_programmieren_1">1. Ziel des Moduls Programmieren 1</a></li><li><a href="#_voraussetzungen">2. Voraussetzungen</a></li><li><a href="#_programmieren_was_ist_das_eigentlich">3. Programmieren – was ist das eigentlich?</a></li><li><a href="#_das_macht_doch_in_zukunft_alles_die_ki">4. Das macht doch in Zukunft alles die KI &#8230;&#8203;</a></li><li><a href="#_prozedurale_programmierung_mit_java">5. Prozedurale Programmierung mit Java</a><ul><li><a href="#programming-as-communication">5.1. Die Programmiersprache als Kommunikationsmittel</a></li><li><a href="#_fallunterscheidungen_und_logische_ausdrücke">5.2. Fallunterscheidungen und logische Ausdrücke</a></li><li><a href="#_wiederholungsanweisungen_schleifen">5.3. Wiederholungsanweisungen (Schleifen)</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_ziel_des_moduls_programmieren_1">1. Ziel des Moduls Programmieren 1</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Im Modul <em>Programmieren 1</em> vertiefst Du Dich in verschiedene Denkweisen, die dem Programmieren zugrunde liegen.</p>
+</div>
+<div class="paragraph">
+<p><strong>Computational Thinking</strong><br>
+Dazu gehört, zu lösende Aufgaben in einzelne Teilaufgaben zu zerlegen (<em>Dekomposition</em>) und Muster in Teilaufgaben zu erkennen und Lösungen für solche Aufgaben routiniert und einheitlich anzuwenden (<em>Muster-Erkennung</em>).
+Dazu kommen <em>Abstraktion</em> bei der Erklärung von Lösungsansätzen und das Kennenlernen grundlegenden <em>Algorithmen</em>.
+Bisweilen werden diese vier Denkweisen auch als <em>Computational Thinking</em> bezeichnet.</p>
+</div>
+<div class="paragraph">
+<p><strong>Engineering</strong><br>
+In letzter Konsequenz dient <em>Programmierung</em> dazu, Maschinen herzustellen, die zuverlässig und unter Einhaltung von Sicherheitsanforderungen die Aufgaben mit angemessenem Aufwand lösen, für die sie gedacht sind.
+Das Spektrum solcher Aufgaben reicht von der Unterhaltungsindustrie (Spiele, etc.), über Handel (z.B. Web Shops, Ticketing-Systeme), Vermögensverwaltung (Banken-Systeme, Kontoführung) bis zu Maschinen, deren Fehlfunktion Leben gefährten kann (Medizingeräte, Fahr- und Flugzeuge).</p>
+</div>
+<div class="paragraph">
+<p>Wenn Du an der Herstellung von Maschinen arbeitest, gehst Du einer <em>Ingenieurs-Tätigkeit</em> nach, d.h. Du betreibst <em>Engineering</em>.
+Dazu gehören zwei grundsätzliche sich ergänzende Elemente: <em>erklärbare Lösungsansätze</em> und die Diskussion mit anderen Menschen darüber, sowie das systematische <em>Überprüfen</em> (<em>Testen</em>) der Produkte.
+Beides brauchst Du, um die <em>Verantwortung</em> für die Resultate Deiner Arbeit übernehmen zu können: Du musst andere Personen von Deinen Überlegungen und deren Umsetzung <em>überzeugen</em> können.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_voraussetzungen">2. Voraussetzungen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Wir gehen davon aus, dass Du schon <em>ein wenig programmiert</em> hast und die Grundelemente der imperativen bzw. prozeduralen Programmierung kennst.
+Dazu gehören <em>Zuweisungen</em>, <em>Expressions</em>, <em>Sequenzen</em>, <em>Fallunterscheidungen</em>, <em>Wiederholungsanweisungen</em> sowie <em>Funktionen</em> bzw. <em>Methoden</em>.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Wie schätzt Du Deine eigene bisherige Erfahrung im <em>Programmieren</em> ein?</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> nur theoretische Kenntnisse</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Erfahrungen nur mit Übungsaufgaben</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> gelegentliche Mitarbeit an produktiver Software oder Programmieren als Hobby</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> regelmässige Mitarbeit an produktiver Software</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Um Programme eindeutig formulieren und die Intention dahinter exakt mitteilen zu können, brauchen wir eine <em>gemeinsame Sprache</em>.
+In unserem Modul <em>Programmieren 1</em> ist das <em>Java</em>.
+Wenn Du bisher nur andere Programmiersprachen verwendet hast, solltest Du etwas zusätzliche Zeit einplanen, um schrittweise die Sprachelemente von Java kennenzulernen.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Welche Programmiersprachen hast Du bisher benutzt?</p>
+</div>
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_programmieren_was_ist_das_eigentlich">3. Programmieren – was ist das eigentlich?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Wie kommt man von einer zu lösenden Aufgabe zu einem Programm, das einen Lösungsweg so beschreibt, dass eine Maschine&#8201;&#8212;&#8201;ein Computer&#8201;&#8212;&#8201;es ausführen kann, das aber auch von Menschen später wieder verstanden und ggf. weiterentwickelt werden kann?</p>
+</div>
+<div class="paragraph">
+<p>Kannst Du beschreiben, wie Du in so einem Fall vorgehst, welche Überlegungen Du genau machst?</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Kannst Du zwei bis fünf Stichworte dazu notieren?</p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+<div class="paragraph">
+<p>Vielleicht fällt es Dir etwas leichter, anhand eines konkreten Aufgabenbeispiels zu notieren, welche Fragen Du auf dem Weg zum fertigen Programm beantworten musst.</p>
+</div>
+<div id="find_pair_task_example" class="paragraph">
+<p>Hier ist so ein Beispiel.
+Es geht jetzt nicht darum, diese Aufgabe tatsächlich zu lösen.
+Es ist auch ok, wenn Du das jetzt noch gar nicht kannst.
+In einigen Wochen wird sich das ändern.
+Für jetzt: Notiere, welche <em>Fragen</em> Dir bei einer solchen Aufgabenstellung durch den Kopf gehen:</p>
+</div>
+<div id="beispielaufgabe" class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Beispielaufgabe</strong>:</p>
+</div>
+<div class="paragraph">
+<p>Gesucht ist ein Programm mit zwei Parametern, einer Zahl <code>x</code> und einem Pfad <code>p</code> zu einer Textdatei.
+Die Datei enthält in jeder Zeile eine ganze Zahl.
+Das Programm soll die Frage beantworten, ob die Summe von irgendwelchen zwei dieser Zahlen den Wert <code>x</code> gibt.</p>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Welche Fragen fallen Dir ein, wenn Du diese Aufgabe siehst?</p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Du ein paar Minuten überlegt oder einige Fragen notiert hast, kannst Du hier anschauen, was uns dazu eingefallen ist.</p>
+</div>
+<details>
+<summary class="title"><strong>Mögliche Lösung</strong></summary>
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Wie kann die Textdatei gelesen werden?</p>
+</li>
+<li>
+<p>Wie werden aus je einer Zeile der Textdatei Zahlen?</p>
+</li>
+<li>
+<p>Wie können die bereits aus der Datei gelesenen Zahlen gespeichert werden?
+(Organisation im Speicher / Datenstruktur)</p>
+</li>
+<li>
+<p>Wie kann unter den Zahlen ein Paar gefunden werden, dessen Summe gerade der Wert von <code>x</code> ist?</p>
+</li>
+<li>
+<p>Wie lässt sich der genaue Ablauf des Programms beschreiben?</p>
+</li>
+<li>
+<p>Wie bringe ich das Programm konkret zum Laufen?</p>
+</li>
+<li>
+<p>Wie kann ich überprüfen, ob das Programm in allen Fällen korrekt funktioniert?</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>&#8230;&#8203;</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Schau Dir nun <a href="#fuenf_saeulen">Abbildung 1</a> an.
+Die zeigt Dir verschiedene Teil-Disziplinen, in denen man beim Programmieren denken muss.
+Kannst Du Deine gefundenen Fragen diesen Bereichen zuordnen?</p>
+</div>
+<div id="fuenf_saeulen" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/säulen_des_programmierens.png" alt="säulen des programmierens">
+</div>
+<div class="title">Abbildung 1. Fünf Säulen des Programmierens</div>
+</div>
+<details>
+<summary class="title"><strong>Mögliche Lösung</strong></summary>
+<div class="content">
+<div id="fuenf_saeulen_loesung" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/säulen_des_programmierens_lösung.png" alt="säulen des programmierens lösung">
+</div>
+<div class="title">Abbildung 2. Fünf Säulen des Programmierens mit zugeordneten Fragestellungen</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Wie kann die Text-Datei gelesen werden?</p>
+</li>
+<li>
+<p>Wie werden aus je einer Zeile der Text-Datei Zahlen?</p>
+</li>
+<li>
+<p>Wie können die bereits aus der Datei gelesenen Zahlen gespeichert werden?
+(Organisation im Speicher / Datenstruktur)</p>
+</li>
+<li>
+<p>Wie kann unter den Zahlen ein Paar gefunden, dessen Summe gerade der Wert von <code>x</code> ist?</p>
+</li>
+<li>
+<p>Wie lässt sich der genaue Ablauf des Programms beschreiben?</p>
+</li>
+<li>
+<p>Wie bringe ich das Programm konkret zum Laufen?</p>
+</li>
+<li>
+<p>Wie kann ich überprüfen, ob das Programm in allen Fällen korrekt funktioniert?</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><em>Bemerkung</em>: Diese Zuordnung ist nicht unbedingt die einzige mögliche.
+Es geht hier auch nicht um Spitzfindigkeiten, sondern einfach um die Erkenntnis, dass <em>Programmieren</em> eben doch viel mehr ist, als <em>Code</em> zu schreiben.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Zu allen diesen fünf Säulen solltest Du bereits ein paar Grundlagen mitbringen und diese im Modul <em>Programmieren 1</em> in Richtung Professionalität weiterentwickeln.</p>
+</div>
+<div class="paragraph">
+<p>Die Einteilung von Themen in diese fünf Bereiche soll Dir helfen, zu lösende Aufgaben, offene Fragen, etc. gezielter zu beantworten.
+Wenn Du eine Idee brauchst, wie ein Lösungsweg zu einer Aufgabe grundsätzlich aussehen könnte, brauchst Du nicht über Sprachsyntax nachzudenken.
+Wenn Du überlegen musst, wie Du Verantwortung sinnvoll auf mehrere Objekte aufteilen kannst, brauchst Du nicht Programmbibliotheken zu durchkämmen.</p>
+</div>
+<div class="paragraph">
+<p>Die Erfahrung zeigt, dass, wenn Du nicht weiterkommst oder eine Entscheidung treffen musst, ein wertvoller erster Schritt ist Dir darüber klar zu werden, zu welcher der <em>Säulen des Programmierens</em> Deine momentane Herausforderung gehört.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+In den Materialien unseres Moduls findest Du immer wieder farbig hinterlegte Boxen.
+Die Farben sollen Dir einen Hinweis geben, zu welcher der <a href="#fuenf_saeulen">fünf Säulen des Programmierens</a> das Thema gerade gehört.
+Der Inhalt der Boxen sind Wissensbausteine, deren Kenntnis Dir helfen soll, Aufgaben methodisch zu lösen.
+Dieses Wissen musst Du beispielsweise in den Vertiefungsaufgaben (und später den Prüfungsaufgaben) <em>anwenden</em>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_das_macht_doch_in_zukunft_alles_die_ki">4. Das macht doch in Zukunft alles die KI &#8230;&#8203;</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Lohnt es sich überhaupt noch, programmieren zu lernen?&#8201;&#8212;&#8201;Diese Frage hast Du Dir vermutlich in der letzten Zeit auch schon gestellt, angesichts der Entwicklung der <em>grossen Sprachmodelle</em> (LLMs) wie <em>ChatGPT</em>, <em>Claude</em> und wie sie alle heissen.
+Diese Frage beschäftigt auch uns und wird in vielen Firmen diskutiert.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Hast Du selbst schon KI benutzt?</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> Nein, davon habe ich keine Ahnung</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Habe es nur ein paarmal ausprobiert</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Benutze ich regelmässig</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Wüsste nicht mehr, wie es ohne gehen sollte</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Wofür benutzt Du KI (allgemein, nicht nur beim Programmieren)?</p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Wie würdest Du die Resultate, die Du mit KI erzielt hast, mit ein paar Stichworten charakterisieren?</p>
+</div>
+<hr>
+<hr>
+</div>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>Was wir beobachten:</strong></summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>KI liefert immer wieder erstaunlich gute Resultate.</p>
+</li>
+<li>
+<p>KI liefert immer wieder erstaunlich unbrauchbare Resultate.</p>
+</li>
+<li>
+<p>KI kann helfen Routine-Aufgaben schneller zu lösen ("Tipp-Hilfe").</p>
+</li>
+<li>
+<p>KI ist der perfekte <em>Bullshiter</em>
+(s. <a href="https://dx.doi.org/10.1007/s10676-024-09775-5" target="_blank" rel="noopener">Michael Townsen Hicks</a>: die statistisch Wörter aneinanderreihenden Sprachmodelle haben keinen Begriff von "Wahrheit").</p>
+</li>
+<li>
+<p>KI ist beim Programmieren eine Echo-Kammer der Mittelmässigkeit.
+(Die Trainingsdaten aus öffentlich zugänglichen Repositories enthalten anteilsmässig nur wenig hochprofessionelle Programme, aber viele Hobby-Projekte.)</p>
+</li>
+<li>
+<p>Es ist unklar, wie viel und wie schnell sich KI weiterentwickeln wird.
+Die aktuellen <em>Methoden</em> des Programmierens und des Software-Engineerings sind erprobt und funktionieren (auch weiterhin).</p>
+</li>
+<li>
+<p>KI übernimmt keine Verantwortung für die Resultate, und wird es auch in Zukunft nicht können.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>Konsequenzen:</em></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>KI ist ein <em>Werkzeug</em>, <em>kein Ersatz</em> für verantwortungsvolle Ingenieurinnen und Ingenieure.</p>
+</li>
+<li>
+<p>Der Umgang mit KI setzt kritisches Denken, Hinterfragen, Nachvollziehen und Überprüfen der Resultate voraus.</p>
+</li>
+<li>
+<p>Professionelles Programmieren wird als Tätigkeit eher anspruchsvoller, Argumentieren, Begründen, klare Darstellung von Ideen und Überlegungen werden wichtiger.</p>
+</li>
+<li>
+<p>Der Arbeitsmarkt bietet <em>weniger Junior-</em> und <em>mehr Senior-Positionen</em>.
+Die <em>Aufgabe von Seniors</em> ist es, Juniors und zukünftig eben auch KI anzuleiten und zu unterstützen.
+Sie sind auch deren Vorbilder.
+Mit ihrer Erfahrung müssen sie Schwerpunkte setzen und wesentliches von unwesentlichem unterscheiden.</p>
+</li>
+<li>
+<p>Mit dem HSI-Bachelor strebst Du eine Senior-Position an.</p>
+</li>
+<li>
+<p>Ziel der Programmiermodule: Du lernst selbst zielgerichtet und reflektiert zu programmieren, Programme anderer zu analysieren, Dich rasch in grösseren Programmen zu orientieren und begründete Verbesserungsvorschläge zu machen.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<div class="sidebarblock">
+<div class="content">
+<div class="imageblock text-right no-bg-in-dark">
+<div class="content">
+<img src="resources/noSlop.png" alt="noSlop" width="30%">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>KI beim Programmieren-Lernen nutzen?</strong></p>
+</div>
+<div class="paragraph">
+<p>Im Modul <em>Programmieren 1</em> wirst Du Aufgaben antreffen, die auch die KI lösen kann.
+Oft könntest Du übrigens sogar eine Lösung mit einer Internet-Suche finden. <strong>Löse die Aufgaben trotzdem selbst.</strong></p>
+</div>
+<div class="paragraph">
+<p>Sinn unserer Aufgaben ist es, dass Du etwas über die Überlegungen lernst, die Dich zu einer eigenen Lösung führen. <strong>Der Weg zur Lösung ist wichtiger als die Lösung selbst.</strong> &#8594; <a href="resources/Sousanis-Ai-Standalone.pdf">This is Learning</a>.
+Nur wenn Du Dir Deinen eigenen Weg suchst und die dabei auftauchenden Fragen beantwortest, lernst Du die wesentlichen Überlegungen kennen, die Dir erlauben, später auch ähnliche Aufgaben zu lösen.
+<strong>Eine fertige Lösung auswendig zu lernen, genügt dafür nicht.</strong></p>
+</div>
+<div class="paragraph">
+<p>Du darfst Dir aber selbstverständlich mit Deinen Fragen Unterstützung bei uns Dozierenden, den Tutoren und Tutorinnen oder Mitstudierenden in Deiner Lerngruppe holen.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_prozedurale_programmierung_mit_java">5. Prozedurale Programmierung mit Java</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="programming-as-communication">5.1. Die Programmiersprache als Kommunikationsmittel</h3>
+<div class="paragraph">
+<p>Programme steuern Maschinen.
+Durch die Ausführung der Programme werden innerhalb oder ausserhalb der Maschine gespeicherte Daten verändert oder an andere Maschinen übertragen.
+In manchen Fällen werden damit auch physische Maschinen gesteuert, wie Roboter, Fahrzeuge usw.</p>
+</div>
+<div class="paragraph">
+<p>So gesehen ist Programmierung vergleichbar mit dem Aufbau einer mechanischen Maschine, z.B. eines Roboters, oder der Verdrahtung in der Elektrotechnik.
+Man beeinflusst durch den sogenannten <em>Code</em> mehr oder weniger kleinteilig das Verhalten der Maschinen.</p>
+</div>
+<div class="paragraph">
+<p>Man kann sich fragen, ob diese <em>Maschinensteuerung</em> bald vollständig von grossen Sprachmodellen übernommen werden kann, die wir einfach in natürlicher Sprache instruieren.
+Eine formale Programmiersprache zu erlernen und Programme damit zu notieren wäre dann überflüssig.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Programmieren ohne formale Sprache&#8201;&#8212;&#8201;wie gut wird das gehen?</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> Das ist die Zukunft!
+Formale Sprachen sind nur noch für wenige Spezialisten.</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Die KI wird Programme schreiben, aber Menschen müssen sie lesen und verstehen.</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Für einfache Dinge, die weit verbreiteten Mustern folgen, kann das funktionieren.
+Aber nur dafür.</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Das wird nie funktionieren.
+Formale Sprachen sind beim Programmieren unverzichtbar.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>Ein Denkanstoss dazu</strong></summary>
+<div class="content">
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Wie wäre der Text <em>x ist eine Zahl zwischen 4 und 26</em> zu interpretieren?</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> Es gilt \(x &gt; 4\) und \(x &lt; 26\)</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Es gilt \(x \geq 4\) und \(x &lt; 26\)</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Es gilt \(x &gt; 4\) und \(x \leq 26\)</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Es gilt \(x \geq 4\) und \(x \leq 26\)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Im Modul <em>Programmieren 1</em> wollen wir über die mechanistische Perspektive des <em>Codens</em> hinausgehen.</p>
+</div>
+<div class="paragraph">
+<p>Dazu zunächst ein paar Überlegungen:</p>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>Programme müssen zuverlässig korrekt funktionieren</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Die programmierten Maschinen werden später ihre Programme einfach abarbeiten.
+Die Randbedingungen, wie Daten, die dem Programm mitgegeben werden, können stark variieren.
+Dennoch soll das programmgesteuerte Verhalten vorhersehbar sein.
+Die gewünschten Effekte sollen zuverlässig erzielt werden, die unerwünschten sollen ebenso zuverlässig ausgeschlossen werden können.</p>
+</div>
+<details>
+<summary class="title"><strong>Beispiel: Bank-Überweisung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wenn Du Geld von einem Konto von Dir auf das Konto von jemandem anderen überweist, soll das Programm, das dann ausgeführt wird, genau den von Dir angegebenen Geldbetrag von Deinem Konto abbuchen und auf das Konto des von Dir angegebenen Empfängers gutschreiben.
+Das wäre der erwünschte Effekt.</p>
+</div>
+<div class="paragraph">
+<p>Wenn das Empfänger-Konto nicht existiert (vielleicht, weil Du Dich bei der Angabe der Kontonummer vertippt hast), soll aber Dein Konto nicht belastet werden.
+Würde das trotzdem passieren, wäre das ein unerwünschter Effekt.</p>
+</div>
+<div class="paragraph">
+<p>Gleichzeitig möchte die Bank sicherstellen, dass dem Empfänger nur etwas gutgeschrieben wird, wenn Dein Konto auch einen genügend hohen Saldo aufweist.
+Sonst müsste die Bank für die Differenz aufkommen.
+Das wäre ebenfalls ein unerwünschter Effekt.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Bei auch nur wenig komplexen Programmen ist es bereits schwierig mit Testen alleine, also mit ausprobieren, nachzuweisen, dass sich eine programmierte Maschine unter allen möglichen Randbedingungen wie gewünscht verhalten wird.
+Tests haben durchaus einen Platz im Engineering, genauso wichtig ist aber, dass hinter den Programmen erklärbare Lösungsansätze stehen.
+Diese Dinge gehören zusammen.</p>
+</div>
+<div class="paragraph">
+<p>Engineering heisst:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Du kannst erklären, warum eine programmierte Maschine tun wird, was sie soll.</p>
+</li>
+<li>
+<p>Du zeigst experimentell (d.h. durch <em>Tests</em>), dass die Maschine sich unter relevanten Randbedingungen so verhält, wie Du es geplant hast.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+<details class="open-in-pdf">
+<summary class="title"><strong>Programmierte Maschinen sollen nicht mehr Ressourcen beanspruchen als nötig</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Alle Maschinen brauchen externe Ressourcen.
+Grundsätzlich gehört dazu irgendeine Form von Energie.
+Bei Computern ist das elektrische Energie.
+Deren Menge steigt zunächst einmal mit der Rechenzeit.
+Schnell ablaufende Programme sind&#8201;&#8212;&#8201;nicht nur deswegen&#8201;&#8212;&#8201;zu bevorzugen.</p>
+</div>
+<div class="paragraph">
+<p>Weiterhin muss die programmierte Maschine genügend leistungsfähig sein, um ein Programm auszuführen.
+Beispielsweise muss genügend Speicher vorhanden sein, um die während der Programmausführung benötigten Daten darin abzulegen.
+Datenübertragung zu anderen Maschinen braucht Bandbreite eines Daten-Netzwerks.</p>
+</div>
+<div class="paragraph">
+<p>Beim Software-Engineering sollte man auch den Betriebsaufwand der konstruierten Lösung berücksichtigen.
+Programme sollten so gestaltet werden, dass die erwähnten Ressourcen möglichst sparsam genutzt werden.
+Allerdings wird man dabei oft auch eine Ressource gegen eine andere ausspielen müssen, z.B. Laufzeit gegen Speicher.</p>
+</div>
+<div class="paragraph">
+<p>Im Modul <em>Programmieren 1</em> werden wir sehen, dass oft der grundsätzliche Lösungsansatz den grössten Einfluss darauf hat, wie lange es dauert, ein Programm abzuarbeiten oder wie viel Speicher bereitgestellt werden muss.
+Tricks und Kniffe beim <em>Coding</em> wie die Verwendung spezieller Sprachfeatures, machen dagegen oft deutlich weniger Unterschied.</p>
+</div>
+<div class="paragraph">
+<p>Engineering heisst:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Du suchst eine Lösungsstrategie, die sich mit vernünftigem Ressourcenaufwand abarbeiten lässt.</p>
+</li>
+<li>
+<p>Du beschreibst diese Lösungsstrategie als konkretes Programm möglichst gut verständlich.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+<details class="open-in-pdf">
+<summary class="title"><strong>Programme werden öfter gelesen als geschrieben</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Programme, die etwas Sinnvolles tun, werden über längere Zeit betrieben.
+Oft werden sie sogar unverzichtbar, beispielsweise weil wichtige Geschäftsprozesse davon abhängen.
+Stelle Dir vor, die SBB Ticket App wäre plötzlich nicht mehr verfügbar oder Deine Bank könnte keine Überweisungen mehr ausführen.</p>
+</div>
+<div class="paragraph">
+<p>Im Laufe der Zeit ändern sich jedoch immer wieder Anforderungen an ein Programm.
+Die Konditionen für SBB-Sparbillette, die Preise und Tarifstrukturen der Verkehrsverbünde ändern sich, wie auch die Anforderungen der Bankenaufsicht.</p>
+</div>
+<div class="paragraph">
+<p>Wenn immer sich Anforderungen an Programme ändern, können die bestehenden Programme nicht einfach weiterverwendet werden.
+Sie müssen an die neuen Anforderungen angepasst werden.
+In den allermeisten Fällen ist das jedenfalls bedeutend günstiger, als einfach ein ganz neues Programm zu entwickeln.</p>
+</div>
+<div class="paragraph">
+<p>Solches Nachführen der Programme an sich ändernde Anforderungen wird oft auch als <em>Programm-Wartung</em> bezeichnet.
+Das hat zwar nichts mit Wartungsarbeiten an einer mechanischen Maschine zu tun, bei der Verschleissteile ersetzt werden müssen, aber sie ist eben doch nötig, um den Nutzen und damit den Wert von Software längerfristig zu erhalten.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Wie oft musst Du fremde Programme lesen und verstehen?</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> Bisher noch nie</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Ab und zu</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Mehr und öfter als ich neue Programme schreibe</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Das sagt Robert C. Martin (in <em>Clean Code: A Handbook of Agile Software Craftsmanship</em>)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p><em>Indeed, the ratio of time spent reading versus writing is well over 10 to 1. We are constantly reading old code as part of the effort to write new code.
+&#8230;&#8203;[Therefore,] making it easy to read makes it easier to write.</em></p>
+</div>
+</div>
+</details>
+</div>
+</details>
+<div class="paragraph">
+<p><strong>Zusammengefasst</strong></p>
+</div>
+<div class="paragraph">
+<p>Programmieren heisst vor allen Dingen, zu einer gegebenen Aufgabe einen <em>zuverlässig korrekt funktionierenden Lösungsweg mit angemessenem Ressourcenverbrauch</em> zu finden und so <em>beschreiben</em>, dass er für andere (oder für Dich selbst später) verständlich ist.</p>
+</div>
+<div class="paragraph">
+<p><em>Programmiersprachen</em> sind also vor allem <em>präzise Kommunikationsmittel von Lösungen</em>.</p>
+</div>
+<div class="paragraph">
+<p>Im Modul <em>Programmieren 1</em> wirst Du sowohl bewährte Lösungen für wiederkehrende Arten von Aufgaben kennenlernen als auch Denkweisen, die Dir helfen Programme besser zu verstehen und verständlich auszudrücken.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_fallunterscheidungen_und_logische_ausdrücke">5.2. Fallunterscheidungen und logische Ausdrücke</h3>
+<div class="paragraph">
+<p>Programmierte Abläufe müssen auf unterschiedliche Situationen unterschiedlich reagieren können.
+Dafür braucht es oft <em>Fallunterscheidungen</em> anhand des momentanen <em>Programm-Zustands</em>, d.h. anhand der Werte einzelner Variablen.
+Müssen dazu die Werte mehrerer Variablen verknüpft werden, kann man dies entweder Schritt für Schritt als <em>Ablauf</em> programmieren, oder mit <em>logischen Verknüpfungen</em>.</p>
+</div>
+<div class="paragraph">
+<p>So wie Du je nach für den Tag vorhergesagter Temperatur entscheidest, mit oder ohne Pullover, mit kurzer oder langer Hose, aus dem Haus zu gehen, muss auch ein Computer-Programm auf verschiedene Datenwerte reagieren können.</p>
+</div>
+<div class="paragraph">
+<p>Diese Entscheidungen könntest Du in Java so notieren (und in anderen Programmiersprachen sehr ähnlich):</p>
+</div>
+<div class="paragraph">
+<p><strong>Variante 1:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="n">temperature</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">sweater</span><span class="o">();</span>
+    <span class="n">trousers</span><span class="o">(</span><span class="s">"long"</span><span class="o">);</span>
+<span class="o">}</span>
+<span class="k">if</span> <span class="o">(</span><span class="n">temperature</span> <span class="o">&gt;=</span> <span class="mi">20</span> <span class="o">&amp;&amp;</span> <span class="n">temperature</span> <span class="o">&lt;</span> <span class="mi">25</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">trousers</span><span class="o">(</span><span class="s">"long"</span><span class="o">);</span>
+<span class="o">}</span>
+<span class="k">if</span> <span class="o">(</span><span class="n">temperature</span> <span class="o">&gt;=</span> <span class="mi">25</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">trousers</span><span class="o">(</span><span class="s">"short"</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Variante 2:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="n">temperature</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">sweater</span><span class="o">();</span>
+    <span class="n">trousers</span><span class="o">(</span><span class="s">"long"</span><span class="o">);</span>
+<span class="o">}</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span><span class="n">temperature</span> <span class="o">&lt;</span> <span class="mi">25</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">trousers</span><span class="o">(</span><span class="s">"long"</span><span class="o">);</span>
+<span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+    <span class="n">trousers</span><span class="o">(</span><span class="s">"short"</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Variante 3:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="n">temperature</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">sweater</span><span class="o">();</span>
+<span class="o">}</span>
+<span class="k">if</span> <span class="o">(</span><span class="n">temperature</span> <span class="o">&lt;</span> <span class="mi">25</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">trousers</span><span class="o">(</span><span class="s">"long"</span><span class="o">);</span>
+<span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+    <span class="n">trousers</span><span class="o">(</span><span class="s">"short"</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Welche der drei Varianten scheint Dir am klarsten?</p>
+</div>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> Variante 1</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Variante 2</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Variante 3</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Nachdem Du geantwortet hast</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p><em>Variante 1:</em></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Das Programm besteht aus einer <em>Sequenz von bedingten Anweisungen</em>.
+Sie werden alle der Reihe nach ausgeführt und beschreiben jeweils eine Aktion und die zugehörige Voraussetzung dafür.</p>
+</li>
+<li>
+<p>Mehrere Bedingungen sind voneinander abhängig (<em>temperature &lt; 20</em> und <em>temperature &ge; 20</em>) bzw. beziehen sich eigentlich auf dieselbe Entscheidung.</p>
+</li>
+<li>
+<p>Manche Bedingungen werden zur Laufzeit des Programms mehrfach berechnet.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>Variante 2</em>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Das Programm unterscheidet drei sich gegenseitig ausschliessende Situationen und beschreibt für jede davon die nötigen Schritte.</p>
+</li>
+<li>
+<p><code>else</code> signalisiert gegenseitigen Ausschluss.
+Es wird <em>genau einer</em> der Anweisungsblöcke ausgeführt.</p>
+</li>
+<li>
+<p>In den Bedingungen der <code>else</code>-Fälle sind implizit (ohne, dass das aufgeschrieben werden muss) die zuvor geprüften Bedingungen <em>negiert</em> enthalten.</p>
+</li>
+<li>
+<p><code>else</code> zusammen mit der Blockstruktur (Einrückung) macht diese Tatsache <em>unmittelbar auf einen Blick</em> sichtbar.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>Variante 3</em>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Programm ist gegliedert nach den verschiedenen zu entscheidenden Themen (erst über Pullover entscheiden, dann Hose auswählen).</p>
+</li>
+<li>
+<p>Kriterien der zu fällenden Entscheidungen können unabhängig voneinander beschrieben werden.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Es handelt sich um drei Programme, die dasselbe tun, aber verschiedene Aspekte in den Vordergrund rücken:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>die Voraussetzungen für einzelne Anweisungen, oder</p>
+</li>
+<li>
+<p>verschiedene sich gegenseitig ausschliessende Fälle, oder</p>
+</li>
+<li>
+<p>verschiedene, voneinander unabhängig zu treffende Entscheidungen.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p><strong>Aufgabe 1</strong></p>
+</div>
+<div class="paragraph">
+<p>Wie würdest Du folgende Aufgabe lösen?
+(Quelle: <a href="https://codingbat.com/prob/p138990" target="_blank" rel="noopener">CodingBat</a>)</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Given three ints, a b c, return true if one of b or c is "close" (differing from a by at most 1), while the other is "far", differing from both other values by 2 or more.
+Note: Math.abs(num) computes the absolute value of a number.</p>
+</div>
+<div class="paragraph">
+<p>closeFar(1, 2, 10) → true</p>
+</div>
+<div class="paragraph">
+<p>closeFar(1, 2, 3) → false</p>
+</div>
+<div class="paragraph">
+<p>closeFar(4, 1, 3) → true</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">closeFar</span><span class="o">(</span><span class="kt">int</span> <span class="n">a</span><span class="o">,</span> <span class="kt">int</span> <span class="n">b</span><span class="o">,</span> <span class="kt">int</span> <span class="n">c</span><span class="o">)</span> <span class="o">{</span>
+<span class="o">...</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösungsmöglichkeit 1</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Entscheidungsbaum programmiert:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">closeFar</span><span class="o">(</span><span class="kt">int</span> <span class="n">a</span><span class="o">,</span> <span class="kt">int</span> <span class="n">b</span><span class="o">,</span> <span class="kt">int</span> <span class="n">c</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">boolean</span> <span class="n">closeAB</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="kt">boolean</span> <span class="n">closeAC</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="kt">boolean</span> <span class="n">closeBC</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">closeBC</span><span class="o">)</span> <span class="o">{</span>          <span class="c1">// never write 'closeBC == true'</span>
+        <span class="k">return</span> <span class="kc">false</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span><span class="n">closeAB</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="o">!</span><span class="n">closeAC</span><span class="o">;</span>    <span class="c1">// prefer over 'if (closeAC) return false; else return true;'</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">closeAC</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Lösungsmöglichkeit 2</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Bedingungen als logische Formel ausformuliert:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">closeFar</span><span class="o">(</span><span class="kt">int</span> <span class="n">a</span><span class="o">,</span> <span class="kt">int</span> <span class="n">b</span><span class="o">,</span> <span class="kt">int</span> <span class="n">c</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">boolean</span> <span class="n">closeAB</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="kt">boolean</span> <span class="n">closeAC</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="kt">boolean</span> <span class="n">closeBC</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">closeAB</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">closeAC</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">closeBC</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="kc">true</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(!</span><span class="n">closeAB</span> <span class="o">&amp;&amp;</span> <span class="n">closeAC</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">closeBC</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="kc">true</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="kc">false</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Lösungsmöglichkeit 3</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Bedingung für Resultat <code>true</code> in einer einzigen logischen Formel zusammengefasst&#8201;&#8212;&#8201;Alternative zu Fallunterscheidungen!</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">closeFar</span><span class="o">(</span><span class="kt">int</span> <span class="n">a</span><span class="o">,</span> <span class="kt">int</span> <span class="n">b</span><span class="o">,</span> <span class="kt">int</span> <span class="n">c</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">boolean</span> <span class="n">closeAB</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="kt">boolean</span> <span class="n">closeAC</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="kt">boolean</span> <span class="n">closeBC</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="k">return</span> <span class="o">(</span><span class="n">closeAB</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">closeAC</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">closeBC</span><span class="o">)</span> <span class="o">||</span> <span class="o">(!</span><span class="n">closeAB</span> <span class="o">&amp;&amp;</span> <span class="n">closeAC</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">closeBC</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Lösungsmöglichkeit 4</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Logische Formeln lassen sich bisweilen zusammenfassen (s.
+Mathematik, mgli)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">closeFar</span><span class="o">(</span><span class="kt">int</span> <span class="n">a</span><span class="o">,</span> <span class="kt">int</span> <span class="n">b</span><span class="o">,</span> <span class="kt">int</span> <span class="n">c</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">boolean</span> <span class="n">closeAB</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="kt">boolean</span> <span class="n">closeAC</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="kt">boolean</span> <span class="n">closeBC</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="k">return</span> <span class="n">closeAB</span> <span class="o">!=</span> <span class="n">closeAC</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">closeBC</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Lösungsmöglichkeit 5</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Kompakte Alternative zu Lösungsmöglichkeit 4</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">closeFar</span><span class="o">(</span><span class="kt">int</span> <span class="n">a</span><span class="o">,</span> <span class="kt">int</span> <span class="n">b</span><span class="o">,</span> <span class="kt">int</span> <span class="n">c</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="o">(</span><span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">)</span>  <span class="o">!=</span> <span class="o">(</span><span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">)</span> <span class="o">&amp;&amp;</span> <span class="o">!(</span><span class="nc">Math</span><span class="o">.</span><span class="na">abs</span><span class="o">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">c</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Die verschiedenen Lösungsvarianten illustrieren das Wechselspiel zwischen Fallunterscheidungen und logischen Expressions.
+Die logischen Werte des Datentyps <code>boolean</code> werden für die Ablaufsteuerung von Programmen benötigt, denn sie sind die Parameter in Fallunterscheidungen und Wiederholungsanweisungen.
+Natürlich kann man logische Werte auch ganz normal an Variablen vom Typ <code>boolean</code> zuweisen und damit rechnen.</p>
+</div>
+<div class="paragraph">
+<p>Die Berechnung von logischen Werten kann man sich entweder als sequenziellen Schritt-für-Schritt-Prozess vorstellen, oder als Auswertung <em>logischer Ausdrücke</em> (<em>Expressions</em>) auf dem aktuellen <em>Programmzustand</em>.
+Letzteres führt meist zu strukturell klareren Programmen, weil sie nicht mit Fallunterscheidungen überfrachtet sind.</p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p><strong>Konkret:</strong></p>
+</div>
+<div class="paragraph">
+<p>Anstelle von</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">y</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">y</span> <span class="o">&lt;</span> <span class="n">z</span><span class="o">)</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="s">"x, y, z sind geordnet"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>schreibe</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">y</span> <span class="o">&amp;&amp;</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="n">z</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="s">"x, y, z sind geordnet"</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div id="boolean-expressions-vs-if-else" class="paragraph">
+<p>Und anstelle von</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">y</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="kc">true</span><span class="o">;</span>
+<span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="kc">false</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>schreibe</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">return</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">y</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Kriterium Lesbarkeit&#8201;&#8212;&#8201;was ist leichter zu lesen?</strong></p>
+</div>
+<div class="paragraph">
+<p>Kommen Dir etwas längere logische Ausdrücke schwerer zu lesen vor, als kaskadierte Fallunterscheidungen?
+Dann solltest Du Dir bewusst machen, dass das gern bemühte Kriterium der <strong><em>Lesbarkeit</em> sehr stark <em>subjektiv</em></strong> geprägt ist.
+Jede und jeder findet vor allem das besonders <em>lesbar</em>, was den eigenen <strong>Gewohnheiten</strong> entspricht.
+Die kann man aber <strong>ändern</strong>!</p>
+</div>
+<div class="paragraph">
+<p>Dafür muss man allerdings manchmal die Komfortzone verlassen.
+Aber dazu bist Du ja hier, oder?</p>
+</div>
+<div class="paragraph">
+<p>Im Laufe Deines Berufslebens wirst Du ziemlich sicher auch <strong>Programme lesen, von Personen&#8201;&#8212;&#8201;oder von KI&#8201;&#8212;&#8201;die anderen Schreibweisen und Konventionen folgen</strong>, als jenen, die Du gewöhnt bist.
+Es lohnt also ein Training auch mit zunächst ungewohnten Formulierungen.</p>
+</div>
+<div class="paragraph">
+<p>Subjektive Kriterien eignen sich schlecht für objektive Beurteilungen.
+Anstelle einfach von <em>besser lesbar</em> zu sprechen, solltest Du <strong>mit <em>konkreten Eigenschaften</em> argumentieren</strong>, wie beispielsweise, dass die <em>Struktur des Programmtexts derjenigen der Lösungsidee entspricht</em>, wie im ersten Beispiel oben, oder <em>konziser</em> (also auf das wesentliche reduziert) ist, wie im zweiten Beispiel.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Logische Operatoren in Java</strong></p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Die logischen Operatoren in Java werden mit Symbolen geschrieben:</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Java</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Bedeutung</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">!</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">not</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&amp;, &amp;&amp;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">and</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&vert;, &vert;&vert;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">or</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">!=</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ungleich, exor, (exclusive or)</p></td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary class="title"><strong>logische Operatoren im Detail</strong></summary>
+<div class="content">
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>!</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>true</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>false</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>&amp;, &amp;&amp;</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>true</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>false</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>true</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>false</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>&vert;, &vert;&vert;</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>true</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>false</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>true</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>false</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>!=</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>true</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>false</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>true</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>false</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<details>
+<summary class="title"><strong>exclusive or genau betrachtet</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Umgangssprachlich kann <em>oder</em> auf zwei Arten verstanden werden:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Im Sinne von <em>A oder auch B</em> meint es, dass <em>mindestens</em> eines von <em>A</em> oder <em>B</em> wahr ist, vielleicht aber auch beide.
+Diese Interpretation wird als <em>inklusives oder</em> bezeichnet.</p>
+</li>
+<li>
+<p>Im Sinne von <em>entweder A oder B</em> meint es, dass <em>genau eines</em> von <em>A</em> oder <em>B</em> wahr ist, aber nicht beide.
+Diese Interpretation wird als <em>exklusives oder</em> bezeichnet.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Eigentlich sagt aber <em>exklusiv oder</em> nichts anderes, als dass die Werte verschieden sein müssen, also <em>ungleich</em>.
+Deswegen verwendet man in Java auch den <em>ungleich-Operator</em> für das exklusive oder.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div id="conditional-vs-unconditional-operators" class="paragraph">
+<p><strong>Unbedingte und bedingte Operatoren</strong></p>
+</div>
+<div class="paragraph">
+<p>In der Tabelle oben sind für die Operationen <em>and</em> und <em>or</em> jeweils zwei Java-Operatoren angegeben.
+Diese unterscheiden sich nicht im logischen Wert des Resultats.
+Aus der Perspektive der Mathematik wäre es also egal, welchen man verwendet.</p>
+</div>
+<div class="paragraph">
+<p>Der Unterschied ist, dass mit den Operatoren mit zwei Zeichen (also <code>&amp;&amp;</code> und <code>||</code> ) der rechte Teil des Ausdrucks nur ausgewertet wird, wenn das Resultat nicht bereits nach Berechnung des linken Teils feststeht.</p>
+</div>
+<div class="paragraph">
+<p>Beispiel:</p>
+</div>
+<div class="paragraph">
+<p>Es soll <code>x &lt; y &amp;&amp; y &lt; z</code> berechnet werden.
+Wenn <code>x &lt; y</code> nicht wahr ist, ist klar, dass das Resultat <code>false</code> sein muss.
+Ob <code>y &lt; z</code> gilt, spielt für das Resultat keine Rolle und braucht deswegen auch nicht ausgewertet zu werden.</p>
+</div>
+<div class="paragraph">
+<p>Da&#8201;&#8212;&#8201;im Gegensatz zur Mathematik&#8201;&#8212;&#8201;Berechnungen in der Informatik Zeit kosten, ist es sinnvoll, wenn möglich solche <em>Abkürzungen</em> zu nehmen.
+Operatoren, die das tun, werden deswegen auch als <em>short circuit boolean operators</em> bezeichnet.
+Eine andere Bezeichnung ist <em>conditional operator</em>, weil der rechte Teil der Expression ja nur bedingt berechnet wird.</p>
+</div>
+<div class="paragraph">
+<p>Es gibt jedoch noch einen zweiten&#8201;&#8212;&#8201;oft sogar wichtigeren&#8201;&#8212;&#8201;Grund für die Verwendung der <em>conditional operators</em>.
+Betrachte dieses Beispiel:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">char</span> <span class="nf">isBlank</span> <span class="o">(</span><span class="kt">char</span><span class="o">[]</span> <span class="n">arr</span><span class="o">,</span> <span class="kt">int</span> <span class="n">index</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="n">index</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">&amp;&amp;</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="o">.</span><span class="na">length</span> <span class="o">&amp;&amp;</span> <span class="n">arr</span><span class="o">[</span><span class="n">index</span><span class="o">]</span> <span class="o">==</span> <span class="sc">' '</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Aufgabe 2</strong></p>
+</div>
+<div class="paragraph">
+<p>Für welche Fälle ist in diesem Beispiel die Verwendung des <em>conditional and</em> wichtig?
+Könnten die einzelnen Teile der Expression auch in einer anderen Reihenfolge geschrieben werden?</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><code>arr[index]</code> führt zu einer <code>IndexOutOfBoundsException</code>, falls <code>index</code> kein gültiger Index in das Array ist.
+Ob der Zugriff mit
+<code>index</code> möglich ist, wird aber gerade durch die ersten beiden Teile der Expression geprüft.
+Wenn diese Prüfung bereits `false ` ergibt, wird der Array-Zugriff gar nicht mehr versucht.
+Durch das <em>conditional and</em> ist also die Vorbedingung dafür gesichert, dass der Zeichenvergleich tatsächlich möglich ist.</p>
+</li>
+<li>
+<p>Die Reihenfolge der ersten beiden Bedingungen ist egal, aber die dritte Bedingung muss als letzte stehen.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p><strong>Aufgabe 3</strong></p>
+</div>
+<div class="paragraph">
+<p>Was ist die Ausgabe eines Aufrufs der folgenden Methode <code>main</code>?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(!</span><span class="n">m</span><span class="o">(</span><span class="s">"a"</span><span class="o">)</span> <span class="o">|</span> <span class="n">m</span><span class="o">(</span><span class="s">"b"</span><span class="o">)</span> <span class="o">||</span> <span class="n">m</span><span class="o">(</span><span class="s">"c"</span><span class="o">)</span> <span class="o">|</span> <span class="o">!</span><span class="n">m</span><span class="o">(</span><span class="s">"d"</span><span class="o">));</span>
+<span class="o">}</span>
+
+<span class="kt">boolean</span> <span class="nf">m</span><span class="o">(</span><span class="nc">String</span> <span class="n">s</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">s</span><span class="o">);</span>
+    <span class="k">return</span> <span class="kc">false</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code>a
+b
+true</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die Expression wird von links nach recht evaluiert.
+Die ersten beiden Aufrufe von <code>m</code> sind mit einem <em>unbedingten oder</em> verbunden und werden ausgeführt.
+Das Resultat ist <code>true</code>.
+Deswegen wird beim <em>conditional or</em> die Auswertung beendet.</p>
+</div>
+</div>
+</details>
+<div class="sidebarblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Kriterium Laufzeit&#8201;&#8212;&#8201;in Java kein Unterschied</strong></p>
+</div>
+<div class="paragraph">
+<p>Die drei Programme</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">y</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">y</span> <span class="o">&lt;</span> <span class="n">z</span><span class="o">)</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"ordered"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">y</span> <span class="o">&amp;&amp;</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="n">z</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"ordered"</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>und auch</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">y</span> <span class="o">?</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="n">z</span> <span class="o">:</span> <span class="kc">false</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"ordered"</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>liefern nicht nur <strong>alle dasselbe Resultat</strong>.
+Sie laufen alle <strong>exakt gleich schnell</strong> ab, denn der Compiler übersetzt alle drei Programme exakt gleich.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_wiederholungsanweisungen_schleifen">5.3. Wiederholungsanweisungen (Schleifen)</h3>
+<div class="paragraph">
+<p>Eines der wichtigsten Mittel beim Programmieren ist, einmal programmierte Programmstücke mehrfach hintereinander ausführen zu lassen.
+Dafür gibt es in der prozeduralen Programmierung <em>Wiederholungsanweisungen</em>, auch <em>Schleifen</em> genannt.</p>
+</div>
+<div class="paragraph">
+<p>Es gibt zwei Grundtypen von Aufgaben mit Wiederholungsanweisungen und die meisten prozeduralen Programmiersprachen&#8201;&#8212;&#8201;so auch Java&#8201;&#8212;&#8201;bieten dafür je eine eigene Formulierung an:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Tue etwas <em>für alle</em> &#8230;&#8203;</p>
+<div class="ulist">
+<ul>
+<li>
+<p>&#8230;&#8203; Zahlen in einem angegebenen Intervall,</p>
+</li>
+<li>
+<p>&#8230;&#8203; Elemente eines Arrays,</p>
+</li>
+<li>
+<p>&#8230;&#8203; Zeichen eines Strings,</p>
+</li>
+<li>
+<p>&#8230;&#8203; etc.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Wiederhole Programm-Schritte, solange ein angestrebter <em>Zustand noch nicht erreicht ist</em>, also z.B. &#8230;&#8203;</p>
+<div class="ulist">
+<ul>
+<li>
+<p>&#8230;&#8203; das nächste Zeichen in einem String keine Ziffer mehr darstellt,</p>
+</li>
+<li>
+<p>&#8230;&#8203; eine Berechnung noch nicht genau genug ist,</p>
+</li>
+<li>
+<p>&#8230;&#8203; ein Konsolen-Kommando nicht <em>exit</em> ist,</p>
+</li>
+<li>
+<p>&#8230;&#8203; etc.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Für die Aufgaben der ersten Gruppe eignet sich die <code>for</code>-Anweisung ("für alle"), für jene der zweiten Gruppe die <code>while</code>-Anweisung ("solange").</p>
+</div>
+<div class="paragraph">
+<p><strong>for</strong></p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Die <code>for</code>-Anweisung eignet sich, um den Lesenden zu signalisieren, dass ein Programmblock für <em>alle</em> Elemente einer klar umrissenen Menge ausgeführt wird.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Beispiele mit Java</p>
+</div>
+<div class="paragraph">
+<p>Summiere die Zahlen von 0 bis N (ausschliesslich):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="no">N</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">i</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Summiere alle Werte eines Arrays von <code>int</code>-Zahlen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Für dieses zweite Beispiel gibt es in Java noch eine andere Schreibweise, die auch als <em>for each</em> bezeichnet wird:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">x</span> <span class="o">:</span> <span class="n">arr</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">x</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>while</strong></p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Die <code>while</code>-Anweisung eignet sich, um Lesenden zu signalisieren, was nach Beendigung der Wiederholungen gilt (das Gegenteil der Schleifen-Bedingung).</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Beispiele mit Java</p>
+</div>
+<div class="paragraph">
+<p>Wie viele der Zahlen ab 1 muss man der Reihe nach addieren, bis die Summe mindestens 100 ist?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="o">;</span>
+<span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">sum</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">i</span><span class="o">;</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span>
+<span class="c1">// sum &gt;= 100</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wo in einem Array von Zeichen steht eine Ziffer?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="o">.</span><span class="na">length</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="nc">Character</span><span class="o">.</span><span class="na">isDigit</span><span class="o">(</span><span class="n">arr</span><span class="o">[</span><span class="n">i</span><span class="o">]))</span> <span class="o">{</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span>
+<span class="c1">// i == arr.length || Character.isDigit(arr[i])</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Verarbeite Konsolen-Eingaben bis zur Eingabe "exit":</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">String</span> <span class="n">cmd</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="na">readLine</span><span class="o">();</span>
+<span class="k">while</span> <span class="o">(!</span><span class="n">cmd</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="s">"exit"</span><span class="o">))</span> <span class="o">{</span>
+    <span class="c1">// process command in cmd</span>
+    <span class="nc">String</span> <span class="n">cmd</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="na">readLine</span><span class="o">();</span> <span class="c1">// read next command</span>
+<span class="o">}</span>
+<span class="c1">// cmd.equals("exit")</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn eine <code>while</code>-Schleife beendet wird, gilt die hinter dem Schlüsselwort <code>while</code> angegebene Bedingung nicht mehr, d.h. sie evaluiert zu <code>false</code>.
+Das muss ja so sein, denn sonst wäre die Schleife ein weiteres Mal ausgeführt worden &#8230;&#8203;</p>
+</div>
+<div class="paragraph">
+<p>Man weiss also, dass nach der Wiederholungsanweisung das Gegenteil der Schleifenbedingung wahr ist.
+Betrachten wir das schematisch, wobei <code>bed</code>, <code>bed1</code> und <code>bed2</code> für logische Ausdrücke stehen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">while</span> <span class="o">(</span><span class="n">bed</span><span class="o">)</span> <span class="o">{</span> <span class="o">...</span> <span class="o">}</span>
+<span class="c1">// !bed</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">while</span> <span class="o">(</span><span class="n">bed1</span> <span class="o">&amp;&amp;</span> <span class="n">bed2</span><span class="o">)</span> <span class="o">{</span> <span class="o">...</span> <span class="o">}</span>
+<span class="c1">// !(bed1 &amp;&amp; bed2) bzw. !bed1 || !bed2</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">while</span> <span class="o">(</span><span class="n">bed1</span> <span class="o">||</span> <span class="n">bed2</span><span class="o">)</span> <span class="o">{</span> <span class="o">...</span> <span class="o">}</span>
+<span class="c1">// !(bed1 || bed2) bzw. !bed1 &amp;&amp; !bed2</span></code></pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Die Regel von de Morgan</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Beim Negieren logischer Formeln braucht man oft die Regel von <em>de Morgan</em>, die besagt, dass man eine Negation "ausklammern" kann, wenn man gleichzeitig die <em>und</em> und <em>oder</em> Operationen gegenseitig vertauscht.
+In den Kommentaren der Beispiele oben siehst Du die Anwendung dieser Regel.
+Du kannst Dich von der Richtigkeit überzeugen, wenn Du je eine Wahrheitstabelle ausfüllst.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Genau genommen</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>In der Sprache Java ist die <code>while</code>-Anweisung elementar und die <code>for</code>-Anweisungen sind durch äquivalente <code>while</code>-Programme spezifiziert und sie werden vom Compiler auch genauso übersetzt.</p>
+</div>
+<div class="paragraph">
+<p>Es gilt also, dass</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="c1">// some program here</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>äquivalent ist zu:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="o">{</span>
+    <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// some program here</span>
+        <span class="n">i</span><span class="o">++;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wird, wie im Beispiel, im ersten Teil der <code>for</code>-Anweisung eine Variable <em>deklariert</em>, so ist deren <em>Scope</em> (<em>Gültigkeitsbereich</em>) auf den Block in der <code>for</code>-Anweisung begrenzt.
+Das ist an sich gut, denn solches Scoping hilft unerwünschte Seiteneffekte zu vermeiden und erleichtert das Verständnis des Programms, weil man beim Lesen nicht überlegen muss, wo die Variable sonst noch vorkommt.</p>
+</div>
+<div class="paragraph">
+<p>Um diesen begrenzten Scope auch für das Äquivalent mit der <code>while</code>-Anweisung zu erhalten, muss man aus dem Programm einen separaten Block machen, was durch die umgebenden geschweiften Klammern erreicht wird.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,2158 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Lernprogramm - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Lernprogramm">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w10-polymorphie-und-interfaces/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w10-polymorphie-und-interfaces/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/" class="active">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/lernprogramm.html" class="active">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w10-polymorphie-und-interfaces/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Lernprogramm">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w10-polymorphie-und-interfaces/lernprogramm.html" itemprop="url">Lernprogramm
+</a>
+          </h1>
+          
+    <a href="lernprogramm.pdf"
+       class="pdf-download" download="Lernprogramm.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_motivation">1. Motivation</a><ul><li><a href="#_diskussion_softwaregrösse_für_menschen_ki">Diskussion: Softwaregrösse für Menschen &amp; KI</a></li><li><a href="#_komplexität_information_hiding">1.1. Komplexität &amp; Information Hiding</a></li><li><a href="#interface-cutting">1.2. Arbeitsteilung mittels Schnittstellen</a></li></ul></li><li><a href="#_über_schnittstellen_nachdenken">2. Über Schnittstellen nachdenken</a><ul><li><a href="#maps-app-exercise">Übung: Maps-Applikation</a></li><li><a href="#parking-system-exercise">Übung: Parking-System</a></li></ul></li><li><a href="#polymorphism-interfaces">3. Polymorphie &amp; Interfaces</a><ul><li><a href="#_trennung_von_schnittstelle_und_implementation_programmieren">3.1. Trennung von Schnittstelle und Implementation programmieren?</a></li><li><a href="#duck-typing">3.2. Duck-Typing</a></li><li><a href="#_objekte_klassen_typen_mengen">3.3. Objekte, Klassen, Typen &amp; Mengen</a></li><li><a href="#defining-java-interfaces">3.4. Interfaces definieren &amp; implementieren</a></li><li><a href="#_übung_parking_system_implementieren">Übung: Parking-System implementieren</a></li><li><a href="#_duck_typing_vs_interfaces">3.5. Duck-Typing vs. Interfaces</a></li><li><a href="#_übung_umgang_mit_interfaces">Übung: Umgang mit Interfaces</a></li><li><a href="#type-hierarchies-polymorphism">3.6. Typ-Hierarchien &amp; Polymorphie</a></li><li><a href="#_übung_erlaubte_zuweisungen">Übung: Erlaubte Zuweisungen</a></li><li><a href="#polymorphism-dynamic-binding">3.7. Polymorphie &amp; dynamische Bindung</a></li></ul></li><li><a href="#_collection_interfaces">4. Collection-Interfaces</a><ul><li><a href="#_list_set_map">4.1. List, Set &amp; Map</a></li><li><a href="#_grenzen_von_interfaces">4.2. Grenzen von Interfaces</a></li><li><a href="#_übung_langsam_wegen_interface">Übung: Langsam wegen Interface?</a></li><li><a href="#_übung_crash_trotz_interface">Übung: Crash trotz Interface</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_motivation">1. Motivation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In dieser Woche starten wir mit dem dritten und letzten Bogen des Moduls: <em>gemeinsam Lösungen programmieren</em>.
+Betrachte dazu folgendes Bild, das die Grössen der Softwaresysteme visualisiert, welche involviert sind, wenn Du diesen Text auf der Unterrichtsseite liest:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/software-size.png" alt="software size" width="400">
+</div>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Die konkreten Zahlen aus der Grafik oben:</p>
+</div>
+<table class="tableblock frame-ends grid-none stripes-even fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Software</th>
+<th class="tableblock halign-left valign-top">Code-Umfang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jekyll</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://openhub.net/p/jekyll/analyses/latest/languages_summary" target="_blank" rel="noopener">21'000 Zeilen</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GitLab</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://openhub.net/p/gitlab/analyses/latest/languages_summary" target="_blank" rel="noopener">4.6 Millionen Zeilen</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Browser, z. B. Firefox</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://openhub.net/p/firefox/analyses/latest/languages_summary" target="_blank" rel="noopener">33 Millionen Zeilen</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Betriebssystem, z. B. Android</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://openhub.net/p/android/analyses/latest/languages_summary" target="_blank" rel="noopener">11 Millionen Zeilen</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Betriebssystem-Kernel, z. B. Linux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://openhub.net/p/linux/analyses/latest/languages_summary" target="_blank" rel="noopener">37 Millionen Zeilen</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CPU-Firmware, z. B. von Intel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://news.ycombinator.com/item?id=15580345" target="_blank" rel="noopener">1.5 Millionen Zeilen</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<div class="paragraph">
+<p>Während man sich über Zahlen immer streiten kann, ist die Grössenordnung klar: Ein Softwaresystem mit mehreren Millionen Zeilen Code kann unmöglich von einer einzigen Person alleine entwickelt werden (zumindest nicht in nützlicher Zeit).
+Die Arbeit muss aufgeteilt werden – auf verschiedene Personen, Teams oder sogar Organisationen.
+In unserem letzten Bogen lernst Du einige grundlegende Denkweisen, Konzepte und Techniken kennen, die das ermöglichen.</p>
+</div>
+<div class="sect2">
+<h3 id="_diskussion_softwaregrösse_für_menschen_ki">Diskussion: Softwaregrösse für Menschen &amp; KI</h3>
+<div class="paragraph">
+<p>Machen wir kurz einen Schritt zurück: Wäre es in der heutigen Zeit nicht vielleicht doch möglich, dass eine einzige Person – mit modernen Hilfsmitteln – einen kompletten Browser oder ein ganzes Betriebssystem wie Android entwickelt?
+KI-Agenten generieren doch Code um ein Vielfaches schneller als Menschen?</p>
+</div>
+<div class="paragraph">
+<p>Mach Dir dazu kurz Gedanken oder (wenn verfügbar) diskutiere mit Deinen Mitstudierenden.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_komplexität_information_hiding">1.1. Komplexität &amp; Information Hiding</h3>
+<div class="paragraph">
+<p>Vielleicht bist Du auf folgenden Gedanken gestossen: Der einschränkende Faktor beim Entwickeln eines grossen Softwaresystems ist nicht per se die Geschwindigkeit, mit der Code geschrieben oder generiert wird, sondern das <em>Verständnis</em> des Systems.
+Oder anders gesagt: Das Problem ist nicht der Umfang der Software, sondern die <em>Komplexität</em> (die aber natürlich vom Umfang abhängt).
+Wenn die Komplexität das Verständnis übersteigt, dann können keine sinnvollen Änderungen oder Erweiterungen mehr vorgenommen werden, egal wie schnell man «tippen» kann.</p>
+</div>
+<div class="paragraph">
+<p>Kein Mensch kann beliebig viele Details aufs Mal im Kopf haben.
+Und bei generativer KI ist es genau das Gleiche: KI-Modelle haben ein sogenanntes <a href="https://www.ibm.com/think/topics/context-window" target="_blank" rel="noopener"><em>Kontextfenster</em></a>, also eine maximale Menge an Information, die sie gleichzeitig berücksichtigen können.
+Die Grösse des Kontextfensters ist zwar in den letzten Jahren stark gewachsen und beträgt mittlerweile mehrere Zehntausend, Hunderttausend oder sogar Millionen <em>Tokens</em> (Worte oder Wortteile).
+Aber der Kontext ist begrenzt und grössere Kontextfenster sind mit höheren Kosten und <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">niedrigerer Genauigkeit</a> verbunden.</p>
+</div>
+<div class="paragraph">
+<p>Das bedeutet: Ob mit oder ohne KI, die Aufteilung eines Softwaresystems muss so gemacht werden, dass die Arbeit in einem Teil des Systems <em>nicht das Verständnis des ganzen Rests</em> voraussetzt.
+Stattdessen müssen die verschiedenen Teile so gestaltet werden, dass sie möglichst viel Komplexität verbergen und von aussen gesehen nur eine relativ kleine «Oberfläche» haben, die man verstehen muss, um damit interagieren zu können.
+Dieses Prinzip heisst <em>Information Hiding</em>.</p>
+</div>
+<div class="paragraph">
+<p>Eine Art von Information Hiding kennst Du schon: Datenkapselung.
+Du erinnerst Dich vielleicht an folgende Analogie aus <a href="../w04-objekte-verbinden-kapseln/lernprogramm.html#encapsulation">Woche 4</a>:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="../w04-objekte-verbinden-kapseln/resources/encapsulation-radio.png" alt="encapsulation radio" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Der interne Aufbau einer Klasse (des Radios) ist <code>private</code>, nur eine ausgewählte Menge von Methoden (Knöpfe, Schalter, etc.) sind <code>public</code>.
+Als «Client» der Klasse (des Radios) musst Du nur das von aussen sichtbare Verhalten der <code>public</code>-Methoden verstehen, um mit dem Objekt interagieren zu können, die restliche Komplexität braucht Dich nicht zu kümmern.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="interface-cutting">1.2. Arbeitsteilung mittels Schnittstellen</h3>
+<div class="paragraph">
+<p>Der Schlüssel zum Bauen von komplexen Softwaresystemen ist also die Aufteilung in verschiedene <em>Komponenten</em> und die Trennung der «Oberfläche» und dem «Inhalt» einer Komponente.
+Oder in Fachbegriffen: Die Trennung von <em>Schnittstelle</em> und <em>Implementation</em>.
+Die Schnittstelle definiert, welche Interaktionsmöglichkeiten eine Komponente bietet, die Implementation definiert, wie die (eine Seite der) Interaktion umgesetzt wird.</p>
+</div>
+<div class="paragraph">
+<p>Der Begriff «Schnittstelle» ist treffend: An einer solchen Stelle wird das System in zwei Teile «geschnitten».
+Wenn der Schnitt sauber gemacht ist, entstehen dadurch <em>zwei</em> Oberflächen, die aufeinander passen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/cut-object.png" alt="cut object" width="300">
+</div>
+</div>
+<div class="paragraph">
+<p>Und wie beim Schneiden eines physischen Objekts entstehen je nach Schnitt grössere oder kleinere Oberflächen.
+Beim Schneiden von Softwaresystemen möchte man grundsätzlich möglichst kleine Oberflächen, denn damit minimiert man die Komplexität, welche die andere Seite verstehen muss:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/small-cut-large-cut.png" alt="small cut large cut" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Die Analogie mit dem Schneiden von physischen Objekten hat aber einen Haken: Beim arbeitsteiligen Entwickeln von Software muss der Schnitt gemacht werden, <em>bevor das System fertig ist</em>, ansonsten wäre die Arbeit ja schon erledigt (zumindest zum Teil).
+Bei der Softwareentwicklung ist es also nicht so, dass man ein fertiges «Ding» schneiden kann und dadurch <em>automatisch</em> zwei Teile erhält, die aufeinander passen.
+Stattdessen beginnt man oft auf zwei Seiten zu bauen und <em>muss darauf hinarbeiten</em>, dass die beiden fertigen Teile am Schluss aufeinander passen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/interface-construction.png" alt="interface construction" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Das ist ähnlich wie beim Bau eines Tunnels: Man beginnt von beiden Seiten zu bohren und die Ingenieurinnen und Ingenieure sind dafür verantwortlich, dass man sich in der Mitte trifft.</p>
+</div>
+<div class="openblock structure-box">
+<div class="content">
+<div class="paragraph">
+<p>Arbeitsteilung in der Softwareentwicklung bringt (unter anderem) folgende Herausforderungen mit sich:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Verschiedene Parteien müssen sich auf Schnittstellen einigen.</p>
+</li>
+<li>
+<p>Schnittstellen müssen präzise definiert sein, damit beide Parteien sie gleich verstehen.
+Die höchstmögliche Präzision wird durch <em>formale</em> Definitionen erreicht, aber solche sind nicht immer möglich oder praktikabel.</p>
+</li>
+<li>
+<p>Je nach Arbeitsteilung wird zuerst an der einen oder der anderen Seite von einer Schnittstelle oder an beiden Seiten gleichzeitig gearbeitet.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="sortdemo-interface-example" class="paragraph">
+<p>Betrachte als konkretes Beispiel die Übung mit der <a href="../w02-dekomposition_und_invarianten/vertiefungsaufgaben.html#sort-demo">SortDemo</a> aus Woche 2. Dort haben die Dozierenden ein Programm zur Visualisierung von Sortieralgorithmen entwickelt, und Du hast verschiedene Sortieralgorithmen implementiert.
+Das ist auch eine Art von Arbeitsteilung, wenn auch mit anderer Motivation.
+Die beiden Komponenten interagieren über eine Schnittstelle, die sich wie folgt illustrieren lässt:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/interface-sortdemo.png" alt="interface sortdemo" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Ein wichtiger Teil einer Schnittstelle sind die Operationen, die auf beiden Seiten der Schnittstelle zur Verfügung stehen; in diesem Fall können wir das als Sammlung von Methodensignaturen darstellen.
+Zur Schnittstelle gehören aber nicht nur Signaturen, d. h.
+Namen und Typinformationen, sondern auch Beschreibungen vom <em>Verhalten</em> der Methoden.
+Zum Beispiel musstest Du beim Schreiben der Sortieralgorithmen wissen, was gültige Argumente für <code>less</code> und <code>swap</code> sind (<code>0</code> bis <code>size() - 1</code>).</p>
+</div>
+<div id="sortdemo-sequence-diagram" class="paragraph">
+<p>Um den Überblick über verschiedene Aufrufe zu bekommen, hilft es oft ein einfaches Sequenzdiagramm aufzuzeichnen. Für das SortDemo könnte das so aussehen:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/interface-sortdemo-sequence-diagram.png" alt="interface sortdemo sequence diagram" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Du kannst Dir Softwareschnittstellen ziemlich genau so vorstellen wie physische Schnittstellen wie USB oder HDMI:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/interface-hdmi.png" alt="interface hdmi" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Verschiedene Gerätehersteller einigen sich auf einen Standard, zum Beispiel den <a href="https://de.wikipedia.org/wiki/High_Definition_Multimedia_Interface#Geschichte" target="_blank" rel="noopener">HDMI-Standard</a>.
+Anschliessend (nachher!) können sie Geräte bauen, die miteinander kompatibel sind, ohne dass sie wissen müssen, wie die Geräte der anderen Hersteller intern funktionieren.
+Sie müssen diesen anderen Hersteller nicht einmal kennen.</p>
+</div>
+<div class="paragraph">
+<p>Dieses Thema wird uns für den Rest des Semesters beschäftigen.
+Heute lernst Du in einem ersten Schritt, wie Du die Trennung von Schnittstelle und Implementation im Kleinen umsetzt.
+Insbesondere lernst Du, wie Du mittels Java-<em>Interfaces</em> eine Komponente so programmierst, dass sie mit Objekten von unterschiedlichsten Klassen arbeiten kann.
+Eine solche «Mehrfachverwendung» wird häufig benötigt, so auch bei der SortDemo-Übung, wo die Visualisierung mit beliebigen Sortieralgorithmen funktioniert, die sich alleine mit Vergleichen und Vertauschen zweier Elemente formulieren lassen.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_über_schnittstellen_nachdenken">2. Über Schnittstellen nachdenken</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Um die Denkweise hinter Schnittstellen zu üben, betrachte als Erstes zwei Programmierprobleme, die in zwei durch eine Schnittstelle getrennte Komponenten aufgeteilt werden sollen.</p>
+</div>
+<div class="sect2">
+<h3 id="maps-app-exercise">Übung: Maps-Applikation</h3>
+<div class="paragraph">
+<p>In einer <em>Google-Maps</em>-ähnlichen Applikation sollen verschiedene <em>Features</em> auf einer Karte angezeigt werden.
+Features sind zum Beispiel Städte, Seen oder Berge.
+Wenn man mit der Maus über ein Feature fährt, sollen zusätzliche Informationen angezeigt werden (z. B. Name, Höhe, Einwohnerzahl, etc.) und die Darstellung kann sich ändern:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/map.png" alt="map" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Die Applikation soll zum einen aus einer GUI-Bibliothek bestehen, welche grundlegende Zeichenbefehle bereitstellt und sich um das Handling von Input-Events kümmert.
+Zum andern soll die konkrete Darstellung und das genaue Verhalten der verschiedenen Features aber getrennt von der GUI-Bibliothek implementiert werden.
+Insbesondere sollen neue Feature-Typen hinzugefügt werden können, ohne dass die GUI-Bibliothek geändert werden muss:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/interface-map-features.png" alt="interface map features" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Entwerfe eine Schnittstelle zwischen der GUI-Bibliothek und den Feature-Objekten.
+Überlege konkret auf der Ebene von Methoden: Welche Methoden muss die GUI-Bibliothek auf den Feature-Objekten aufrufen können und umgekehrt?
+Welche Parameter und Rückgabetypen haben diese Methoden und gibt es spezielle <a href="../w04-objekte-verbinden-kapseln/lernprogramm.html#pre-postconditions">Pre- oder Postconditions</a>, die beachtet werden müssen?</p>
+</div>
+<div class="paragraph">
+<p>Du erkennst hier wiederkehrende Elemente beim Software-Entwurf:</p>
+</div>
+<div class="openblock structure-box">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Überlege, aus welchen Bestandteilen Dein Programm bestehen soll oder in welche es sich zerlegen lässt.
+Oft geben Anwendungsszenarien oder eine Aufteilung auf ganz verschiedene Entwicklungsorganisationen hier Hinweise.</p>
+</li>
+<li>
+<p>Überlege und beschreibe, wofür die einzelnen Bestandteile zuständig oder verantwortlich sein sollen.</p>
+</li>
+<li>
+<p>Überlege, wie die Bestandteile zusammenarbeiten müssen, um <em>gemeinsam</em> die Aufgabe des Programms zu erfüllen.
+Welche Bestandteile müssen wann, welche anderen aktivieren?
+Welche Informationen müssen sie dabei mitgeben?
+Welche Resultate müssen dabei herauskommen?</p>
+<div class="paragraph">
+<p>Notiere dafür geeignete Methoden-Aufrufe.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="parking-system-exercise">Übung: Parking-System</h3>
+<div class="paragraph">
+<p>In einer Software für Parkhäuser sollen verschiedene Typen von Parkkarten abgebildet werden.
+Die verschiedenen Parkkartentypen entsprechen unterschiedlichen Preismodellen.
+Zum Beispiel gibt es Einzelkarten, mit welchen man einfach einen bestimmten Tarif pro Minute bezahlt.
+Bei Gruppenkarten, die von mehreren Personen geteilt werden können, wird auch pro Minute bezahlt, aber der Tarif ist höher, abhängig von der Anzahl Personen.
+Abos erlauben unbegrenztes Parkieren für einen fixen Monatsbetrag.</p>
+</div>
+<div class="paragraph">
+<p>Die Software soll aus einer Klasse <code>ParkingSystem</code> bestehen, welche die Verwaltung der Parkkarten übernimmt und immer am Ende eines Monats den Gesamtumsatz berechnet.
+Die Preisberechnung der verschiedenen Parkkartentypen soll aber getrennt von <code>ParkingSystem</code> implementiert werden, sodass neue Parkkartentypen hinzugefügt werden können, ohne dass <code>ParkingSystem</code> geändert werden muss:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/interface-parking.png" alt="interface parking" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Entwerfe auch für diese Software eine Schnittstelle zwischen <code>ParkingSystem</code> und den Parkkarten-Objekten.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="polymorphism-interfaces">3. Polymorphie &amp; Interfaces</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_trennung_von_schnittstelle_und_implementation_programmieren">3.1. Trennung von Schnittstelle und Implementation programmieren?</h3>
+<div class="paragraph">
+<p>Wenn einmal klar ist, wie eine Schnittstelle zwischen zwei Komponenten aussehen soll, wie setzt Du «den Schnitt» auf der Programmierebene um?
+Damit eine Arbeitsteilung möglich ist, muss die Umsetzung es erlauben, dass zwei Parteien möglichst unabhängig voneinander auf beiden Seiten der Schnittstelle arbeiten können.</p>
+</div>
+<div class="paragraph">
+<p>In bestimmten Fällen ist das ganz einfach.
+Du könntest zum Beispiel die Schnittstelle als «Klassenskelett» formulieren, also als Klasse mit leeren <code>public</code>-Methoden (und z. B. präzis formulierten Pre- und Postconditions).
+Die eine Partei kann dann Code schreiben, der diese Klasse verwendet, während die andere Partei die Methoden der Klasse «ausfüllt» (und evtl. durch weitere <code>private</code>-Elemente ergänzt).
+Solange nichts an den Signaturen der <code>public</code>-Methoden geändert wird, und die Pre- und Postconditions eingehalten werden, passen die beiden fertigen Teile am Schluss zusammen.</p>
+</div>
+<div class="paragraph">
+<p>Genau so haben wir das zum Beispiel in der Übung <a href="../w08-collections-iteratoren/vertiefungsaufgaben.html#text-analysis">Text-Analyse</a> aus Woche 8 gemacht: Die Dozierenden haben die Klasse <code>TextAnalyzer</code> und das Klassenskelett für <code>WordCounter</code> vorgegeben, und Du hast die Methoden ausgefüllt:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">WordCounter</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">add</span><span class="o">(</span><span class="nc">String</span> <span class="n">word</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// TODO: add `word` to your data structure</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">topWord</span><span class="o">()</span> <span class="o">{</span>
+        <span class="c1">// TODO: return the word most frequently occurring in your data structure</span>
+        <span class="k">return</span> <span class="s">""</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Dieser Ansatz funktioniert allerdings nur eingeschränkt.
+In diesem Beispiel gibt es eine 1:1-Beziehung zwischen der Schnittstelle von <code>WordCounter</code> und der Implementation.
+In den beiden Beispielen aus der <a href="#maps-app-exercise">Übung: Maps-Applikation</a> und der <a href="#parking-system-exercise">Übung: Parking-System</a> ist das hingegen nicht der Fall: Es gibt <em>eine Schnittstelle</em> zwischen dem GUI und den Feature-Objekten, aber <em>mehrere Typen von Features</em>.
+Und es gibt eine Schnittstelle zwischen <code>ParkingSystem</code> und den Parkkarten-Objekten, aber mehrere Typen von Parkkarten.
+Auch beim SortDemo war es so: Es gab eine Schnittstelle zwischen Visualisierung und Sortieralgorithmen, aber Du hast mehrere Sortieralgorithmen implementiert:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/interface-sortdemo-implementations.png" alt="interface sortdemo implementations" width="550">
+</div>
+</div>
+<div class="paragraph">
+<p>Betrachte als konkretes Beispiel das Parking-System.
+Ein Skelett für Parkkarten-Objekte könnte so aussehen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">ParkingCard</span> <span class="o">{</span>
+    <span class="c1">// record parking time for every visit</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">park</span><span class="o">(</span><span class="kt">int</span> <span class="n">minutes</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// TODO</span>
+    <span class="o">}</span>
+
+    <span class="c1">// cost accumulated since last reset</span>
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">cost</span><span class="o">()</span> <span class="o">{</span>
+        <span class="c1">// TODO</span>
+        <span class="k">return</span> <span class="mf">0.0</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="c1">// reset accumulation of parking time (called at end of month)</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">reset</span><span class="o">()</span> <span class="o">{</span>
+        <span class="c1">// TODO</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Und ein Ausschnitt aus <code>ParkingSystem</code> so:</p>
+</div>
+<div id="parking-system-class" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">ParkingSystem</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">HashMap</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">,</span> <span class="nc">ParkingCard</span><span class="o">&gt;</span> <span class="n">cards</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">HashMap</span><span class="o">&lt;&gt;();</span>
+
+    <span class="c1">// ...</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">calculateRevenueAndReset</span><span class="o">()</span> <span class="o">{</span>
+        <span class="kt">double</span> <span class="n">revenue</span> <span class="o">=</span> <span class="mf">0.0</span><span class="o">;</span>
+        <span class="k">for</span> <span class="o">(</span><span class="nc">ParkingCard</span> <span class="n">card</span> <span class="o">:</span> <span class="n">cards</span><span class="o">.</span><span class="na">values</span><span class="o">())</span> <span class="o">{</span>
+            <span class="n">revenue</span> <span class="o">+=</span> <span class="n">card</span><span class="o">.</span><span class="na">cost</span><span class="o">();</span>
+            <span class="n">card</span><span class="o">.</span><span class="na">reset</span><span class="o">();</span>
+        <span class="o">}</span>
+        <span class="k">return</span> <span class="n">revenue</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Damit ist das Problem offensichtlich: Es gibt nur <em>eine</em> Klasse <code>ParkingCard</code>, die von <code>ParkingSystem</code> verwendet wird, d. h. alle Parkkarten-Objekte müssen von dieser Klasse sein.
+Mehrere (voneinander unabhängige!) Parkkarten-Typen sind damit nicht umsetzbar.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="duck-typing">3.2. Duck-Typing</h3>
+<div class="paragraph">
+<p>Beachte, dass wir es hier mit einem Problem zu tun haben, das nicht für alle Programmiersprachen gilt.
+In <em>statisch typisierten</em> Sprachen wie Java (und C++, C#, Go, Rust, etc.) hat jede Variable einen festen Typ, der zur Compile-Zeit bekannt sein muss.
+In <em>dynamisch typisierten</em> Sprachen wie JavaScript oder Python ist das nicht der Fall; in Python könnte man zum Beispiel so etwas schreiben:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="python"><span class="k">class</span> <span class="nc">ParkingSystem</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">cards</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># ...
+</span>
+    <span class="k">def</span> <span class="nf">calculate_revenue_and_reset</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="n">revenue</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">card</span> <span class="ow">in</span> <span class="n">self</span><span class="p">.</span><span class="n">cards</span><span class="p">.</span><span class="nf">values</span><span class="p">():</span>
+            <span class="n">revenue</span> <span class="o">+=</span> <span class="n">card</span><span class="p">.</span><span class="nf">cost</span><span class="p">()</span>
+            <span class="n">card</span><span class="p">.</span><span class="nf">reset</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">revenue</span></code></pre>
+</div>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Die Python-Version von <code>ParkingSystem</code> definiert nirgends, welchen Typ die Objekte in <code><a href="../w03-objekte-klassen/lernprogramm.html#this-self-etc">self</a>.cards</code> haben müssen.
+Stattdessen wird einfach davon ausgegangen, dass alle Objekte zwei Methoden namens <code>cost</code> und <code>reset</code> haben (ohne Parameter und im Fall von <code>cost</code> mit einer Zahl als Rückgabewert).
+Solange das so ist, funktioniert das Programm; andernfalls crasht es.
+Dieser Programmierstil heisst <a href="https://docs.python.org/3/glossary.html#term-duck-typing" target="_blank" rel="noopener"><em>Duck-Typing</em></a>: «If it looks like a duck and quacks like a duck, it must be a duck.» Schnittstellen werden in solchen Sprachen also <em>implizit</em> definiert, durch die Methoden, die aufgerufen werden.</p>
+</div>
+<div class="paragraph">
+<p>In statisch typisierten Sprachen wie Java muss man hingegen alle Typen – also auch Schnittstellen – <em>explizit</em> definieren.
+Die Typen, die Du bisher in diesem Modul kennengelernt hast – primitive Typen wie <code>int</code> &amp; <code>boolean</code>, Arrays und Klassen – sind allerdings zum Beschreiben von Schnittstellen ungeeignet, da sie nicht nur definieren, welche Operationen erlaubt sind (z. B. welche Methoden vorhanden sind), sondern auch, wie sich diese Operationen im Detail verhalten.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_objekte_klassen_typen_mengen">3.3. Objekte, Klassen, Typen &amp; Mengen</h3>
+<div class="paragraph">
+<p>Du kannst das Problem auch aus folgender Perspektive betrachten: Ein Typ definiert eine <em>Menge</em> von möglichen Werten oder Objekten.
+Als Menge betrachtet enthält der Typ <code>int</code> zum Beispiel alle ganzen Zahlen im Bereich von -2'147'483'648 bis und mit 2'147'483'647. Der Typ <code>boolean</code> beinhaltet genau zwei Werte: <code>true</code> und <code>false</code>.
+Die Klasse <code>String</code> definiert eine unendliche Menge von Objekten, die Zeichenketten repräsentieren:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/types-as-sets.png" alt="types as sets" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Auch wenn Du selbst eine Klasse programmierst, z. B. <code>ParkingCard</code>, definierst Du damit eine Menge von möglichen Objekten, die den Typ <code>ParkingCard</code> haben, nämlich alle Objekte, die mit <code>new ParkingCard(…)</code> erzeugt werden:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/parking-card-set-homogenous.png" alt="parking card set homogenous" width="350">
+</div>
+</div>
+<div class="paragraph">
+<p>Das Problem ist nun, dass alle diese Typen <em>disjunkte</em> Mengen von Objekten definieren; wir kennen keinen Typ, der Objekte von verschiedenen Klassen (also mit unterschiedlichem Verhalten) umfasst.
+Aber genau das bräuchten wir, um verschiedene Implementationen mit derselben Schnittstelle verwenden zu können.
+Zum Beispiel müsste der Typ <code>ParkingCard</code> Objekte von verschiedenen Parkkarten-Klassen umfassen können, z. B. <code>IndividualCard</code>, <code>GroupCard</code> und <code>FlatRateCard</code>:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/parking-card-set-heterogenous.png" alt="parking card set heterogenous" width="450">
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn ein Typ verschiedene Objekte mit unterschiedlichem Verhalten umfasst, bzw. wenn eine Variable wie <code>ParkingCard card</code> verschiedene solche Objekte speichert, spricht man von <em>Polymorphie</em> (griechisch für <em>Vielgestaltigkeit</em>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="defining-java-interfaces">3.4. Interfaces definieren &amp; implementieren</h3>
+<div class="paragraph">
+<p>Wenn Du in Java eine Schnittstelle definieren möchtest, welche verschiedene Implementationen erlaubt, dann definierst Du dazu – passenderweise – ein <em>Interface</em>.</p>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Begriff «Interface» ist ja einfach die englische Bezeichnung für «Schnittstelle»; die beiden Begriffe sind also austauschbar.
+Pass aber auf, dass Du deswegen die Konzepte nicht durcheinanderbringst: Eine Schnittstelle oder ein Interface im allgemeinen Sinn ist eine Beschreibung oder eine Vorstellung davon, wie zwei Komponenten interagieren (sollen).
+Ein Interface auf der Java-Programmierebene ist hingegen ein Sprachkonstrukt, welches Dir hilft, eine solche Interaktion umzusetzen und Teile davon formal zu beschreiben.</p>
+</div>
+<div class="paragraph">
+<p>In diesem Lernprogramm verwenden wir «Schnittstelle» für das allgemeine Konzept und «Interface» für das Java-Sprachkonstrukt.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Ein Interface ist eine Sammlung von Methodensignaturen ohne Implementation.
+Es definiert, welche Operationen Objekte von diesem Typ unterstützen müssen, aber nicht, wie sich diese Operationen genau verhalten.</p>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Seit Java 8 können Interfaces auch Methoden <em>mit</em> Körper enthalten: <code>static</code>-Methoden, die – wie bei Klassen – auf dem Interface selbst aufgerufen werden, und sogenannte <code>default</code>-Methoden, die eine Standard-Implementation vorgeben, welche implementierende Klassen übernehmen oder ersetzen können.
+Seit Java 9 sind ausserdem <code>private</code>-Methoden erlaubt, die nur als Hilfsmethoden innerhalb des Interfaces dienen; damit sind auch nicht mehr <em>alle</em> Methoden eines Interfaces <code>public</code>.
+Ein Beispiel für eine <code>static</code>-Methode in einem Interface lernst Du im Abschnitt <a href="#_grenzen_von_interfaces">Grenzen von Interfaces</a> kennen: <code>List.of(…)</code>.</p>
+</div>
+<div class="paragraph">
+<p>Diese Erweiterungen wurden vor allem aus pragmatischen Gründen eingeführt, z. B. damit bestehende Interfaces der Java-Bibliothek um neue Methoden ergänzt werden konnten, ohne dass alle existierenden Implementationen angepasst werden mussten.
+Sie verwischen aber genau die Trennung von Schnittstelle und Implementation, um die es in diesem Kapitel geht.
+Ein Interface, das nur aus Methodensignaturen (und deren Beschreibungen) besteht, ist ein reiner «Vertrag» und führt zu klareren Strukturen: Was eine Komponente anbietet, steht im Interface; wie sie es umsetzt, steht ausschliesslich in den implementierenden Klassen.
+In diesem Modul verwendest Du deshalb nur Interface-Methoden ohne Körper.</p>
+</div>
+</div>
+</details>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Ein Interface für Parkkarten könnte zum Beispiel so aussehen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">ParkingCard</span> <span class="o">{</span>
+    <span class="kt">void</span> <span class="nf">park</span><span class="o">(</span><span class="kt">int</span> <span class="n">minutes</span><span class="o">);</span>
+    <span class="kt">double</span> <span class="nf">cost</span><span class="o">();</span>
+    <span class="kt">void</span> <span class="nf">reset</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Diesen Code speicherst Du in einer eigenen Datei namens <code>ParkingCard.java</code>, genau wie bei Klassen.
+Beachte folgende Details:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Das Schlüsselwort <code>interface</code> wird anstelle von <code>class</code> verwendet.</p>
+</li>
+<li>
+<p>Methoden in einem Interface haben keinen Körper (also keine geschweiften Klammern mit Code darin), sondern enden mit einem Semikolon.</p>
+</li>
+<li>
+<p>Methoden in einem Interface sind implizit alle <code>public</code>.
+Du kannst <code>public</code> auch hinschreiben, aber es bedeutet das Gleiche, wie wenn Du es weglässt.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Um ein Interface zu implementieren, definierst Du eine Klasse mit einem <code>implements</code>-Teil in der Klassendeklaration.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Zum Beispiel könnte eine Klasse für Einzelparkkarten so aussehen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">IndividualCard</span> <span class="kd">implements</span> <span class="nc">ParkingCard</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">double</span> <span class="no">HOURLY_RATE</span> <span class="o">=</span> <span class="mf">1.50</span><span class="o">;</span>
+
+    <span class="c1">// accumulated parking time since last reset</span>
+    <span class="kd">private</span> <span class="kt">int</span> <span class="n">totalTime</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="c1">// minutes</span>
+
+    <span class="c1">// record parking time for every visit</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">park</span><span class="o">(</span><span class="kt">int</span> <span class="n">minutes</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">totalTime</span> <span class="o">+=</span> <span class="n">minutes</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="c1">// cost accumulated since last reset</span>
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">cost</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">totalTime</span> <span class="o">/</span> <span class="mf">60.0</span> <span class="o">*</span> <span class="no">HOURLY_RATE</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="c1">// reset accumulation of parking time (called at end of month)</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">reset</span><span class="o">()</span> <span class="o">{</span>
+        <span class="n">totalTime</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Mit der <code>implements ParkingCard</code>-Deklaration «verspricht» die Klasse, dass sie alle Methoden des <code>ParkingCard</code>-Interfaces mit den korrekten Signaturen bereitstellt.
+Und, im erweiterten Sinn, dass sie sich auch so verhält, wie es das Interface definiert (z. B. sich an Pre- und Postconditions hält).</p>
+</div>
+<div class="paragraph">
+<p>Du kannst nun beliebig viele verschiedene Parkkarten-Klassen implementieren.
+Zum Beispiel eine Klasse für Parkabos:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">FlatRateCard</span> <span class="kd">implements</span> <span class="nc">ParkingCard</span> <span class="o">{</span>
+    <span class="c1">// ...</span>
+
+    <span class="c1">// record parking time for every visit</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">park</span><span class="o">(</span><span class="kt">int</span> <span class="n">minutes</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// ...</span>
+    <span class="o">}</span>
+
+    <span class="c1">// cost accumulated since last reset</span>
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">cost</span><span class="o">()</span> <span class="o">{</span>
+        <span class="c1">// ...</span>
+    <span class="o">}</span>
+
+    <span class="c1">// reset accumulation of parking time (called at end of month)</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">reset</span><span class="o">()</span> <span class="o">{</span>
+        <span class="c1">// ...</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Du jetzt eine Variable vom Typ <code>ParkingCard</code> definierst, dann kann diese Variable sowohl <code>IndividualCard</code>-Objekte als auch <code>FlatRateCard</code>-Objekte enthalten:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">ParkingCard</span> <span class="n">card</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">IndividualCard</span><span class="o">();</span>
+<span class="c1">// ...</span>
+<span class="n">card</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">FlatRateCard</span><span class="o">();</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Damit hast Du nun einen Typ, der Objekte von verschiedenen Klassen umfasst.
+Als Mengen von Objekten betrachtet, entspricht der Interface-Typ <code>ParkingCard</code> der <em>Vereinigung</em> der Mengen aller Klassen, die das Interface implementieren:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/types-subsets.png" alt="types subsets" width="450">
+</div>
+</div>
+<div class="paragraph">
+<p>Und noch wichtiger: Du hast jetzt eine explizite Trennung zwischen der Parkkarten-Schnittstelle (dem <code>ParkingCard</code>-Interface) und den verschiedenen Parkkarten-Implementationen (den Klassen <code>IndividualCard</code>, <code>FlatRateCard</code>, etc.).
+Die Klasse <code>ParkingSystem</code> kann programmiert werden, ohne dass die konkreten Parkkarten-Implementationen bekannt sein müssen.
+Und Parkkarten-Implementationen können programmiert werden, ohne dass die <code>ParkingSystem</code>-Klasse bekannt sein muss:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/parking-card-interface.png" alt="parking card interface" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Damit sind wir genau bei der Situation angekommen, die auch für Hardware-Schnittstellen wie HDMI gilt: Verschiedene Parteien brauchen nur die Schnittstelle zu kennen, um kompatible Implementationen zu bauen.
+Und natürlich spielt es keine Rolle, wie viele verschiedene Implementationen es gibt: An einen Beamer oder einen Bildschirm mit HDMI-Anschluss kannst Du sowohl einen Laptop, eine Spielekonsole oder sonstige HDMI-Geräte anschliessen:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="resources/multiple-hdmi-devices.png" alt="multiple hdmi devices" width="700">
+</div>
+</div>
+<div class="paragraph">
+<p>Eine saubere Trennung von Schnittstelle und Implementation hängt also eng mit Polymorphie zusammen.</p>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Da HDMI-Kabel auf beiden Seiten den gleichen Stecker haben, könntest Du auf die Idee kommen, dass es sich um eine symmetrische Schnittstelle handelt.
+Oder sogar, dass Schnittstellen allgemein symmetrisch sind.</p>
+</div>
+<div class="paragraph">
+<p>Das ist natürlich nicht der Fall: Wenn Du nochmals die Illustration der SortDemo-Schnittstelle anschaust, dann ist sofort klar, dass die beiden Seiten unterschiedliche Operationen bieten:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/interface-sortdemo.png" alt="interface sortdemo" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Bei genauerer Betrachtung gilt das auch für HDMI: Die eine Seite (z. B. der Laptop) stellt Signale zur Verfügung, die andere Seite (z. B. der Bildschirm) empfängt diese Signale und stellt sie dar.
+Dass HDMI-Kabel symmetrisch sind, ist einfach eine praktische Eigenschaft, die den Anschluss erleichtert; es ändert aber nichts daran, dass es sinnlos ist, zwei Laptops über HDMI zu verbinden.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_übung_parking_system_implementieren">Übung: Parking-System implementieren</h3>
+<div class="paragraph">
+<p>Im Repository mit den Code-Vorlagen für diese Woche (siehe <a href="index.html">Index-Seite</a>) ist eine Implementation des Parking-Systems vorhanden, welche nur Einzelparkkarten unterstützt und noch kein Interface verwendet.
+Baue das System so um, dass <code>ParkingCard</code> wie oben gezeigt als Interface definiert ist und implementiere folgende Parkkarten-Klassen:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>IndividualCard</code>: Einzelparkkarten; bereits implementiert.</p>
+</li>
+<li>
+<p><code>GroupCard</code>: Gruppenkarten, bei welchen der Tarif abhängig von der Anzahl Personen ist (durch einen Konstruktor-Parameter definiert):</p>
+<table class="tableblock frame-ends grid-none stripes-even fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Anzahl Personen</th>
+<th class="tableblock halign-left valign-top">Tarif pro Stunde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bis 5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.60 CHF</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6 – 10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.80 CHF</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11 – 20</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.00 CHF</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mehr als 20</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>nicht erlaubt</em></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Die Anzahl Personen muss zwischen 1 und 20 liegen (Precondition des Konstruktors).</p>
+</div>
+</li>
+<li>
+<p><code>FlatRateCard</code>: Abos mit fixen Monatskosten von 150 CHF.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Ändere den Beispielcode in <code>ParkingSystemExample</code> so, dass alle drei Parkkarten-Typen verwendet werden:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">card1</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="na">registerCard</span><span class="o">(</span><span class="k">new</span> <span class="nc">IndividualCard</span><span class="o">());</span>
+<span class="kt">int</span> <span class="n">card2</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="na">registerCard</span><span class="o">(</span><span class="k">new</span> <span class="nc">GroupCard</span><span class="o">(</span><span class="mi">15</span><span class="o">));</span>
+<span class="kt">int</span> <span class="n">card3</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="na">registerCard</span><span class="o">(</span><span class="k">new</span> <span class="nc">FlatRateCard</span><span class="o">());</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das Programm sollte kompilieren und beim Ausführen einen Gesamtumsatz von 156.75 CHF anzeigen.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_duck_typing_vs_interfaces">3.5. Duck-Typing vs. Interfaces</h3>
+<div class="paragraph">
+<p>Nachdem Du gesehen hast, wie einfach die Lösung mit Duck-Typing in Python aussehen könnte, fragst Du Dich vielleicht, weshalb Du Dir den Aufwand mit Interfaces in Java machen solltest.</p>
+</div>
+<div class="paragraph">
+<p>Auf der einen Seite macht Duck-Typing es tatsächlich denkbar einfach, Methoden und Klassen zu programmieren, die mit Objekten von verschiedensten Typen arbeiten können.
+Das scheint in Bezug auf Arbeitsteilung erstmal zielführend.
+Auf der anderen Seite gibt es in dynamisch typisierten Sprachen aber auch keinen Compiler, der Dir dabei hilft, Schnittstellen korrekt zu implementieren und zu verwenden.</p>
+</div>
+<div class="paragraph">
+<p>Auf der konzeptionellen Ebene brauchst Du Schnittstellen ja so oder so: Egal ob Du mit Python oder Java arbeitest, musst Du wissen, wie zwei Komponenten miteinander interagieren sollen.
+In Python schreibst Du diese Information zum Beispiel in Dokumentationskommentare:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="python"><span class="k">class</span> <span class="nc">ParkingSystem</span><span class="p">:</span>
+    <span class="c1"># ...
+</span>
+    <span class="k">def</span> <span class="nf">register_card</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">card</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">
+        Registers a parking card.
+
+        :param card: An object that implements the following methods:
+                     - park(minutes: int) -&gt; None
+                     - cost() -&gt; float
+                     - reset() -&gt; None
+        :return: An integer ID for the registered card.
+        </span><span class="sh">"""</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">last_id</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">cards</span><span class="p">[</span><span class="n">self</span><span class="p">.</span><span class="n">last_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">card</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="n">last_id</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Solche Kommentare haben aber einen begrenzten Nutzen.
+Wenn Du die <code>register_card</code>-Methode aus Versehen doch mal mit einem Objekt aufrufst, das die erwarteten Methoden nicht hat, dann merkst Du das im Allgemeinen erst zur Laufzeit, wenn das Programm crasht.</p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>In einer statisch typisierten Sprache wie Java bemerkst Du gewisse Fehler hingegen schon zur Compile-Zeit.
+Der Compiler überprüft nämlich ein Stück weit, dass Interfaces korrekt verwendet werden, und zwar auf beiden Seiten der Schnittstelle:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Wenn Du eine Klasse definierst, die ein Interface implementiert, überprüft der Compiler, dass alle Methoden des Interfaces mit den korrekten Signaturen vorhanden sind.</p>
+</li>
+<li>
+<p>Wenn Du einer Variable mit einem Interface-Typ ein Objekt <em>zuweist</em>, überprüft der Compiler, dass das Objekt garantiert eine Instanz einer Klasse ist, welche das Interface implementiert.
+Dazu betrachtet er nur den Typ des zugewiesenen Ausdrucks, nicht das Objekt selbst, denn dieses existiert erst zur Laufzeit.</p>
+</li>
+<li>
+<p>Und wenn Du eine Variable mit einem Interface-Typ <em>verwendest</em>, überprüft der Compiler, dass nur Methoden aufgerufen werden, die im Interface definiert sind.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Natürlich deckt das nicht alle möglichen Fehler ab.
+Zum Beispiel prüft der Java-Compiler nicht, ob die Implementation einer Methode sich auch an die Pre- und Postconditions hält, die das Interface definiert.</p>
+</div>
+<div class="paragraph">
+<p>Auf der Seite von Duck-Typing wird deshalb argumentiert, dass man zum Abdecken solcher Fehler sowieso intensiv testen muss, und deshalb Typdeklarationen im Programm wenig zusätzlichen Nutzen bringen.
+Auf der Seite von statisch typisierten Sprachen ist man hingegen der Meinung, dass Typdeklarationen und Interface-Definitionen wesentlich dazu beitragen, dass ein Programm die dahinterstehenden Lösungsabsichten unmissverständlich und korrekt <a href="../w01-programmieren/lernprogramm.html#programming-as-communication">kommuniziert</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_übung_umgang_mit_interfaces">Übung: Umgang mit Interfaces</h3>
+<div class="paragraph">
+<p>Versuche Dich mal als Compiler und entscheide, welche der folgenden Programmsegmente kompilieren sollten.</p>
+</div>
+<div class="paragraph">
+<p>Kopiere die Segmente anschliessend in Deine Java-IDE und vergleiche Deine Einschätzung mit dem echten Compiler.
+Gibt es Unterschiede?
+Falls ja, versuche zu verstehen, weshalb.</p>
+</div>
+<div class="paragraph">
+<p>(Die ersten drei Segmente müssen in einer eigenen Datei mit passendem Namen gespeichert werden, die restlichen drei kannst Du einzeln, z. B. in eine <code>main</code>-Methode kopieren.)</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Essbar</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="nf">kcal</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Apfel</span> <span class="kd">implements</span> <span class="nc">Essbar</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="nc">String</span> <span class="n">sorte</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Apfel</span><span class="o">(</span><span class="nc">String</span> <span class="n">sorte</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">sorte</span> <span class="o">=</span> <span class="n">sorte</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">getSorte</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">sorte</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">kcal</span><span class="o">(){</span>
+        <span class="k">return</span> <span class="mi">92</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Brot</span> <span class="kd">implements</span> <span class="nc">Essbar</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kt">int</span> <span class="n">gewicht</span><span class="o">;</span> <span class="c1">// g</span>
+
+    <span class="kd">public</span> <span class="nf">Brot</span><span class="o">(</span><span class="kt">int</span> <span class="n">gewicht</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">gewicht</span> <span class="o">=</span> <span class="n">gewicht</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">double</span> <span class="nf">kcal</span><span class="o">(){</span>
+        <span class="k">return</span> <span class="n">gewicht</span> <span class="o">*</span> <span class="mf">2.4</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Essbar</span> <span class="n">e</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Apfel</span><span class="o">(</span><span class="s">"Gala"</span><span class="o">);</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">e</span><span class="o">.</span><span class="na">kcal</span><span class="o">());</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Essbar</span> <span class="n">e</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Essbar</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">e</span><span class="o">.</span><span class="na">kcal</span><span class="o">());</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Essbar</span> <span class="n">e</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Apfel</span><span class="o">(</span><span class="s">"Elstar"</span><span class="o">);</span>
+<span class="nc">Apfel</span> <span class="n">a</span> <span class="o">=</span> <span class="n">e</span><span class="o">;</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">e</span><span class="o">.</span><span class="na">getSorte</span><span class="o">());</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Sollte ok sein und ist es auch.</p>
+</li>
+<li>
+<p>Sollte ok sein und ist es auch.</p>
+</li>
+<li>
+<p>Nicht ok: Methode <code>kcal()</code> hat den Rückgabetyp <code>double</code> statt <code>int</code> und erfüllt damit nicht die Signatur aus dem <code>Essbar</code>-Interface.
+Der Compiler findet das auch.</p>
+</li>
+<li>
+<p>Sollte ok sein und ist es auch.</p>
+</li>
+<li>
+<p>Nicht ok: Von einem Interface sollte man keine Objekte erzeugen können, da das Interface ja nur die Schnittstelle definiert, aber keine Implementation.
+Der Compiler findet das auch.</p>
+</li>
+<li>
+<p>Als Ganzes betrachtet im Prinzip ok; es wird ein Apfel-Objekt erzeugt und zuerst einer Variable vom Typ <code>Essbar</code> zugewiesen.
+Das ist ok; da <code>Apfel</code> die <code>Essbar</code>-Schnittstelle erfüllt, sollte das erlaubt sein.
+Als Nächstes wird das <code>Apfel</code>-Objekt in <code>e</code> einer <code>Apfel</code>-Variable zugewiesen, das sollte ebenfalls ok sein.
+Dann wird noch die Methode <code>getSorte</code> aufgerufen, was für <code>Apfel</code>-Objekte auch ok sein sollte.</p>
+<div class="paragraph">
+<p>Dem Compiler gefällt das aber nicht, da er die Anweisungen einzeln betrachtet: Bei der Zuweisung <code>Apfel a = e;</code> sieht der Compiler nur, dass <code>e</code> den Interface-Typ <code>Essbar</code> hat.
+Da ein Interface aber von verschiedenen Klassen implementiert werden kann, weiss der Compiler nicht, ob <code>e</code> tatsächlich ein <code>Apfel</code>-Objekt enthält und lässt die Zuweisung nicht zu.
+Ähnlich beim Methodenaufruf <code>e.getSorte()</code>: Der Compiler sieht den Interface-Typ <code>Essbar</code>, welcher keine Methode <code>getSorte</code> definiert; deshalb lässt er den Aufruf nicht zu.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="type-hierarchies-polymorphism">3.6. Typ-Hierarchien &amp; Polymorphie</h3>
+<div class="paragraph">
+<p>Die letzte Übung hat gezeigt, dass die Idee von Interfaces als Schnittstellen zwar prinzipiell einfach ist, aber dass sie im Rahmen eines rigorosen Typsystems einige Konsequenzen hat, die nicht gerade offensichtlich sind.
+Als Nächstes betrachtest Du deshalb die Beziehung zwischen Interfaces und den Klassen, welche diese Interfaces implementieren, aus einer etwas abstrakteren Perspektive.</p>
+</div>
+<div class="paragraph">
+<p>Ein Interface und die implementierenden Klassen bilden zusammen eine sogenannte <em>Typ-Hierarchie</em>.
+In einer solchen Hierarchie gibt es <em>Subtypen</em> und <em>Supertypen</em>.
+Eine Klasse, die ein Interface implementiert, ist ein <em>Subtyp</em> des Interfaces, und das Interface ist ein <em>Supertyp</em> der Klasse:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/type-hierarchy.png" alt="type hierarchy" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn die Typen in der Hierarchie Dinge aus der realen Welt repräsentieren, dann entspricht die Subtyp-Beziehung einer sogenannten <a href="https://en.wikipedia.org/wiki/Is-a" target="_blank" rel="noopener"><em>«Ist-ein»-Beziehung</em></a>.
+Du kannst zum Beispiel sagen, eine Einzelparkkarte <em>ist eine</em> Parkkarte.
+Und eine Gruppenparkkarte <em>ist (auch) eine</em> Parkkarte.
+Oder ein Apfel <em>ist ein</em> essbares Ding (oder kurz: Ein Apfel <em>ist</em> essbar).</p>
+</div>
+<div class="paragraph">
+<p>Solche <em>«Ist-ein»-Beziehungen</em> sind in der realen Welt allgegenwärtig.
+Ein Beispiel aus dem Hochschulumfeld:😉</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/is-a-relationship.png" alt="is a relationship" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>Mit diesem Verständnis von Sub- und Supertypen verstehst Du vielleicht die Zuweisungsregeln in Java &amp; Co. besser.
+Sie lassen sich vereinfacht in einem Satz zusammenfassen:</p>
+</div>
+<div id="assignment-rule" class="openblock structure-box">
+<div class="content">
+<div class="paragraph">
+<p>Eine Zuweisung zu einer Variable vom Typ X ist genau dann erlaubt, wenn der zugewiesene Ausdruck den Typ X oder einen Subtyp von X hat.</p>
+</div>
+</div>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Je nach Definition gilt auch X selbst als Subtyp von X, dann ist der Satz noch einfacher: <em>Eine Zuweisung zu einer Variable vom Typ X ist genau dann erlaubt, wenn der zugewiesene Ausdruck einen Subtyp von X hat.</em></p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Oder anders gesagt: Zuweisungen sind nur «von unten nach oben» in der Typ-Hierarchie erlaubt, nicht umgekehrt.
+Betrachte zum Beispiel nochmals das <code>Essbar</code>-Interface und die <code>Apfel</code>-Klasse aus der letzten Übung:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/type-hierarchy-edible-apple.png" alt="type hierarchy edible apple" width="160">
+</div>
+</div>
+<div class="paragraph">
+<p>Jetzt sollte klar sein, weshalb in der letzten Übung die Zuweisung von <code>new Apfel(…)</code> zu einer Variable vom Typ <code>Essbar</code> erlaubt ist, aber die Zuweisung von einer Variable vom Typ <code>Essbar</code> zu einer Variable vom Typ <code>Apfel</code> nicht.
+Das entspricht auch der «Ist-ein»-Logik: Jeder Apfel <em>ist</em> essbar (sagen wir mal😜), aber nicht jedes essbare Ding <em>ist ein</em> Apfel; es könnte auch eine Birne, ein Brot, ein Birnenbrot (und damit ein Brot?) oder ein Sugus sein.</p>
+</div>
+<div class="paragraph">
+<p>Typ-Hierarchien müssen übrigens auch in Java nicht nur zweistufig sein (Interface ← Klasse): Ein Interface kann ein anderes Interface <em>erweitern</em> und wird damit zu dessen Subtyp.</p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Ein Interface erweitert ein anderes Interface mit dem Schlüsselwort <code>extends</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Digitalprodukt</span> <span class="kd">extends</span> <span class="nc">Produkt</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="nf">downloadLink</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>Digitalprodukt</code> umfasst damit alle Methoden von <code>Produkt</code> und zusätzlich die Methode <code>downloadLink</code>.
+Eine Klasse, die <code>Digitalprodukt</code> implementiert, muss deshalb die Methoden beider Interfaces bereitstellen und ist ein Subtyp von beiden.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_übung_erlaubte_zuweisungen">Übung: Erlaubte Zuweisungen</h3>
+<div class="paragraph">
+<p>Überprüfe Dein Verständnis von Typ-Hierarchien kurz.
+Gegeben sei folgende Typ-Hierarchie:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/produkte.png" alt="produkte" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Welche der folgenden Programmsegmente kompilieren?
+Nimm an, dass in sämtlichen Klassen ein Konstruktor ohne Parameter vorhanden ist.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Gutschein</span> <span class="n">g</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gutschein</span><span class="o">();</span>
+<span class="nc">Digitalprodukt</span> <span class="n">d</span> <span class="o">=</span> <span class="n">g</span><span class="o">;</span>
+<span class="nc">Produkt</span> <span class="n">p</span> <span class="o">=</span> <span class="n">d</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Produkt</span> <span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gutschein</span><span class="o">();</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Produkt</span> <span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">PhysischesProdukt</span><span class="o">();</span>
+<span class="nc">Digitalprodukt</span> <span class="n">d</span> <span class="o">=</span> <span class="n">p</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Produkt</span> <span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Medium</span><span class="o">();</span>
+<span class="nc">Digitalprodukt</span> <span class="n">d</span> <span class="o">=</span> <span class="n">p</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Produkt</span> <span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gutschein</span><span class="o">();</span>
+<span class="nc">Gutschein</span> <span class="n">g</span> <span class="o">=</span> <span class="n">p</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Produkt</span> <span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">PhysischesProdukt</span><span class="o">();</span>
+<span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gutschein</span><span class="o">();</span>
+<span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Medium</span><span class="o">();</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><strong>Kompiliert:</strong> Weil <code>Gutschein</code> das <code>Digitalprodukt</code>-Interface implementiert, gilt <code>Gutschein</code> als Subtyp von <code>Digitalprodukt</code>.
+Deshalb ist die Zuweisung von <code>g</code> zu <code>d</code> erlaubt.
+Und <code>Digitalprodukt</code> ist ein Subtyp von <code>Produkt</code>, deshalb ist die Zuweisung von <code>d</code> zu <code>p</code> erlaubt.
+Beide Zuweisungen gehen in der Typ-Hierarchie «von unten nach oben».</p>
+</li>
+<li>
+<p><strong>Kompiliert:</strong> <code>Gutschein</code> ist ein Subtyp von <code>Digitalprodukt</code> und <code>Digitalprodukt</code> ist ein Subtyp von <code>Produkt</code>.
+Damit gilt <code>Gutschein</code> auch als Subtyp von <code>Produkt</code>, womit die Zuweisung erlaubt ist.</p>
+</li>
+<li>
+<p><strong>Kompiliert nicht:</strong> Die Anweisung auf der zweiten Zeile ist nicht erlaubt.
+Die Variable <code>p</code> hat den Typ <code>Produkt</code> und <code>d</code> hat den Typ <code>Digitalprodukt</code>. <code>Produkt</code> ist kein Subtyp von <code>Digitalprodukt</code> (sondern umgekehrt).
+Es handelt sich um eine Zuweisung «von oben nach unten» in der Typ-Hierarchie, was nie erlaubt ist.</p>
+</li>
+<li>
+<p><strong>Kompiliert nicht:</strong> Die Anweisung auf der zweiten Zeile ist nicht erlaubt, aus dem gleichen Grund wie in der vorherigen Teilaufgabe.
+Hier ist das etwas verwirrend, weil in der Variable <code>p</code> ein <code>Medium</code> gespeichert wird, und <code>Medium</code> ist ein Subtyp von <code>Digitalprodukt</code>.
+Aber der Compiler prüft jede Zeile einzeln und sieht nur den deklarierten Typ der Variable <code>p</code>, und nicht, was sich darin befindet.</p>
+</li>
+<li>
+<p><strong>Kompiliert nicht:</strong> Die Anweisung auf der zweiten Zeile ist nicht erlaubt, wieder aus dem gleichen Grund wie vorher.
+Der Compiler «sieht» nur, dass ein Ausdruck vom Typ <code>Produkt</code> in eine Variable vom Typ <code>Gutschein</code> gespeichert werden soll, was nicht erlaubt ist.</p>
+</li>
+<li>
+<p><strong>Kompiliert.</strong> Eine Variable vom Typ <code>Produkt</code> kann im Laufe des Programms auf Objekte von verschiedenen Typen zeigen, solange es sich immer um Subtypen von <code>Produkt</code> handelt.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="polymorphism-dynamic-binding">3.7. Polymorphie &amp; dynamische Bindung</h3>
+<div class="paragraph">
+<p>Mit Deinem Verständnis von Typ-Hierarchien und der Zuweisungsregel wird hoffentlich auch das ominöse Konzept von Polymorphie klarer: Wenn eine Variable vom Typ X Objekte von verschiedenen Subtypen von X speichern kann, dann kann sich das Programmsegment mit dieser Variable unterschiedlich verhalten, je nachdem, welcher Typ von Objekt gerade darin gespeichert ist.</p>
+</div>
+<div class="paragraph">
+<p>Betrachte dazu folgendes einfache Beispiel:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">ParkingCard</span> <span class="n">card</span><span class="o">;</span>
+<span class="k">if</span> <span class="o">(</span><span class="cm">/* ... */</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">card</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">IndividualCard</span><span class="o">();</span>
+<span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+    <span class="n">card</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">FlatRateCard</span><span class="o">();</span>
+<span class="o">}</span>
+<span class="c1">// ...</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">card</span><span class="o">.</span><span class="na">cost</span><span class="o">());</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die unterste Zeile ruft die <code>cost</code>-Methode auf der <code>card</code>-Variable auf. <code>card</code> könnte ein <code>IndividualCard</code>-Objekt oder ein <code>FlatRateCard</code>-Objekt enthalten und abhängig davon wird eine andere Implementation von <code>cost</code> aufgerufen.
+Das ist Polymorphie in a nutshell.</p>
+</div>
+<div class="paragraph">
+<p>Und damit kannst Du gleich noch ein Geheimnis lüften, das Dich vielleicht schon beschäftigt hat: Weshalb heisst <code>static</code> eigentlich <code>static</code>?
+(Vielleicht hat Dich das bisher auch gar nicht beschäftigt, aber Du lüftest das Geheimnis jetzt trotzdem.😉)</p>
+</div>
+<div class="paragraph">
+<p>Betrachte dazu nochmals das Beispiel oben.
+Beim Aufruf von <code>card.cost()</code> kann man (im Allgemeinen) erst während der Ausführung wissen, welche Implementation von <code>cost</code> aufgerufen wird.
+Aus Sicht des Compilers bedeutet das, dass der Zielort des Methodenaufrufs nicht <em>statisch</em>, d. h. zur Compile-Zeit, bekannt ist und deshalb der Aufruf im Maschinencode nicht fest an dem Zielort «gebunden» werden kann.
+Stattdessen muss der Zielort <em>dynamisch</em>, d. h. zur Laufzeit, bestimmt werden.
+Das nennt man <em>dynamische Bindung</em>.</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/dynamic-binding.png" alt="dynamic binding" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn der Zielort eines Methodenaufrufs hingegen schon zur Compile-Zeit bekannt ist, dann spricht man von <em>statischer Bindung</em>.
+Das ist (unter anderem) der Fall, wenn eine Methode auf eine Klasse und <em>nicht auf ein Objekt aufgerufen</em> wird.
+Beispiele dafür sind Hilfsmethoden wie <code>Math.sin(…)</code> oder <code>Integer.parseInt(…)</code>.
+Bei diesen Methoden ist der Zielort schon zur Compile-Zeit bekannt; schliesslich gibt es nur eine Implementation, eben die in der entsprechenden Klasse.</p>
+</div>
+<div class="paragraph">
+<p>Methoden, die auf ein Objekt aufgerufen werden (auch wenn der Typ des Ausdrucks kein Interface ist), werden in Java grundsätzlich dynamisch gebunden.
+Dynamische Bindung ist also quasi der Normalfall, und deshalb musst Du das (eigentlich ziemlich technische) Wort <code>static</code> für Methoden verwenden, die auf eine Klasse aufgerufen werden.
+Bei Attributen wie <code>HOURLY_RATE</code> bedeutet <code>static</code> übrigens etwas leicht anderes: Das Attribut gehört zur Klasse statt zu einem einzelnen Objekt.
+Gemeinsam ist beiden Fällen, dass schon zur Compile-Zeit feststeht, worauf zugegriffen wird.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_collection_interfaces">4. Collection-Interfaces</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Zum Schluss lernst Du noch einige wichtige Interfaces kennen, welche mit den Collection-Klassen zusammenhängen, die Du in <a href="../w06-listen-sets-maps/lernprogramm.html">Woche 6</a> und <a href="../w08-collections-iteratoren/lernprogramm.html#linked-list">8</a> kennengelernt hast.
+Diese dienen einerseits als weitere Illustration der Konzepte, die Du heute gelernt hast; andererseits werden diese Interfaces so häufig verwendet, dass Du sie auch einfach kennen solltest.</p>
+</div>
+<div class="sect2">
+<h3 id="_list_set_map">4.1. <code>List</code>, <code>Set</code> &amp; <code>Map</code></h3>
+<div class="paragraph">
+<p>Du kennst bereits die Klassen <code>ArrayList</code> und <code>LinkedList</code>.
+Wenn Du die Dokumentation der <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html" target="_blank" rel="noopener">beiden</a> <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html" target="_blank" rel="noopener">Klassen</a> anschaust, wirst Du feststellen, dass sie viele gleiche Methoden haben, z. B. <code>add</code>, <code>get</code>, <code>remove</code>, <code>size</code>, etc.
+Das ist kein Zufall: Beide Klassen implementieren das gleiche Interface namens <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" target="_blank" rel="noopener">List</a></code>, welches diese Methoden vorgibt:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/list-doc.png" alt="list doc" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Das macht es möglich, Methoden oder Klassen zu programmieren, die sowohl mit <code>ArrayList</code>- als auch mit <code>LinkedList</code>-Objekten arbeiten können, bzw. die mit <em>beliebigen</em> «Listen» arbeiten können (solange diese das <code>List</code>-Interface implementieren).
+Die Java-Standardbibliothek stellt zum Beispiel die <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html" target="_blank" rel="noopener">Collections</a></code>-Klasse bereit, welche verschiedene statische Hilfsmethoden für Listen definiert.
+Ein paar Beispiele:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>sort(list)</code>: Sortiert die Liste.</p>
+</li>
+<li>
+<p><code>replaceAll(list, oldVal, newVal)</code>: Ersetzt alle Vorkommen von <code>oldVal</code> durch <code>newVal</code>.</p>
+</li>
+<li>
+<p><code>shuffle(list)</code>: Mischt die Elemente der Liste zufällig durcheinander.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>All diese Methoden definieren als Parameter den Typ <code>List</code>.
+Du kannst auch selbst solche Methoden programmieren, zum Beispiel:</p>
+</div>
+<div id="find-longest" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">static</span> <span class="nc">String</span> <span class="nf">findLongest</span><span class="o">(</span><span class="nc">List</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">list</span><span class="o">)</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">longest</span> <span class="o">=</span> <span class="s">""</span><span class="o">;</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">list</span><span class="o">.</span><span class="na">size</span><span class="o">();</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="nc">String</span> <span class="n">s</span> <span class="o">=</span> <span class="n">list</span><span class="o">.</span><span class="na">get</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">s</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&gt;</span> <span class="n">longest</span><span class="o">.</span><span class="na">length</span><span class="o">())</span> <span class="o">{</span>
+            <span class="n">longest</span> <span class="o">=</span> <span class="n">s</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">longest</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Diese Methode könntest Du folgendermassen aufrufen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">List</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">arrayList</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;();</span>
+<span class="n">arrayList</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="s">"Hallo"</span><span class="o">);</span>
+<span class="n">arrayList</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="s">"Welt"</span><span class="o">);</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">findLongest</span><span class="o">(</span><span class="n">arrayList</span><span class="o">));</span>
+
+<span class="nc">List</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">linkedList</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">LinkedList</span><span class="o">&lt;&gt;();</span>
+<span class="n">linkedList</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="s">"Java"</span><span class="o">);</span>
+<span class="n">linkedList</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="s">"Interfaces"</span><span class="o">);</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">findLongest</span><span class="o">(</span><span class="n">linkedList</span><span class="o">));</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In diesem Programmsegment siehst Du übrigens auch ein häufig verwendetes Muster in Java: Die Variablen haben den Interface-Typ <code>List</code>, nicht den konkreten Klassen-Typ <code>ArrayList</code> oder <code>LinkedList</code>.
+Für solche lokalen Variablen spielt das keine grosse Rolle, aber für Methodenparameter, Rückgabetypen und Attribute ist es eine gute Praxis, da es eben die Möglichkeit eröffnet, verschiedene <code>List</code>-Implementationen zu verwenden.</p>
+</div>
+<div class="paragraph">
+<p>Auch für Sets und Maps gibt es entsprechende Interfaces, welche treffenderweise <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" target="_blank" rel="noopener">Set</a></code> und <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" target="_blank" rel="noopener">Map</a></code> heissen.
+Die bereits bekannten Klassen <code>HashSet</code> und <code>HashMap</code> implementieren diese Interfaces und es gibt weitere Implementationen, z. B. <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeSet.html" target="_blank" rel="noopener">TreeSet</a></code> und <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener">TreeMap</a></code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_grenzen_von_interfaces">4.2. Grenzen von Interfaces</h3>
+<div class="paragraph">
+<p>Interfaces ermöglichen Arbeitsteilung und Polymorphie, aber sie können nicht alles festhalten, was zu einer Schnittstelle gehört.
+Zwei Beispiele dafür lernst Du in diesem Abschnitt kennen.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_übung_langsam_wegen_interface">Übung: Langsam wegen Interface?</h3>
+<div class="paragraph">
+<p>Betrachte nochmals die Methode <a href="#find-longest"><code>findLongest</code></a> von oben.
+Sie funktioniert sowohl mit <code>ArrayList</code>- als auch mit <code>LinkedList</code>-Objekten – aber funktioniert sie mit beiden auch gleich <em>gut</em>?</p>
+</div>
+<div class="paragraph">
+<p>Überlege Dir anhand dessen, was Du in <a href="../w08-collections-iteratoren/lernprogramm.html#linked-list">Woche 8</a> über verkettete Listen gelernt hast, wie sich die Laufzeit entwickelt, wenn die Liste z. B. 100'000 Elemente enthält.
+Wie könntest Du die Methode so umschreiben, dass sie für alle <code>List</code>-Implementationen effizient ist?</p>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Bei einer <code>ArrayList</code> ist <code>get(i)</code> schnell, da direkt auf das i-te Element des internen Arrays zugegriffen wird.
+Bei einer <code>LinkedList</code> muss <code>get(i)</code> hingegen jedes Mal die Knoten vom Anfang der Liste bis zur Position i durchlaufen.
+Da <code>findLongest</code> das für jedes i tut, wächst die Laufzeit quadratisch mit der Länge der Liste.</p>
+</div>
+<div class="paragraph">
+<p>Das Problem: <code>findLongest</code> kennt nur das Interface <code>List</code>, nicht die konkrete Klasse.
+Der Programmcode kann deshalb nicht auf die Stärken einer bestimmten Implementation ausgerichtet werden – was für eine <code>ArrayList</code> gut ist, kann für eine <code>LinkedList</code> schlecht sein.
+Die <code>List</code>-Dokumentation weist übrigens genau darauf hin: Indexbasierte Zugriffe können bei manchen Implementationen Zeit proportional zum Index benötigen, und wenn die Implementation nicht bekannt ist, ist Iterieren dem Indexieren vorzuziehen.</p>
+</div>
+<div class="paragraph">
+<p>Abhilfe schafft ein Iterator, den jede <code>List</code>-Implementation passend zu ihrer internen Struktur bereitstellt.
+Am einfachsten geht das mit der for-each-Schleife, die intern einen Iterator verwendet:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">static</span> <span class="nc">String</span> <span class="nf">findLongest</span><span class="o">(</span><span class="nc">List</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">list</span><span class="o">)</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="n">longest</span> <span class="o">=</span> <span class="s">""</span><span class="o">;</span>
+    <span class="k">for</span> <span class="o">(</span><span class="nc">String</span> <span class="n">s</span> <span class="o">:</span> <span class="n">list</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">s</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&gt;</span> <span class="n">longest</span><span class="o">.</span><span class="na">length</span><span class="o">())</span> <span class="o">{</span>
+            <span class="n">longest</span> <span class="o">=</span> <span class="n">s</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">longest</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Damit ist die Laufzeit für alle <code>List</code>-Implementationen linear.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_übung_crash_trotz_interface">Übung: Crash trotz Interface</h3>
+<div class="paragraph">
+<p>Interessanterweise gibt es auch Implementationen von <code>List</code>, <code>Set</code> und <code>Map</code> von unbekannten Klassen.
+Zum Beispiel kannst Du mit der (statischen!) Hilfsmethode <code>List.of(…)</code> einfach eine Liste mit einigen vorgegebenen Elementen erzeugen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">List</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">colors</span> <span class="o">=</span> <span class="nc">List</span><span class="o">.</span><span class="na">of</span><span class="o">(</span><span class="s">"Red"</span><span class="o">,</span> <span class="s">"Green"</span><span class="o">,</span> <span class="s">"Blue"</span><span class="o">);</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">colors</span><span class="o">.</span><span class="na">size</span><span class="o">());</span> <span class="c1">// 3</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Von welcher Klasse das <code>colors</code>-Objekt ist, weiss man (ohne weiteres) nicht, da der Rückgabetyp von <code>List.of(…)</code> einfach <code>List</code> ist.
+Analoges gilt für Sets und Maps mit den entsprechenden <code>Set.of(…)</code>- und <code>Map.of(…)</code>-Methoden.</p>
+</div>
+<div class="paragraph">
+<p>Das gleiche Prinzip kennst Du bereits von den Iteratoren aus <a href="../w08-collections-iteratoren/lernprogramm.html">Woche 8</a>: Der Aufruf <code>list.iterator()</code> liefert ein Objekt vom Interface-Typ <code>Iterator</code>, aber von welcher Klasse dieses Objekt ist, bleibt verborgen.
+Jede Collection-Klasse stellt ihre eigene <code>Iterator</code>-Implementation bereit, passend zu ihrer internen Struktur – als Client brauchst Du nur das Interface zu kennen.</p>
+</div>
+<div class="paragraph">
+<p>Noch interessanter ist allerdings, was passiert, wenn Du folgendes Programmsegment ausführst:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">List</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">colors</span> <span class="o">=</span> <span class="nc">List</span><span class="o">.</span><span class="na">of</span><span class="o">(</span><span class="s">"Red"</span><span class="o">,</span> <span class="s">"Green"</span><span class="o">,</span> <span class="s">"Blue"</span><span class="o">);</span>
+<span class="n">colors</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="s">"Yellow"</span><span class="o">);</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">colors</span><span class="o">.</span><span class="na">size</span><span class="o">());</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Probiere es aus!</p>
+</div>
+<div class="paragraph">
+<p>Was ist passiert, und wo liegt der Fehler?
+Auf der Seite der <code>List</code>-Implementierung oder auf der Seite vom Client-Code, der die Liste verwendet?
+Oder beim Interface selbst?</p>
+</div>
+<div class="paragraph">
+<p>Versuche anhand der <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" target="_blank" rel="noopener">List</a></code>-Dokumentation Antworten auf diese Fragen zu finden und (wenn verfügbar) bespreche Deine Antworten mit Deinen Mitstudierenden.</p>
+</div>
+<details class="open-in-pdf">
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Das Programm crasht beim Aufruf von <code>add</code> mit einer <code>UnsupportedOperationException</code>.🤯</p>
+</div>
+<div class="paragraph">
+<p>Die Listen, die mit <code>List.of(…)</code> erzeugt werden, sind (bewusst) <a href="../w04-objekte-verbinden-kapseln/lernprogramm.html#immutable-objects"><em>unveränderlich</em></a>.
+Das bedeutet, dass Operationen, welche die Liste verändern würden (wie z. B. <code>add</code>, <code>remove</code>, etc.) nicht «unterstützt» werden.
+Weil diese Methoden aber im <code>List</code>-Interface definiert sind, muss die konkrete <code>List</code>-Implementierung eine Version dieser Methoden bereitstellen und tut dies, indem sie jeweils eine <code>UnsupportedOperationException</code> wirft.</p>
+</div>
+<div class="paragraph">
+<p>Man könnte also sagen, dass der Fehler auf der Seite der <code>List</code>-Implementierung liegt, da sie nicht alle Operationen des <code>List</code>-Interfaces unterstützt.
+Dagegen spricht allerdings die <code>List</code>-Dokumentation: Dort sind <code>add</code>, <code>remove</code> und die anderen verändernden Methoden als <em>optional operation</em> gekennzeichnet, mit dem Hinweis, dass eine <code>UnsupportedOperationException</code> geworfen wird, wenn die Liste die Operation nicht unterstützt.
+Die Implementierung hält sich also an die Schnittstelle.</p>
+</div>
+<div class="paragraph">
+<p>Somit liegt der Fehler eher auf der Seite vom Client-Code, da dieser eine Operation auf der Liste ausführt, die gemäss Dokumentation von <code>List.of</code> nicht unterstützt ist.
+Man könnte aber auch sagen, dass es ein Fehler ist, überhaupt das <code>List</code>-Interface für diese unveränderlichen Listen zu verwenden, und dass man stattdessen ein separates Interface für unveränderliche Listen hätte definieren sollen.</p>
+</div>
+<div class="paragraph">
+<p>So oder so demonstriert das Beispiel, dass Interfaces, bzw. das Java-Typsystem als Teil vom Compiler, alleine nicht garantieren können, dass die zwei Komponenten auf den zwei Seiten einer Schnittstelle «zusammenpassen».
+Der Compiler hat hier keinen Fehler gemeldet und doch ist das Programm abgestürzt.</p>
+</div>
+<div class="paragraph">
+<p>(Dieses spezifische Problem liesse sich zwar auch durch ein präziseres Interface ohne <code>add</code>, <code>remove</code> etc. lösen.
+Aber auch dann gibt es die Möglichkeit, dass eine Partei die Schnittstelle (im konzeptionellen Sinn) verletzt oder die Schnittstelle unvollständig definiert ist.)</p>
+</div>
+<div class="paragraph">
+<p>Das Typsystem kann also einen Teil dazu beitragen, dass Arbeitsteilung funktioniert, aber zu einer präzisen Schnittstellen-Definition gehören auch Verhaltensbeschreibungen, welche z. B. mittels Pre- und Postconditions oder in sonstiger Form dokumentiert (und gelesen!) werden müssen.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

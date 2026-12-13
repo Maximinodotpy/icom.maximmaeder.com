@@ -1,0 +1,28 @@
+Woche 10: Polymorphie & Interfaces
+In dieser Woche steigst Du in den dritten und letzten Bogen des Moduls ein: gemeinsam
+Lösungen programmieren. Du lernst die Bedeutung von Schnittstellen für die Arbeitsteilung
+beim Programmieren und wie Du solche in Java (und anderen Programmiersprachen ) am
+besten umsetzt. Dabei erfährst Du auch die Bedeutung von Polymorphie, ein zentrales
+Konzept der objektorientierten Programmierung.
+
+Lernziele
+Nachdem Du das Lernprogramm, die Basisaufgaben und die Vertiefungsaufgaben dieser
+Woche bearbeitet hast, solltest Du …​
+     …​verstehen, wie Schnittstellen im Allgemeinen die Arbeitsteilung bei der Software-
+     Entwicklung unterstützen und in welchen Situationen Arbeitsteilung auftritt.
+     …​das Prinzip von Duck-Typing einiger Programmiersprachen wie Python verstehen und
+     die Unterschiede zu statischen Typsystemen wie bei Java erläutern können.
+     …​Interfaces als Sprachkonstrukte verstehen und zur Umsetzung von Arbeitsteilung,
+     Polymorphismus und Erweiterungsszenarien nutzen.
+     …​die wichtigsten Interfaces des Java Collection Frameworks kennen und Dich bei
+     Bedarf in der Dokumentation über die dazugehörigen Pre- und Postconditions
+     informieren.
+
+Plan für den Gruppenanlass
+  1. Quiz zum Inhalt des Lernprogramms und Restklärungen
+  2. Individuelles Arbeiten an Basisaufgaben und Vertiefungsaufgaben
+  3. Diskussion von Lösungsansätzen zur Vertiefungsaufgabe "Swiss Map"
+
+Zusätzliches Material
+Java-Projekt Polymorphism and Interfaces auf GitLab
+

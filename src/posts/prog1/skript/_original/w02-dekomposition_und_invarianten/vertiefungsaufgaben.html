@@ -1,0 +1,1237 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Vertiefungsaufgaben: Grundlegende Sortierverfahren - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Vertiefungsaufgaben: Grundlegende Sortierverfahren">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w02-dekomposition_und_invarianten/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w02-dekomposition_und_invarianten/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/" class="active">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/vertiefungsaufgaben.html" class="active">
+                                                
+                                                    Vertiefungsaufgaben: Grundlegende Sortierverfahren
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/challengeaufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Vertiefungsaufgaben: Grundlegende Sortierverfahren">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w02-dekomposition_und_invarianten/vertiefungsaufgaben.html" itemprop="url">Vertiefungsaufgaben: Grundlegende Sortierverfahren
+</a>
+          </h1>
+          
+    <a href="vertiefungsaufgaben.pdf"
+       class="pdf-download" download="Vertiefungsaufgaben - Grundlegende Sortierverfahren.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#dutch_national_flag">1. Puzzle – Dutch National Flag</a><ul><li><a href="#_ablauf_des_puzzles">1.1. Ablauf des Puzzles</a></li><li><a href="#_die_aufgabe_von_edsger_w_dijkstra_19302002">1.2. Die Aufgabe (von Edsger W. Dijkstra, 1930–2002)</a></li></ul></li><li><a href="#basic-sort-algorithms">2. Zwei grundlegende Sortierverfahren</a><ul><li><a href="#_eine_typische_invariante">2.1. Eine typische Invariante</a></li><li><a href="#konzept_zum_programm">2.2. Vom Konzept zum Programm</a></li><li><a href="#sort-demo">2.3. Programmieren im SortDemo</a></li><li><a href="#_stabilität_von_sortierverfahren">2.4. Stabilität von Sortierverfahren</a></li><li><a href="#_weitere_aufgaben">2.5. Weitere Aufgaben</a></li></ul></li><li><a href="#merge-methode">3. Zwei geordnete Sequenzen zu einer zusammenführen: merge</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Im <a href="lernprogramm.html">Lernprogramm</a>, bzw. im Unterricht am Montag hast Du die Grundlagen des Denkens in Dekomposition und mit Schleifen-Invarianten kennengelernt (oder aufgefrischt) und diese vielleicht in den <a href="basisaufgaben.html">Basisaufgaben</a> bereits etwas geübt.
+Anhand der folgenden Aufgaben lernst Du nun, wie Du Schleifen-Invarianten auf Sortieraufgaben anwenden kannst.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Folgende Aufgaben bearbeiten wir in der Übungsgruppe gemeinsam.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dutch_national_flag">1. Puzzle – Dutch National Flag</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><em>In diesem Puzzle erarbeitest Du ein Programm anhand einer Schleifen-Invarianten, mit dem Ziel, das Denken mit Invarianten zu üben und zu beobachten, wie eine Invariante dazu hilft, dass unabhängig voneinander entwickelte Lösungsteile zusammenpassen.</em></p>
+</div>
+<div class="sect2">
+<h3 id="_ablauf_des_puzzles">1.1. Ablauf des Puzzles</h3>
+<div class="paragraph">
+<p>Bildet 3 Gruppen A, B, C (Expertise-Gruppen) zu je einem Thema.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Durchlesen der Unterlagen (einzeln, 5 Min)</strong></p>
+<div class="paragraph">
+<p>Lies die Informationen für Deine Gruppe durch und versuche, das Wesentliche des jeweiligen Teils zu erfassen.</p>
+</div>
+</li>
+<li>
+<p><strong>Expertenrunde (15 Min)</strong></p>
+<div class="paragraph">
+<p>Setze Dich mit Anderen aus der gleichen Gruppe (A, B oder C) zusammen.</p>
+</div>
+<div class="paragraph">
+<p>Besprecht Euren Programmteil und klärt offene Punkte.
+Löst die gestellten Aufgaben und überlegt, wie Ihr diese Aufgabe und deren Lösung anderen Personen erklären könnt.</p>
+</div>
+</li>
+<li>
+<p><strong>Unterrichtsrunde (10 Min)</strong></p>
+<div class="paragraph">
+<p>Stellt Euch gegenseitig in 3er‑Gruppen (mindestens je eine Person aus den Gruppen A, B, C) die Erkenntnisse und Ergebnisse der Expertenrunden vor.
+Erarbeitet dann gemeinsam folgende Ergebnisse:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Schreibt das vollständige Programm „Dutch National Flag“ zur Lösung der unten stehenden Aufgabe auf.</p>
+</li>
+<li>
+<p>Überzeugt Euch von seiner Korrektheit.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_die_aufgabe_von_edsger_w_dijkstra_19302002">1.2. Die Aufgabe (von Edsger W. Dijkstra, 1930–2002)</h3>
+<div class="paragraph">
+<p>Du erhältst eine Folge von roten, weissen und blauen Kugeln in beliebiger Reihenfolge, wie z.B. in <a href="#dutch_national_flag_start">Abbildung 1</a>.</p>
+</div>
+<div id="dutch_national_flag_start" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/dutch_national_flag_start.png" alt="dutch national flag start">
+</div>
+<div class="title">Abbildung 1. <strong>Eine mögliche Ausgangslage für das Problem der niederländischen Nationalflagge</strong></div>
+</div>
+<div class="paragraph">
+<p>Schreibe ein Programm, das die Folge von Kugeln durch eine Reihe von <em>Vertauschungen jeweils zweier solcher Kugeln</em> so umordnet, dass die Reihenfolge der Kugeln der (um 90° gedrehten) Nationalflagge der Niederlande entspricht.
+Das heisst, alle roten Kugeln sollen links, alle blauen Kugeln rechts und alle weissen Kugeln zwischen diesen beiden Bereichen liegen.</p>
+</div>
+<div id="dutch_national_flag_goal" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/dutch_national_flag_goal.png" alt="dutch national flag goal">
+</div>
+<div class="title">Abbildung 2. <strong>Ziel für das Problem der niederländischen Nationalflagge</strong></div>
+</div>
+<div class="paragraph">
+<p>Die jeweilige Anzahl Kugeln pro Farbe ist nicht festgelegt.
+Es braucht auch nicht gleich viele rote, weisse und blaue Kugeln zu geben.
+(Dass es im Beispiel gleich viele rote wie blaue Kugeln gibt, ist also Zufall!)</p>
+</div>
+<div class="paragraph">
+<p><a href="resources/puzzle_dutch_national_flag_part_a.pdf" target="_blank" rel="noopener">Aufgabe für Gruppe A</a><br>
+<a href="resources/puzzle_dutch_national_flag_part_b.pdf" target="_blank" rel="noopener">Aufgabe für Gruppe B</a><br>
+<a href="resources/puzzle_dutch_national_flag_part_c.pdf" target="_blank" rel="noopener">Aufgabe für Gruppe C</a></p>
+</div>
+<div class="paragraph">
+<p><strong>Was lässt sich aus der Aufgabe mit der Dutch National Flag lernen?</strong></p>
+</div>
+<div class="paragraph">
+<p>Die Aufteilung auf Puzzle-Teile zeigt einen wichtigen Vorteil, den Du hast, wenn Du über ein Programm mit einer <em>Invarianten</em> nachdenkst. Die Aufgabe benutzt drei Puzzle-Teile, um die Arbeitszeit einigermassen gleichmässig verteilen zu können. Tatsächlich erlaubt die in der Aufgabe angegebene Invariante Dir <em>Dekomposition</em> der Gesamtaufgabe in insgesamt <em>fünf unabhängig lösbare</em> Teilaufgaben:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Finde korrekte Startwerte (Initialisierung) der verwendeten Indexvariablen.</p>
+</li>
+<li>
+<p>Finde das korrekte Kriterium dafür, wann das Programm aufhören kann zu arbeiten (Schleifenkriterium).</p>
+</li>
+<li>
+<p>Finde einfache Schritte, die das vom Programm implizit erzeugte Wissen vergrössern, wenn sich an der Position <code>w</code></p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>ein <em>weisses</em> Element befindet.</p>
+</li>
+<li>
+<p>ein <em>rotes</em> Element befindet</p>
+</li>
+<li>
+<p>ein <em>blaues</em> Element befindet.</p>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Die konkret ausformulierte Invariante dient Dir dabei als Richtschnur, um alle Details so zu wählen, dass die Teillösungen zusammen passen und as Puzzle ein insgesamt stimmiges Bild ergibt.</p>
+</div>
+<div class="paragraph">
+<p>Die verwendete Invariante ist nicht die einzig mögliche. Wie auch bei der binären Suche, kannst Du für jede der verwendeten Indexvariablen <code>r</code>, <code>w</code> und <code>b</code> alternativ auch den jeweils um eins kleineren Wert verwenden. Die Aussage, die der Wert der Indexvariablen über die Elemente im Array macht, ändert sich dabei und deswegen ändern sich auch die Programmstücke, in denen die Indexvariable eine Rolle spielt. Solange Du aber für alle fünf Teilaufgaben dieselbe Invariante verwendest, erhältst Du immer eine stimmige Lösung.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p><strong>Allgemein</strong> kannst Du bei Aufgaben mit Wiederholungsanweisungen (Schleife) so vorgehen, wenn Du eine Invariante formulieren oder zeichnen kannst:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Programmiere den Programmblock im Kern, der Schleife, der den Zustand insgesamt der Lösung näher bringt so, dass danach die Aussage aus der Invariante wieder wahr ist.</p>
+</li>
+<li>
+<p>Überlege, welche Voraussetzungen <em>vor</em> dem Start der Schleife geschaffen werden müssen. Typischerweise ergibt das die Initialisierung von Variablen.</p>
+</li>
+<li>
+<p>Überlege, wie lange die Wiederholungen ausgeführt werden müssen, bis das Gesamtziel der Aufgabe erreicht ist. Das ergibt dann das Schleifenkriterium.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Abschliessend kannst Du Dir noch überlegen, ob Du für die endgültige Formulierung Deines Programms je nach diesem Kriterium lieber eine <code>while</code> oder eine <code>for</code>-Anweisung verwenden willst-</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="basic-sort-algorithms">2. Zwei grundlegende Sortierverfahren</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Neben den Such-Algorithmen sind Algorithmen zum Sortieren eine wichtige Algorithmen-Gruppe.
+Es gibt hier viele verschiedene Lösungsansätze mit unterschiedlichen Eigenschaften, wie Speicherbedarf, Zeitaufwand oder Eignung für speziell strukturierte Daten.</p>
+</div>
+<div class="paragraph">
+<p>Sortieralgorithmen ordnen Elemente in einer sequenziellen Struktur (z.B. Array) gemäss einer Ordnungsrelation (z.B. &le;
+) so an, dass die Anordnung in der Struktur mit der Ordnungsrelation zwischen den Elementen übereinstimmt.</p>
+</div>
+<div class="paragraph">
+<p>Hat man die Elemente einmal geordnet, können andere Algorithmen davon Gebrauch machen, im Wesentlichen, indem sie das Wissen über diese Ordnung nutzen, um ihre Ziele schneller zu erreichen.
+Ein Beispiel dafür ist die <em>binäre Suche</em>.
+Es kann sich lohnen, wenn in den gleichen Daten sehr oft gesucht werden muss, diese zunächst zu sortieren, um dann mit binärer Suche sehr viel schneller suchen zu können.</p>
+</div>
+<div class="paragraph">
+<p>Sortierte Listen werden auch für Benutzer benötigt – angefangen bei Auswahllisten, über die Anzeige von Dateilisten im Datei-Browser bis zu in Tabellen abgelegten Daten, die man nach selbst definierten Kriterien umordnen möchte.</p>
+</div>
+<div class="paragraph">
+<p>Alle diese Aufgaben lassen sich mit Sortieralgorithmen lösen.</p>
+</div>
+<div class="sect2">
+<h3 id="_eine_typische_invariante">2.1. Eine typische Invariante</h3>
+<div class="paragraph">
+<p><em>Du hast im Lernprogramm das Konzept von Schleifen-Invarianten kennengelernt.
+Jetzt sollst Du dieses Konzept zur Konstruktion zweier Sortieralgorithmen nutzen.</em></p>
+</div>
+<div class="paragraph">
+<p>Zur Erinnerung zeigt <a href="#intermediate_steps_in_loop">Abbildung 3</a> noch einmal die schematischen Zeichnungen einer Invariante, welche <em>Zwischensituationen</em> bei der Bearbeitung von Werten eines Arrays charakterisiert.</p>
+</div>
+<div id="intermediate_steps_in_loop" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/intermediate_steps_in_loop.png" alt="intermediate steps in loop" width="50%">
+</div>
+<div class="title">Abbildung 3. <strong>Schematische allgemeine Darstellung eines Programms mit Invariante</strong></div>
+</div>
+<div class="paragraph">
+<p>Lässt sich eine derartige Invariante für die Aufgabe des Sortierens und daraus ein Programm finden?</p>
+</div>
+<div class="paragraph">
+<p>Bildet Gruppen und legt je ca. 20 Zahlenkarten in einer Reihe verdeckt auf einem Tisch aus.</p>
+</div>
+<div class="paragraph">
+<p>Wie lassen sich diese Karten in eine aufsteigende Ordnung bringen?
+Wie würdet Ihr das als Menschen machen?</p>
+</div>
+<div class="paragraph">
+<p>Eine wichtige Gruppe von Sortieralgorithmen sind sogenannte <em>in-place</em> (oder auch <em>in situ</em>) Algorithmen.
+Sie benötigen keinen zusätzlichen Speicherplatz in Abhängigkeit der Anzahl zu sortierender Daten.
+(Ein paar Variablen brauchen sie natürlich schon.) Dann hat ein Computer (bzw. hast Du beim Programmieren) für eine solche Aufgabe nur zwei Operationen zur Verfügung:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>zwei beliebige Elemente vergleichen</p>
+</li>
+<li>
+<p>zwei beliebige Elemente miteinander vertauschen</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Könnt Ihr die Kartenreihe sortieren, indem Ihr immer nur zwei Karten anschaut und ggf. miteinander vergleicht?</p>
+</div>
+<div class="paragraph">
+<p>Wie geht Ihr vor?</p>
+</div>
+<div class="paragraph">
+<p>Wie lassen sich wiederkehrende Zwischenzustände (<em>Invariante</em>!) beschreiben?</p>
+</div>
+<div class="paragraph">
+<p>Wie kommt man von einem zum nächsten Zwischenzustand?
+Welche Ideen habt Ihr dafür?
+Es gibt hier (mindestens) zwei verschiedene Lösungsansätze, die sich zu verfolgen lohnen.</p>
+</div>
+<div class="paragraph">
+<p><em>Anmerkung</em>: Ein Sortierprogramm muss mehr Arbeit leisten als eine sequenzielle Suche, die Berechnung einer Summe oder des maximalen Wertes.
+Deswegen ist auch der Schritt von einem Zwischenzustand zum nächsten etwas aufwändiger als nur ein paar einzelne Zuweisungen.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Ihr denkt, dass Ihr einen Weg gefunden habt, erklärt ihn uns Dozierenden.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="konzept_zum_programm">2.2. Vom Konzept zum Programm</h3>
+<div class="paragraph">
+<p>Wenn Ihr den Lösungsansatz geklärt habt, könnt Ihr an einem konkreten Programm arbeiten.
+Geht dazu so vor:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Programmiert als Erstes was es braucht, um von einem Zwischenzustand zum nächsten zu kommen.
+Voraussetzung ist, dass die von Euch angenommene Invariante für den Wert von <code>i</code> erfüllt ist (s. mittlere Zeichnung in <a href="#intermediate_steps_in_loop">Abbildung 3</a>).</p>
+<div class="paragraph">
+<p>Programmiert, was es braucht, damit anschliessend der Wert von <code>i</code> um 1 erhöht werden kann und die Invariante wieder gilt.</p>
+</div>
+<div class="paragraph">
+<p>Macht dafür nützliche Zeichnungen.
+Gibt es auch hier wieder eine separate Invariante, die Euch weiterhilft?</p>
+</div>
+</li>
+<li>
+<p>Überlegt, was der grösste Wert von <code>i</code> ist, für den Ihr wisst, dass die Invariante bereits gilt, ohne dass dafür ein einziges Element bekannt sein muss.
+Damit kann <code>i</code> initialisiert werden.</p>
+</li>
+<li>
+<p>Überlegt, was der kleinste Wert von <code>i</code> ist, bei dem aus Eurer Invarianten unmittelbar folgt, dass alle Werte aufsteigend geordnet sind?</p>
+<div class="paragraph">
+<p>Programmiert eine Schleife, die das Programmstück aus 1. solange wiederholt, bis <code>i</code> diesen Wert hat.
+Wählt sinnvoll zwischen <code>for</code>- und <code>while</code>-Anweisung.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sort-demo">2.3. Programmieren im SortDemo</h3>
+<div class="paragraph">
+<p>Wir haben ein Programmierprojekt <em>Sort Demo</em> vorbereitet, mit dem sich Sortieralgorithmen ausführen und visuell darstellen lassen.
+Programmiere die Lösung Deiner Gruppe in diesem Programm und probiere sie aus.</p>
+</div>
+<div class="paragraph">
+<p>Einen Link, um das Projekt zu beziehen, findest Du auf der <a href="index.html" target="_blank" rel="noopener">Index-Seite</a>.</p>
+</div>
+<div class="paragraph">
+<p>Programmiere Deine Lösung in eine der vorbereiteten Klassen <code>ch.fhnw.prog1.sortalgs.InsertionSort</code> bzw. <code>ch.fhnw.prog1.sortalgs.SelectionSort</code>.
+(Welcher Name passt besser für Deine Lösung?)</p>
+</div>
+<div class="paragraph">
+<p><em>SortDemo</em> gibt keinen Zugriff auf konkrete Elemente, sondern stellt drei Operationen zur Verfügung:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>int data.size()</code>: Gibt die Anzahl der zu sortierenden Elemente an.
+Gültige Indexwerte sind 0 bis <code>data.size() - 1</code>.</p>
+</li>
+<li>
+<p><code>boolean data.less(int i, int j)</code>: Gibt an, ob das Element mit Index <code>i</code> (echt) <em>kleiner</em> als das Element mit Index <code>j</code> ist.</p>
+<div class="paragraph">
+<p><code>!data.less(j, i)</code>: ist übrigens gerade dann wahr, wenn das Element mit Index <code>i</code> <em>kleiner oder gleich</em> dem Element mit Index <code>j</code> ist.</p>
+</div>
+</li>
+<li>
+<p><code>void data.swap(int i, int j)</code>: Vertauscht die beiden Elemente mit Index <code>i</code> und <code>j</code> miteinander.</p>
+<div class="paragraph">
+<p><code>data.swap(i, i)</code> hat keine Wirkung.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Zum Ausprobieren, starte die Klasse <code>Application</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_stabilität_von_sortierverfahren">2.4. Stabilität von Sortierverfahren</h3>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Man nennt ein Sortierprogramm stabil, wenn die Reihenfolge von Elementen, die gemäss der Ordnungsrelation als gleich gelten, nicht verändert wird.
+Soll z.B. nacheinander nach verschiedenen Kriterien sortiert werden, ist Stabilität wichtig.</p>
+</div>
+<div id="stability_in_sorting" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/stability_in_sorting.png" alt="stability in sorting" width="80%">
+</div>
+<div class="title">Abbildung 4. <strong>Stabilität einer Sortierung</strong></div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Stabilität ist an sich eine Eigenschaft der Implementierung.
+Allerdings lassen sich nicht alle Algorithmen stabil implementieren.</p>
+</div>
+<div class="paragraph">
+<p>Hast Du Deinen Sortieralgorithmus stabil implementiert?
+Was müsstest Du sonst noch dafür tun?</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_weitere_aufgaben">2.5. Weitere Aufgaben</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Wenn Du <em>Insertion-Sort</em> oder <em>Selection-Sort</em> programmiert hast: Tue das mit dem jeweils anderen Verfahren.
+Tausche Dich mit anderen Studierenden aus, um Dir deren Lösungsansatz erklären zu lassen.
+Gehe dann wieder vor, wie in <a href="#konzept_zum_programm">2.2</a>.</p>
+</li>
+<li>
+<p>Programmiere Deine Sortieralgorithmen so, dass sie die Ordnung in der anderen Richtung aufbauen als bisher.
+Das Ergebnis soll immer noch eine aufsteigend geordnete Folge sein, aber wenn sie bisher von vorne nach hinten aufgebaut wurde, soll sie nun von hinten nach vorne entstehen, oder umgekehrt.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="merge-methode">3. Zwei geordnete Sequenzen zu einer zusammenführen: merge</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Die Aufgabe der <a href="#dutch_national_flag">Dutch National Flag</a> lässt sich als spezialisierte Sortieraufgabe ansehen.
+Die Grundmenge ist auf drei gegebene Werte eingeschränkt, was eine einfachere Lösung ermöglicht als im allgemeinen Fall.</p>
+</div>
+<div class="paragraph">
+<p>Nun sollst Du eine weitere Standard-Aufgabe lösen, bei der zwar die Grundmenge der Werte unbekannt ist, aber eine andere Einschränkung gegenüber der Allgemeinheit gilt: Statt einer völlig ungeordneten Sequenz startest Du mit zwei jeweils in sich geordneten Sequenzen.
+Genauer: Zwei hintereinander liegende Abschnitte eines Arrays sind jeweils für sich bereits geordnet (s. <a href="#merge-start">Abbildung 5</a>)</p>
+</div>
+<div id="merge-start" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/merge_start.png" alt="merge start">
+</div>
+<div class="title">Abbildung 5. <strong>Aufruf-Situation der Methode <code>merge</code>: Die "gelben Elemente" und die "grünen Elemente" sind jeweils aufsteigend geordnet.</strong></div>
+</div>
+<div class="paragraph">
+<p>Die aus dieser Aufgabe resultierende Methode <code>merge</code> ist ein Baustein unter anderem für den schnellen Algorithmus <em>Mergesort</em>.
+Eine Implementierungsvariante kannst Du in der <a href="challengeaufgaben.html#bottom-up-mergesort">Challenge-Aufgabe <em>Bottom-up-Mergesort</em></a> entwickeln.</p>
+</div>
+<div class="paragraph">
+<p>Die in <a href="#merge-start">Abbildung 5</a> gezeigte Situation lässt sich mit vier Parametern beschreiben:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Das Array mit den zu sortierenden Werten selbst (<code>a</code>),</p>
+</li>
+<li>
+<p>den Index, bei dem die erste Sequenz startet (<code>beg</code>),</p>
+</li>
+<li>
+<p>den Index, bei dem die erste Sequenz endet und die zweite beginnt (<code>m</code>),</p>
+</li>
+<li>
+<p>den Index, bei dem die zweite Sequenz endet (<code>end</code>).</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><code>beg</code> und <code>m</code> als Anfangsmarkierungen bezeichnen jeweils das erste Element einer dieser Sequenzen, <code>m</code> und <code>end</code> als Endmarkierungen betrachtet, bezeichnen jeweils das erste Element <em>hinter</em> dem entsprechenden Abschnitt.</p>
+</div>
+<div class="paragraph">
+<p>Implizit vorausgesetzt ist, dass die <em>gelben</em> und die <em>grünen</em> Elemente für sich jeweils aufsteigend geordnet sind.
+Damit ist auch klar, dass das erste Element der zusammengefügten Sequenz das kleinere von <code>a[beg]</code> und <code>a[m]</code> sein muss.</p>
+</div>
+<div class="paragraph">
+<p>Gilt <code>a[m] &lt; a[beg]</code>, muss <code>a[m]</code> an die Position <code>beg</code>.
+Wenn Du <code>a[m]</code> einfach mit <code>a[beg]</code> vertauschst, ist jedoch nicht mehr sicher, dass die Elemente mit Index <code>m</code> bis <code>end</code> weiterhin aufsteigend geordnet sind.
+Das würde die naheliegende Invariante stören.
+Du müsstest also stattdessen alle <em>gelben Elemente</em> um eine Position nach rechts schieben.</p>
+</div>
+<div class="paragraph">
+<p>Um das zu vermeiden, verwendet man ein zweites Array als Hilfsspeicher und implementiert <code>merge</code> in zwei Schritten:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Kopiere die Elemente aus dem Array <code>a</code> einzeln so in ein separates Array <code>b</code>, dass sie dort alle aufsteigend geordnet sind.</p>
+</li>
+<li>
+<p>Kopiere den Inhalt des Arrays <code>b</code> als unveränderten Block zurück in das Array <code>a</code> ab Position <code>beg</code>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><a href="#merge_invariant">Abbildung 6</a> illustriert beispielhaft die Invariante für den ersten Schritt mit Indexvariablen <code>i</code>, <code>j</code> und <code>k</code>.</p>
+</div>
+<div id="merge_invariant" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/merge_invariant.png" alt="merge invariant">
+</div>
+<div class="title">Abbildung 6. <strong>Invariante für <code>merge</code></strong></div>
+</div>
+<div class="paragraph">
+<p>Überlege, wie Du <code>i</code>, <code>j</code> und <code>k</code> am Anfang initialisieren musst.</p>
+</div>
+<div class="paragraph">
+<p>Programmiere die Operation, die es braucht um <code>i</code> eine Position nach recht zu verschieben so, dass im Array <code>b</code> eine korrekt aufwärts geordnete Folge entsteht.</p>
+</div>
+<div class="paragraph">
+<p>Die Herausforderung ist zu überlegen, wie lange eine Schleife dieses Programmstück wiederholen soll bzw. darf: Der Inhalt Deiner Schleife wird vermutlich nicht mehr korrekt funktionieren, sobald es entweder <em>nur noch gelbe</em> oder <em>nur noch grüne</em> Elemente gibt.
+Diese Situation tritt aber zuverlässig ein, denn eine der beiden Sequenzen ist zuerst "aufgebraucht".</p>
+</div>
+<div class="paragraph">
+<p>Wie kannst Du das ohne grossen Aufwand lösen?
+Es gibt zwei grundsätzliche Ansätze.
+Diskutiere Deine Ideen in der Lerngruppe, im <a href="https://css.pages.fhnw.ch/learnshops/" target="_blank" rel="noopener">Learnshop</a>, mit uns Dozierenden, &#8230;&#8203;</p>
+</div>
+<div class="paragraph">
+<p>Für diese Aufgabe haben wir das Programmierprojekt <em>Merge Sort</em> vorbereitet (Link auf der <a href="index.html">Index-Seite</a>]).</p>
+</div>
+<div class="paragraph">
+<p>Programmiere die beschriebene Lösungsstrategie als Methode <code>void&nbsp;merge(double[]&nbsp;a,&nbsp;int&nbsp;beg,&nbsp;int&nbsp;m,&nbsp;int&nbsp;end)</code>.</p>
+</div>
+<div class="paragraph">
+<p>Vorbereitete Tests für die Methode <code>merge</code> findest Du in der Klasse <code>MergeTests</code>.</p>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

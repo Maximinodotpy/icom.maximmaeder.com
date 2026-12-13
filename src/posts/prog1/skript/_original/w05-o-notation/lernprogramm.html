@@ -1,0 +1,3111 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Lernprogramm - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Lernprogramm">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w05-o-notation/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w05-o-notation/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/" class="active">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w05-o-notation/lernprogramm.html" class="active">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w05-o-notation/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w05-o-notation/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w05-o-notation/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Lernprogramm">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w05-o-notation/lernprogramm.html" itemprop="url">Lernprogramm
+</a>
+          </h1>
+          
+    <a href="lernprogramm.pdf"
+       class="pdf-download" download="Lernprogramm.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_motivation">1. Motivation</a><ul><li><a href="#_eine_vorüberlegung">1.1. Eine Vorüberlegung</a></li><li><a href="#prime-testing">1.2. Beispiel: Einfacher Primzahltest</a></li></ul></li><li><a href="#count-instructions">2. Instruktionen zählen</a><ul><li><a href="#_erste_beispiele">2.1. Erste Beispiele</a></li><li><a href="#_zwei_beispiele_im_detail">2.2. Zwei Beispiele im Detail</a></li><li><a href="#_eine_zwischenbilanz">2.3. Eine Zwischenbilanz</a></li></ul></li><li><a href="#_asymptotische_komplexität">3. Asymptotische Komplexität</a><ul><li><a href="#_definition_asymptotische_komplexität">3.1. Definition Asymptotische Komplexität</a></li><li><a href="#_definition_o_notation">3.2. Definition O-Notation</a></li><li><a href="#_ein_beispiel">3.3. Ein Beispiel</a><ul><li><a href="#_f_in_on">3.3.1. \(f \in O(n)\)?</a></li><li><a href="#_f_in_on3">3.3.2. \(f \in O(n^3)\)?</a></li><li><a href="#_schlussbemerkung">3.3.3. Schlussbemerkung</a></li></ul></li></ul></li><li><a href="#complexity-classes">4. Gängige Komplexitätsklassen</a></li><li><a href="#o-rechenregeln">5. Rechenregeln mit der O-Notation</a></li><li><a href="#_programmlaufzeitanalyse">6. Programmlaufzeitanalyse</a><ul><li><a href="#_rekapitulation_wie_gehst_du_vor">6.1. Rekapitulation: Wie gehst Du vor?</a></li><li><a href="#_geschachtelte_schleifen_mit_abhängigkeiten_modellieren">6.2. Geschachtelte Schleifen mit Abhängigkeiten modellieren</a></li></ul></li><li><a href="#_worst_best_und_average_case">7. Worst, Best und Average Case</a></li><li><a href="#_komplexitätsklassen_und_kleine_problemgrössen">8. Komplexitätsklassen und kleine Problemgrössen</a></li><li><a href="#_zum_abschluss_analyse_des_motivations_beispiels">9. Zum Abschluss: Analyse des Motivations-Beispiels</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_motivation">1. Motivation</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_eine_vorüberlegung">1.1. Eine Vorüberlegung</h3>
+<div class="paragraph">
+<p>Die Ausführung eines Computerprogramms oder eines Teils davon nimmt Zeit in Anspruch.
+Mit <em>Laufzeit</em> eines Programms bezeichnet man die Dauer, die benötigte wird, um das jeweilige Ziel des Programms zu erreichen.</p>
+</div>
+<div class="paragraph">
+<p>Diese <em>Laufzeit</em> hängt von einer Menge verschiedener Einflüsse ab.
+Welche fallen Dir ein?</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Was beeinflusst alles die Laufzeit eines Programms?</p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung (ein paar Vorschläge)</strong></summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Art und Alter der Hardware</p>
+</li>
+<li>
+<p>Power-Management (Energy Saver)</p>
+</li>
+<li>
+<p>Andere gleichzeitig laufende Programme</p>
+</li>
+<li>
+<p>Programmiersprache (Compiliert wie z.B. <em>Java</em> oder interpretiert wie z.B. <em>Python</em>)</p>
+</li>
+<li>
+<p>Gewähltes Verfahren bzw.
+Algorithmus (z.B. <em>sequenzielle</em> oder <em>binäre Suche</em>)</p>
+</li>
+<li>
+<p>Datenmenge (z.B. Anzahl Elemente in denen gesucht werden muss), als "Problemgrösse" bezeichnet</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="prime-testing">1.2. Beispiel: Einfacher Primzahltest</h3>
+<div class="paragraph">
+<p>Hast Du die Challenge-Aufgabe <a href="../w01-programmieren/challengeaufgaben.html#challenge_isprime" target="_blank" rel="noopener"><em>Primzahltest mit sequenzieller Suche</em></a> aus der Woche 1 gelöst?
+Hier findest Du ein paar Lösungsvarianten.
+Um die Laufzeit sichtbar zu machen, kannst Du mit der <code>main</code>-Methode jeder dieser Lösungen alle Primzahlen kleiner als 1 Million auf die Konsole schreiben.</p>
+</div>
+<div class="paragraph">
+<p>Probiere die verschiedenen Programmvarianten aus und beobachte die Laufzeiten.
+Was fällt Dir auf?</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<details>
+<summary class="title"><strong>Direkte einfache sequenzielle Suche nach kleinstem Teiler</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Suche den kleinsten Teiler \(t\) von \(x\) ab 2. Wenn \(t = x\), ist \(x\) prim.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">boolean</span> <span class="nf">isPrime</span><span class="o">(</span><span class="kt">int</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">x</span> <span class="o">%</span> <span class="n">t</span> <span class="o">!=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">t</span><span class="o">++;</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">t</span> <span class="o">==</span> <span class="n">x</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">;</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">1_000_000</span><span class="o">;</span> <span class="n">x</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">isPrime</span><span class="o">(</span><span class="n">x</span><span class="o">))</span> <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">x</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Suche in den ungeraden Zahlen</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Falls \(x\) gerade: \(x\) ist prim, genau dann wenn \(x = 2\).<br>
+Andernfalls suche nach dem kleinsten <em>ungeraden</em> Teiler \(t\) von \(x\) ab 3. Wenn \(t = x\), ist \(x\) prim.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">boolean</span> <span class="nf">isPrime</span><span class="o">(</span><span class="kt">int</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="kt">int</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">3</span><span class="o">;</span>
+        <span class="k">while</span> <span class="o">(</span><span class="n">x</span> <span class="o">%</span> <span class="n">t</span> <span class="o">!=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="o">}</span>
+        <span class="k">return</span> <span class="n">t</span> <span class="o">==</span> <span class="n">x</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">;</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">1_000_000</span><span class="o">;</span> <span class="n">x</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">isPrime</span><span class="o">(</span><span class="n">x</span><span class="o">))</span> <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">x</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Suche in den ungeraden Zahlen bis \(\frac{x}{2}\)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Falls \(x\) gerade: \(x\) ist prim, genau dann wenn \(x = 2\).<br>
+Andernfalls suche nach dem kleinsten <em>ungeraden</em> Teiler \(t\) von \(x\) ab 3 solange \(t &lt; \frac{x}{2}\).
+Wenn \(t &gt;= \frac{x}{2}\), ist \(x\) prim.</p>
+</div>
+<details>
+<summary class="title"><strong>Warum genügt das?</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wenn \(t\) ein Teiler von \(x\) ist, muss es einen <em>Kofaktor</em> \(s\) geben, sodass \(t \cdot s = x\).<br>
+\(s\) muss eine ganze Zahl grösser als 1 sein. 2 als Teiler wurde aber ebenfalls bereits ausgeschlossen.
+Daher gilt \(2 \lt s\).<br>
+Multiplikation dieser Ungleichung mit \(t\) ergibt \(2 t \lt s \cdot t = x\).
+Division durch 2 führt zu \(t \lt \frac{x}{2}\).</p>
+</div>
+</div>
+</details>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">boolean</span> <span class="nf">isPrime</span><span class="o">(</span><span class="kt">int</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="kt">int</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">3</span><span class="o">;</span>
+        <span class="k">while</span> <span class="o">(</span><span class="n">t</span> <span class="o">&lt;</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">&amp;&amp;</span> <span class="n">x</span> <span class="o">%</span> <span class="n">t</span> <span class="o">!=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="o">}</span>
+        <span class="k">return</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">;</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">1_000_000</span><span class="o">;</span> <span class="n">x</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">isPrime</span><span class="o">(</span><span class="n">x</span><span class="o">))</span> <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">x</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Suche in den ungeraden Zahlen, die nicht durch 3 teilbar sind bis \(\frac{x}{2}\)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Falls \(x\) gerade: \(x\) ist prim, wenn \(x = 2\).<br>
+Falls \(x\) teilbar durch 3: \(x\) ist prim, wenn \(x = 3\).<br>
+Andernfalls suche in 6er-Schritten ab 6 das kleinste \(t\), sodass \(t-1\) oder \(t+1\) Teiler von \(x\) ist.<br>
+Wenn kein solches \(t &lt; \frac{x}{2}+1\) existiert, ist \(x\) prim.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">boolean</span> <span class="nf">isPrime</span><span class="o">(</span><span class="kt">int</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span><span class="n">x</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">3</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="kt">int</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">5</span><span class="o">;</span>
+        <span class="k">while</span> <span class="o">(</span><span class="n">t</span> <span class="o">&lt;</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">&amp;&amp;</span> <span class="n">x</span> <span class="o">%</span> <span class="n">t</span> <span class="o">!=</span> <span class="mi">0</span> <span class="o">&amp;&amp;</span> <span class="n">x</span> <span class="o">%</span> <span class="o">(</span><span class="n">t</span> <span class="o">+</span> <span class="mi">2</span><span class="o">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">6</span><span class="o">;</span>
+        <span class="o">}</span>
+        <span class="k">return</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">;</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">1_000_000</span><span class="o">;</span> <span class="n">x</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">isPrime</span><span class="o">(</span><span class="n">x</span><span class="o">))</span> <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">x</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Einfache sequenzielle Suche bis \(\sqrt{x}\)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Suche den kleinsten Teiler \(t\) von \(x\) ab 2 bis \(\sqrt{x}\).
+Wenn keiner existiert, ist \(x\) prim.</p>
+</div>
+<details>
+<summary class="title"><strong>Warum genügt das?</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wenn \(t\) ein Teiler von \(x\) ist, muss es einen <em>Kofaktor</em> \(s\) geben, sodass \(t \cdot s = x\).
+Die sequenzielle Suche findet den <em>kleinsten</em> Teiler von \(x\).
+Daher muss gelten: \(t \le s\).<br>
+Multiplikation dieser Ungleichung mit \(t\) ergibt \(t \cdot t \le s \cdot t = x\).
+Daher gilt \(t^2 \le x\) bzw. \(t \le \sqrt{x}\).</p>
+</div>
+</div>
+</details>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">boolean</span> <span class="nf">isPrime</span><span class="o">(</span><span class="kt">int</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">x</span> <span class="o">&amp;&amp;</span> <span class="n">x</span> <span class="o">%</span> <span class="n">t</span> <span class="o">!=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">t</span><span class="o">++;</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="n">x</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">;</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">1_000_000</span><span class="o">;</span> <span class="n">x</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">isPrime</span><span class="o">(</span><span class="n">x</span><span class="o">))</span> <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">x</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Analyse</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Im Verhältnis zum ersten Programm, das bei Primzahlen alle kleineren Zahlen als mögliche Teiler absucht, braucht<br>
+das <em>zweite</em> Programm <em>halb so viel</em> Zeit,<br>
+das <em>dritte</em> <em>ein Viertel so viel</em> Zeit<br>
+das <em>vierte</em> <em>ein Sechstel so viel</em> Zeit.</p>
+</div>
+<div class="paragraph">
+<p>Das <em>fünfte</em> Programm braucht hingegen sehr viel weniger&#8201;&#8212;&#8201;weniger als <em>ein Hundertstel</em>&#8201;&#8212;&#8201;der Zeit, die das erste Programm braucht.</p>
+</div>
+<div class="paragraph">
+<p>Offenbar fällt dieses fünfte Programm in eine substanziell andere Klasse, was die benötigte Zeit betrifft.
+Diese Beobachtung bezieht sich auf den Algorithmus, also das Lösungsverfahren, und ist unabhängig von anderen Faktoren, wie z.B. der Rechengeschwindigkeit des Computers.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>In den folgenden Abschnitten wirst Du sehen, wie sich die Unterschiede der verschiedenen Programme beschreiben und analysieren lassen.
+Mit dem dahinter stehenden Werkzeug von <em>asymptotischen Komplexitätsklassen</em> kannst Du Vorhersagen über die Laufzeit eines Programms unter bestimmten Bedingungen machen.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="count-instructions">2. Instruktionen zählen</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_erste_beispiele">2.1. Erste Beispiele</h3>
+<div class="paragraph">
+<p>Eine einfache Idee um eine Vorstellung von der Laufzeit eines Programms zu bekommen, ist zu zählen, wie viele Instruktionen während des Programmablaufs ausgeführt werden.
+Als <em>Instruktion</em> zählen dabei Zuweisungen oder für Fallunterscheidungen oder Schleifenbedingungen auszuwertende Ausdrücke.</p>
+</div>
+<div class="paragraph">
+<p>Wie oft wird in folgendem Programm jede Instruktion ausgeführt?</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span><span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Instruktion</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Anzahl</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int i = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i &lt; 3</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>IO.println(i);</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i++;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><em>Summe</em></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Instruktion</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Anzahl</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int i = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i &lt; 3</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für <code>i</code> = 0, 1, 2, 3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>IO.println(i);</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für <code>i</code> = 0, 1, 2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i++;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><em>Summe</em></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(11\)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Beachte: Die Bedingung (hier <code>i &lt; 3</code>) in der <code>while</code>-Anweisung wird immer <em>einmal öfter</em> ausgeführt, als die Anweisungen im wiederholten Block innerhalb der Schleife.
+Kannst Du erklären warum?</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Versuche es doch gleich noch einmal mit dem nächsten Programm.
+Wenn die Anzahl der Ausführungen vom Wert der Variablen <code>n</code> abhängt, trage in der Tabelle eine Formel in Abhängigkeit von <code>n</code> ein.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span><span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Instruktion</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Anzahl</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int i = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i &lt; n</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>IO.println(i);</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i++;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><em>Summe</em></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Instruktion</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Anzahl</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int i = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i &lt; n</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code> + 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für <code>i</code> = 0, 1, 2, &#8230;&#8203;, <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>IO.println(i);</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für <code>i</code> = 0, 1, 2, &#8230;&#8203;, <code>n</code>-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i++;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><em>Summe</em></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(3 n + 2\)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<div class="paragraph">
+<p>Die Gesamtzahl der vom Programm ausgeführten Instruktionen hängt in diesem Fall vom Wert der Variablen <code>n</code> ab.
+Das könnte ein Parameter einer Methode sein oder die Länge eines zu bearbeitenden Arrays.
+So oder so beschreibt es <em>die Grösse der zu bewältigenden Aufgabe</em> oder in anderen Worten <em>die Grösse des zu lösenden Problems</em> oder kurz <em>die Problemgrösse</em>.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Wie viele Instruktionen muss das obige Programm ausführen, wenn die Problemgrösse <code>n</code>&nbsp;=&nbsp;100 ist?</p>
+</div>
+<div class="paragraph">
+<p>Ein wie grosses Problem kann das Programm lösen, wenn es insgesamt 800 Instruktionen ausführt?</p>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>\(3 \cdot 100 + 2 = 302\)</p>
+</div>
+<div class="paragraph">
+<p>\((800 - 2) / 3 = 266\)</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_zwei_beispiele_im_detail">2.2. Zwei Beispiele im Detail</h3>
+<div class="paragraph">
+<p>Versuche es zum Abschluss noch mit zwei etwas umfangreicheren Programmen.
+Die sind sehr ähnlich, aber es gibt einen wichtigen Unterschied zu beachten!</p>
+</div>
+<div class="paragraph">
+<p>Zur Erinnerung: <code>for</code>-Anweisungen sind in Java durch gleichwertige <code>while</code>-Anweisungen definiert.
+Du kannst also die gleichen Überlegungen anwenden, wie in den Beispielen vorher.</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen: <code>for</code> im Detail</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>erzeugt (bis auf Kleinigkeiten) denselben Byte Code wie</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Programm A</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="mi">500</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">j</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Instruktion</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Anzahl</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int sum = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int i = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i &lt; n</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int j = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>j &lt; 500</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>sum = sum + i * j;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>j++;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i++;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><em>Summe</em></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Programm B</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">j</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Instruktion</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Anzahl</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int sum = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int i = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i &lt; n</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int j = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>j &lt; n</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>sum = sum + i * j;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>j++;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i++;</code></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><em>Summe</em></p></td>
+<td class="tableblock halign-center valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p><strong>Programm A</strong></p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Instruktion</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Anzahl</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int sum = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int i = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i &lt; n</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code> + 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für <code>i</code> = 0, 1, 2, &#8230;&#8203;, <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int j = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für <code>i</code> = 0, 1, 2, &#8230;&#8203;, <code>n</code>-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>j &lt; 500</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code> &centerdot; 501</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für jeden Wert von <code>i</code> für <code>j</code> = 0, 1, &#8230;&#8203;, 500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>sum = sum + i * j;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code> &centerdot; 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für jeden Wert von <code>i</code> für <code>j</code> = 0, 1, &#8230;&#8203;, 499</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>j++;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code> &centerdot; 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für jeden Wert von <code>i</code> für <code>j</code> = 0, 1, &#8230;&#8203;, 499</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i++;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><em>Summe</em></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(1504 \cdot n + 3\)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Programm B</strong></p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Instruktion</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Anzahl</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int sum = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int i = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i &lt; n</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code> + 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für <code>i</code> = 0, 1, 2, &#8230;&#8203;, <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>int j = 0;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für <code>i</code> = 0, 1, 2, &#8230;&#8203;, <code>n</code>-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>j &lt; n</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code> &centerdot; (<code>n</code> + 1)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für jeden Wert von <code>i</code> für <code>j</code> = 0, 1, &#8230;&#8203;, <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>sum = sum + i * j;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code> &centerdot; <code>n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für jeden Wert von <code>i</code> für <code>j</code> = 0, 1, &#8230;&#8203;, <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>j++;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code> &centerdot; <code>n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">für jeden Wert von <code>i</code> für <code>j</code> = 0, 1, &#8230;&#8203;, <code>n</code> - 1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>i++;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>n</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><em>Summe</em></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(3 n^2 + 4n + 3\)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Bei beiden Programmen hängt die Gesamtzahl der vom Programm ausgeführten Instruktionen wieder von der Problemgrösse <code>n</code> ab.
+Berechne für einige Werte von <code>n</code>, wie viele Instruktionen <em>Programm A</em> und <em>Programm B</em> jeweils ausführen.
+Überlege zum Schluss in der hintersten Spalte für jedes der beiden Programme, wie sich die einzelnen Resultate verändern, wenn Du ein doppelt so grosses Problem lösen willst.
+Hier genügt eine ungefähre Angabe.</p>
+</div>
+<div class="paragraph">
+<p><strong>Prog.&nbsp;A</strong>: \(1504 \cdot n + 3\)
+<br>
+<strong>Prog.&nbsp;B</strong>: \(3 n^2 + 4n + 3\)</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;100</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;200</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;400</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;800</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;1600</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code>&nbsp;&centerdot;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Prog.&nbsp;A</strong></p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Prog.&nbsp;B</strong></p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;100</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;200</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;400</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;800</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>n</code>&nbsp;=&nbsp;1600</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code>&nbsp;&centerdot;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Prog.&nbsp;A</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">150'403</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">300'803</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">601'603</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1'203'203</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2'406'403</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ca.&nbsp;&nbsp;&centerdot;&nbsp;2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Prog.&nbsp;B</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">30'403</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">120'803</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">481'603</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1'923'203</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">7'686'403</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ca.&nbsp;&nbsp;&centerdot;&nbsp;4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_eine_zwischenbilanz">2.3. Eine Zwischenbilanz</h3>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Wenn Du zählst, wie viele Instruktionen von einem Programm ausgeführt werden, um ein Problem gegebener Grösse zu lösen, <em>modellierst</em> Du das Laufzeitverhalten des Programms mit einer mathematischen <em>Funktion</em>.
+Das heisst, Du findest zu einem gegebenen Programm eine Berechnungsformel, deren Resultate einen Bezug zu den Laufzeiten bei verschiedenen Problemgrössen haben.
+Dieser grundlegende Ansatz der Modellierung von Ressourcenbedarf mit einer Funktion lässt sich übrigens auch verwenden, wenn es um Speicherbedarf, Datenmenge bei der Datenübertragung und ähnlichem geht.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p><a href="#instructions-counted">Abbildung 1</a> zeigt einen Plot dieser Funktionen für die "Laufzeit" der Programme A und B. Du kannst darin gut erkennen, dass Programm B für kleine Probleme weniger Zeit braucht als Programm A, sich das aber für wachsende Problemgrössen umkehrt.</p>
+</div>
+<div id="instructions-counted" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/plot-instruction-counting.png" alt="plot instruction counting">
+</div>
+<div class="title">Abbildung 1. <strong>Anzahl ausgeführte Instruktionen der Programme A und B (y-Achse) in Abhängigkeit der Problemgrösse (x-Achse)</strong></div>
+</div>
+<div class="paragraph">
+<p>Vielleicht fragst Du Dich jetzt, ob dieses Zählen von Instruktionen tatsächlich ein sinnvolles Mass ist, das Rückschlüsse auf die Laufzeit eines Programms erlaubt.
+Die Entscheidung, was als Instruktion zählt und was nicht, ist doch recht willkürlich und die tatsächliche Ausführungszeit der einzelnen Instruktionen kann sehr verschieden sein.</p>
+</div>
+<div class="paragraph">
+<p>Vergleiche daher nun die Resultate der theoretischen Überlegungen mit tatsächlichen Laufzeiten.
+Dazu findest Du hier ein Testprogramm, mit dem Du die Laufzeiten der Programme A und B in Millisekunden messen kannst.
+Experimentiere mit verschiedenen Problemgrössen und vergleiche die Verhältnisse der gemessenen Zeiten mit denen der berechneten Werte.
+Natürlich kannst Du dabei nicht einfach direkt die Zahlen (<em>Millisekunden</em> bzw.
+<em>Anzahl Instruktionen</em>) miteinander vergleichen.
+Aber welches Programm bei einer bestimmten Problemgrösse schneller abläuft und wie sich die Laufzeiten bei verdoppelter Problemgrösse verändern kannst Du mit den entsprechenden Verhältnissen der berechneten Werte vergleichen.</p>
+</div>
+<details>
+<summary class="title"><strong>Mess-Programm</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>In der ersten Zeile kannst Du die Problemgrösse <code>n</code> für verschiedene Experimente setzen.</p>
+</div>
+<div class="paragraph">
+<p>Die <code>main</code>-Methode führt beide Programme jeweils 100 Mal aus und misst die dafür insgesamt benötigte Zeit.</p>
+</div>
+<div class="paragraph">
+<p>Damit nicht allenfalls Schleifenläufe durch Formelberechnungen "wegoptimiert" werden, hängen die Rechenschritte zusätzlich von Zufallswerten ab.
+Damit die Berechnungen auch gemacht werden müssen, werden die Resultate alle miteinander verrechnet und das Gesamtergebnis auf die Konsole geschrieben.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">100</span><span class="o">;</span>  <span class="c1">// problem size</span>
+
+<span class="kt">int</span> <span class="nf">progA</span><span class="o">(</span><span class="kt">int</span> <span class="n">n</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="mi">500</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+            <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">j</span> <span class="o">*</span> <span class="n">rand</span><span class="o">.</span><span class="na">nextInt</span><span class="o">(</span><span class="mi">100</span><span class="o">);</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">sum</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="kt">int</span> <span class="nf">progB</span><span class="o">(</span><span class="kt">int</span> <span class="n">n</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+            <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">j</span> <span class="o">*</span> <span class="n">rand</span><span class="o">.</span><span class="na">nextInt</span><span class="o">(</span><span class="mi">100</span><span class="o">);</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">sum</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="nc">Random</span> <span class="n">rand</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Random</span><span class="o">();</span>
+
+<span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">repetitions</span> <span class="o">=</span> <span class="mi">100</span><span class="o">;</span>
+
+    <span class="n">progA</span><span class="o">(</span><span class="n">n</span><span class="o">);</span>  <span class="c1">// warm-up</span>
+    <span class="kt">int</span> <span class="n">sumA</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="kt">long</span> <span class="n">timeA</span> <span class="o">=</span> <span class="nc">System</span><span class="o">.</span><span class="na">nanoTime</span><span class="o">();</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">repetitions</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">sumA</span> <span class="o">=</span> <span class="n">sumA</span> <span class="o">+</span> <span class="n">progA</span><span class="o">(</span><span class="n">n</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="n">timeA</span> <span class="o">=</span> <span class="nc">System</span><span class="o">.</span><span class="na">nanoTime</span><span class="o">()</span> <span class="o">-</span> <span class="n">timeA</span><span class="o">;</span>
+
+    <span class="n">progB</span><span class="o">(</span><span class="n">n</span><span class="o">);</span>  <span class="c1">// warm-up</span>
+    <span class="kt">int</span> <span class="n">sumB</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="kt">long</span> <span class="n">timeB</span> <span class="o">=</span> <span class="nc">System</span><span class="o">.</span><span class="na">nanoTime</span><span class="o">();</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">repetitions</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">sumB</span> <span class="o">=</span> <span class="n">sumB</span> <span class="o">+</span> <span class="n">progB</span><span class="o">(</span><span class="n">n</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="n">timeB</span> <span class="o">=</span> <span class="nc">System</span><span class="o">.</span><span class="na">nanoTime</span><span class="o">()</span> <span class="o">-</span> <span class="n">timeB</span><span class="o">;</span>
+
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">sumA</span> <span class="o">+</span> <span class="n">sumB</span><span class="o">);</span>  <span class="c1">// just to "use" computed results, value ist random</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">();</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">((</span><span class="n">timeA</span> <span class="o">+</span> <span class="mi">500_000</span><span class="o">)</span> <span class="o">/</span> <span class="mi">1_000_000</span><span class="o">);</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">((</span><span class="n">timeB</span> <span class="o">+</span> <span class="mi">500_000</span><span class="o">)</span> <span class="o">/</span> <span class="mi">1_000_000</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Sowohl die Berechnungen als auch die Messungen zeigen, dass bei <em>Programm B</em> die Laufzeit mit zunehmender Problemgrösse viel schneller anwächst als bei <em>Programm A</em>.
+Wenn Du die Problemgrösse verdoppelst, werden von <em>Programm A</em> ca. 2-mal so viele Instruktionen ausgeführt, von <em>Programm B</em> aber ca. 4-mal so viele.
+Auch wenn für kleine Probleme <em>Programm A</em> länger braucht; irgendwann "überholt" die Laufzeit von <em>Programm B</em> und wächst dann weiterhin schneller an, als die von Programm A.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_asymptotische_komplexität">3. Asymptotische Komplexität</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Für kleine Probleme wird die Laufzeit (oder sonstiger Ressourcenbedarf) oft nicht als kritisch angesehen, weil die Aufgaben ohnehin schnell (oder mit wenig zusätzlichem Speicher etc.) abgearbeitet werden.
+Für immer grössere Probleme jedoch steigt der Aufwand, wird irgendwann deutlich spürbar und schliesslich so gross, dass ein Verfahren nicht mehr praktikabel ist.
+Es braucht dann zu lange oder zu viele andere Ressourcen, um in der Praxis zur Lösung der Aufgabe genutzt werden zu können.</p>
+</div>
+<div class="paragraph">
+<p>Diese Grenzen werden immer wieder insbesondere durch leistungsfähigere Hardware verschoben. <em>Modell-Funktionen</em>, wie Du sie im vorangegangenen Kapitel gesehen hast, helfen zu verstehen, wie stark sich diese Veränderungen auf die Anwendbarkeit eines Verfahrens auswirken.
+Du kannst damit beispielsweise die Frage beantworten, wie viel grössere Probleme ein Verfahren in derselben Zeit lösen kann, wenn sich die Rechengeschwindigkeit verdoppelt.</p>
+</div>
+<div class="sect2">
+<h3 id="_definition_asymptotische_komplexität">3.1. Definition Asymptotische Komplexität</h3>
+<div class="paragraph">
+<p>Gemeinsam ist solchen <em>Modell-Funktionen</em>, dass</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>ihr Parameter die Problemgrösse repräsentiert,</p>
+</li>
+<li>
+<p>die Funktionswerte mit zunehmender Problemgrösse zunehmen und</p>
+</li>
+<li>
+<p>in den allermeisten Fällen das Verhalten dieser Funktionswerte für grosse Probleme am interessantesten ist.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Im Extrem betrachtet interessiert, wie sich die Funktionen bei der Annäherung ans Unendliche verhalten.
+"Unendlich" ist ja nicht wirklich erreichbar.
+Man kann aber überlegen, was passiert, wenn man sich immer weiter darauf zu bewegt.
+Diese "Annäherung" wird auch als "Asymptotik" bezeichnet.
+(Aus dem Altgriechischen "nicht zusammenfallend", <a href="https://de.wikipedia.org/wiki/Asymptote" target="_blank" rel="noopener">Wikipedia</a>.)</p>
+</div>
+<div class="paragraph">
+<p>Praktisch heisst das, die Funktionswerte nur für Situationen zu betrachten, in denen nichts Spezielles mehr passiert: Das Wachstum ist gleichmässig, und Funktionen, die schneller ansteigen, haben bereits überholt.</p>
+</div>
+<div class="paragraph">
+<p>Die <em>O-Notation klassifiziert Funktionen</em> unter solchen Gesichtspunkten.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_definition_o_notation">3.2. Definition O-Notation</h3>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>\(O(g)\) bezeichnet die <em>Menge von Funktionen</em>, die <em>im Unendlichen</em> nicht schneller wachsen als die Funktion \(g(n)\).</p>
+</div>
+<div class="paragraph">
+<p>Oder andersherum:<br>
+Eine Funktion \(f\) ist Element der Menge \(O(g)\), falls für alle Werte \(n\) ab einer Grenze \(n_0\) der Wert von \(g(n)\) den von \(f(n)\) nach oben begrenzt.
+Dabei darf \(g(n)\) noch mit einem konstanten Wert \(c\) multipliziert werden.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Formal:<br></p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[f \in O(g) = (\exists c \gt 0, n_0 \gt 0 ∶ (\forall n \ge n_0 ∶ f(n) ≤ c \cdot g(n)))\]
+</div>
+</div>
+<div class="paragraph">
+<p>In Worten:<br></p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>\(f(n)\) ist Element der Menge \(O(g)\), genau dann,<br>
+wenn es positive Zahlen \(c\) und \(n_0\) gibt,<br>
+sodass für alle \(n\) ab (gleich oder grösser als) \(n_0\)<br>
+der Wert von \(f(n)\) den von \(c \cdot g(n)\) nicht übersteigt.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ein_beispiel">3.3. Ein Beispiel</h3>
+<div class="paragraph">
+<p>Betrachte als Beispiel \(f(x) = \frac{x^3+x+42}{4}\).</p>
+</div>
+<div class="sect3">
+<h4 id="_f_in_on">3.3.1. \(f \in O(n)\)?</h4>
+<div class="paragraph">
+<p>Ist \(f\) Element von \(O(n)\)?</p>
+</div>
+<div class="paragraph">
+<p><a href="#f-inOn">Abbildung 2</a> zeigt Plots der Funktionen \(f(x)\) und \(c \cdot g(x)\), wobei \(g(x) = x\) und \(c=15\).
+Auf den ersten Blick sieht es so aus, als seien ab dem Schnittpunkt der Kurven die Werte von \(c \cdot g(x)\) immer grösser als die von \(f(x)\).</p>
+</div>
+<div class="paragraph">
+<p><a href="#f-not-inOn">Abbildung 3</a> zeigt dann aber, dass das so nicht stimmt, wenn man den Ausschnitt grösser wählt.
+Nun ist erkennbar, dass für \(x \ge 8\) gilt \(f(x) \gt 15 \cdot x\).</p>
+</div>
+<div id="f-inOn" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/isOnZoom.png" alt="isOnZoom" width="800">
+</div>
+<div class="title">Abbildung 2. Funktionsplot \(f(x) = \frac{x^3+x+42}{4}\) (rot) und \(15 \cdot x\) (grün).</div>
+</div>
+<div id="f-not-inOn" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/isOnZoomOut.png" alt="isOnZoomOut" width="800">
+</div>
+<div class="title">Abbildung 3. Funktionsplot \(f(x) = \frac{x^3+x+42}{4}\) (rot) und \(15 \cdot x\) (grün). Der schwarze Kasten markiert den in <a href="#f-inOn">Abbildung 2</a> gezeigten Ausschnitt.</div>
+</div>
+<div class="paragraph">
+<p>Bei zunehmendem \(x\) überholen die Werte der Funktion \(f(x)\) die von \(c \cdot x\) und bleiben dann grösser bis ins Unendliche.
+Während die rote Kurve weiterhin immer steiler wird, steigt die grüne Gerade gleichmässig an und bleibt somit unter der roten Kurve.</p>
+</div>
+<div class="paragraph">
+<p>Du kannst aus <a href="#f-not-inOn">Abbildung 3</a> ablesen, dass für alle \(n \ge 8\) gilt \(f(n) \gt 15 \cdot n\).
+Die Forderung der Definition ist also nicht erfüllt.</p>
+</div>
+<div class="paragraph">
+<p>Könnte die Bedingung der Definition durch eine andere Wahl für \(c\) erfüllt werden?
+Der Wert \(c=15\) war ja im Beispiel willkürlich gewählt.</p>
+</div>
+<div class="paragraph">
+<p>Im Fall von \(g(x)=x\) ist \(c \cdot g(x)\) eine Gerade, deren Steigung durch \(c\) verändert werden kann.
+Gibt es eine Gerade, die so steil verläuft, dass sie nie von \(f(x)\) eingeholt wird?</p>
+</div>
+<div class="paragraph">
+<p>Die Antwort ist nein.
+Selbst für riesig grosse \(c\) nahe unendlich, wird es immer noch einen Schnittpunkt geben, sodass für alle \(x\) rechts von diesem Schnittpunkt gilt \(f(x) &gt; c \cdot x\).
+Der Schnittpunkt, verschiebt sich einfach nur immer weiter.</p>
+</div>
+<div class="paragraph">
+<p>Das bedeutet, die Definition für \(f \in O(n)\) ist nicht erfüllbar.
+Man schreibt auch \(f \notin{O(n)}\).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_f_in_on3">3.3.2. \(f \in O(n^3)\)?</h4>
+<div class="paragraph">
+<p>Eine naheliegende Vermutung ist, dass \(f\) in \(O(n^3)\) liegt. <a href="#f-in-On3">Abbildung 4</a> zeigt einen Vergleich von \(f(x)\) mit \(g(x)=x^3\), was einer Wahl von \(c=1\) entspricht.
+Es ist gut erkennbar, dass für grosse Werte (\(x \ge 3\)) die Werte von \(f(x)\) unterhalb denen von \(g(x)\) bleiben.
+Die Schere zwischen der roten und der grünen Kurve geht sogar immer weiter auseinander.</p>
+</div>
+<div id="f-in-On3" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/isOn3.gif" alt="isOn3" width="800">
+</div>
+<div class="title">Abbildung 4. Funktionsplot: \(f(x) = \frac{x^3+x+42}{4}\) (rot) und \(g(x) = x^3\) (grün).</div>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen (kann man das auch berechnen)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p><strong>1. Es gilt \(f(3) \le g(3)\)</strong>, denn:</p>
+</div>
+<div class="paragraph">
+<p>\(f(3)=\frac{3^3 + 3 + 42}{4}=\frac{27 + 3 + 42}{4}=\frac{72}{4}=18\)</p>
+</div>
+<div class="paragraph">
+<p>\(g(3)=3^3=27\)</p>
+</div>
+<div class="paragraph">
+<p><strong>2. \(n^3\) wächst auf die Dauer schneller als \(f(n)\)</strong></p>
+</div>
+<div class="paragraph">
+<p>Betrachte dazu die Differenzen der Funktionswerte von \(n+1\) und \(n\):</p>
+</div>
+<div class="paragraph">
+<p>\(\Delta f = f(n+1)-f(n)=\frac{(n+1)^3+(n+1)+42}{4}-\frac{n^3+n+42}{4}\)</p>
+</div>
+<div class="paragraph">
+<p>\(=\frac{(n+1)^3-n^3+1}{4}=\frac{n^3+3n^2+3n+1-n^3+1}{4}\)</p>
+</div>
+<div class="paragraph">
+<p>\(=\frac{3n^2 + 3n + 2}{4}\)</p>
+</div>
+<div class="paragraph">
+<p>sowie:</p>
+</div>
+<div class="paragraph">
+<p>\(\Delta g = g(n+1)-g(n)=(n+1)^3-n^3\)</p>
+</div>
+<div class="paragraph">
+<p>\(=n^3+3n^2+3n+1-n^3\)</p>
+</div>
+<div class="paragraph">
+<p>\(=3n^2+3n+1\)</p>
+</div>
+<div class="paragraph">
+<p>Die Differenz des Wachstums der beiden Funktionen ist also:</p>
+</div>
+<div class="paragraph">
+<p>\(\Delta g-\Delta f:(3n^2 + 3n + 1)-\frac{3n^2 + 3n + 2}{4}=\frac{12n^2 + 12n + 4 - 3n^2 - 3n - 2}{4}\)</p>
+</div>
+<div class="paragraph">
+<p>\(=\frac{9n^2 + 9n + 2}{4} \gt 0\), für alle \(n \gt 0\).</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_schlussbemerkung">3.3.3. Schlussbemerkung</h4>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Die durch die <em>O-Notation</em> definierten Komplexitätsklassen sind <em>Mengen von Funktionen</em>.
+Zwischen zwei solchen Mengen besteht jeweils eine Teilmengenbeziehung.</p>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen (Beweis)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Stelle Dir dazu zwei solche Mengen vor: \(O(g_1)\) und \(O(g_2)\).
+Nimm an, es sei \(g_1 \in O(g_2)\).</p>
+</div>
+<div class="paragraph">
+<p>Gemäss Definition gibt es dann \(c_1\) und \(n_1\), sodass \(g_1(n) \le c_1 \cdot g_2(n)\) für alle \(n \ge n_1\).</p>
+</div>
+<div class="paragraph">
+<p>Sei nun \(f\) eine beliebige Funktion aus \(O(g_1)\).
+Dann gibt es gemäss Definition \(c_0\) und \(n_0\), sodass \(f(n) \le c_0 \cdot g_1(n)\) für alle \(n \ge n_0\).</p>
+</div>
+<div class="paragraph">
+<p>Daraus folgt, dass \(f(n) \le c_0 \cdot c_1 \cdot g_2(n)\) für alle \(n \ge \max(n_0,n_1)\).
+Somit ist \(f \in O(g_2)\).
+Da dies für alle Elemente von \(O(g_1)\) gilt, ist \(O(g_1) \subset O(g_2)\).</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Funktionen sind also Elemente unendlich vieler Komplexitätsklassen.
+Für praktische Aussagen versucht man aber jeweils eine möglichst kleine solche Klasse zu einer Funktion zu finden.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="complexity-classes">4. Gängige Komplexitätsklassen</h2>
+<div class="sectionbody">
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Es gibt unendlich viele Komplexitätsklassen.
+In der folgenden Tabelle findest Du die am häufigsten anzutreffenden:</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Klasse</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Bezeichnung</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Beispiel</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Zuwachs</strong> \(\frac{f(2n)}{f(n)}\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Wachstum</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(O(1)\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Konstant</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Array Access</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-middle" rowspan="2"><p class="tableblock">sublinear</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(O(\log{n})\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Logarithmisch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Binäre Suche</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(1 + \frac{\log{2}}{\log{n}}\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(O(n)\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Linear</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sequenzielle Suche</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-middle" rowspan="4"><p class="tableblock">polynomial</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(O(n \log{n})\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Log-Linear</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mergesort</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(2 + \frac{2 \times \log{2}}{\log{n}}\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(O(n^2)\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quadratisch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Selectionsort</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(O(n^3)\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubisch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">naive Matrix Multiplikation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(O(2^n)\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exponentiell</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Brute Force Knapsack</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(2^n\)</p></td>
+<td class="tableblock halign-left valign-middle" rowspan="3"><p class="tableblock">exponentiell</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(O(3^n)\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exponentiell</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Brute Force Coloring Problem (3 Colors)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(3^n\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(O(n!)\)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fakultät</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Naive Traveling Salesman</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\(\prod_{i=n+1}^{2n} i\)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>In dieser Tabelle sind die Komplexitätsklassen nach ihrer Grösse angeordnet.
+Die kleinste ist die Klasse der "konstanten Funktionen", die grösste die der "Fakultät-Funktionen".
+Es gibt noch viel mehr Komplexitätsklassen, die hier nicht aufgelistet sind.
+Eine (oder eigentlich sogar zwei) davon sind Dir in <a href="#prime-testing">Abschnitt 1.2</a> schon begegnet.</p>
+</div>
+<div class="paragraph">
+<p>Die in der Tabelle oben aufgelisteten Komplexitätsklassen lassen sich nochmal grob in drei Gruppen aufteilen.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><em>Polynomiale Funktionen</em> sind alle diejenigen, deren Wachstum durch einen <em>konstanten Faktor</em> ausgedrückt werden kann.
+D.h., egal wie gross \(n\) ist, \(f(n)\) wird immer gleich schnell wachsen.</p>
+</li>
+<li>
+<p><em>Sublineare Funktionen</em> sind alle diejenigen Funktionen \(f(n)\), deren Wachstum für grössere Werte von \(n\) <em>abnimmt</em>.
+Je grösser \(n\) ist, desto langsamer nehmen die Funktionswerte von \(f(n)\) zu.</p>
+</li>
+<li>
+<p><em>Exponentielle Funktionen</em> sind alle diejenigen Funktionen \(f(n)\), deren Wachstum mit dem Wert von \(n\) <em>zunimmt</em>.
+Je grösster \(n\) bereits ist, desto mehr nimmt der Wert von \(f(n)\) zu.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn \(f(n)\) die Laufzeit eines Programms der Problemgrösse \(n\) modelliert, wirst Du froh sein, wenn Du eine <em>sublineare Funktion</em> hast.
+Umgekehrt signalisieren <em>exponentielle Funktionen</em>, dass es nicht möglich sein wird, sehr grosse Probleme zu lösen.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe: Wachstum von Laufzeiten</strong></p>
+</div>
+<div class="paragraph">
+<p>Asymptotische Komplexitätsklassen ergeben keine Laufzeitangaben in Sekunden.
+Dennoch lässt sich daraus grob erkennen, ob ein Verfahren für eine Aufgabe praktikabel sein kann.
+Mache dazu folgendes kleines Gedankenexperiment:</p>
+</div>
+<div class="paragraph">
+<p>Nimm an, ein Computer führe \(10^9\) Instruktionen pro Sekunde aus, also jede Nanosekunde eine.</p>
+</div>
+<div class="paragraph">
+<p>Berechne für eine Problemgrösse von \(n = 1'000\) wie viele Instruktionen (Grössenordnung) ausgeführt werden, wenn deren Anzahl in einer der unten angegebenen Komplexitätsklassen liegt, und berechne daraus die in Grössenordnung der zu erwartenden Laufzeit.
+Rechne der Einfachheit halber bei \(O(\log{n})\) mit dem \(\log_{10}\).</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Klasse</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Anzahl Instruktionen</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Laufzeit bei 1 ns / Inst.</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(\log{n})\)</p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n)\)</p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n^2)\)</p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n^3)\)</p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(2^n)\)</p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Klasse</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Anzahl Instruktionen</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Laufzeit bei 1 ns / Inst.</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(\log{n})\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3 ns</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n)\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1'000</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1 µs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n^2)\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1'000'000</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1 ms</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n^3)\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1'000'000'000</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1 s</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(2^n)\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">\(10^{300}\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">&gt; Alter d. Universums</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<div class="paragraph">
+<p>Zum Vergleich: Wie entwickeln sich diese Zeiten, wenn die Problemgrösse auf \(1 Million = 10^6\) ansteigt?</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Klasse</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Anzahl Instruktionen</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Laufzeit bei 1 ns / Inst.</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(\log{n})\)</p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n)\)</p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n^2)\)</p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n^3)\)</p></td>
+<td class="tableblock halign-right valign-top"></td>
+<td class="tableblock halign-right valign-top"></td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Klasse</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Anzahl Instruktionen</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Laufzeit bei 1 ns / Inst.</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(\log{n})\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">\(6\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">6 ns</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n)\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">\(10^6\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1 ms</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n^2)\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">\(10^{12}\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1'000 s ≈ 17 min</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">\(O(n^3)\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">\(10^{18}\)</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1'000'000'000 s ≈ 32 Jahre</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p><strong>Zusammengefasst:</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Laufzeit, Speicherbedarf und andere Aspekte von Programmen können <em>mit Funktionen modelliert</em> werden, mit der Grösse der zu lösenden Aufgabe (<em>Problemgrösse</em>) als Parameter.</p>
+</li>
+<li>
+<p>Diese Funktionen lassen sich <em>in asymptotische Komplexitätsklassen einteilen</em>.</p>
+</li>
+<li>
+<p>Die asymptotische Komplexitätsklasse sagt etwas über das <em>Wachstum der Funktion</em> und damit über das <em>Wachstum des modellierten Programmaspekts</em> aus.</p>
+</li>
+<li>
+<p>Daraus lassen sich Rückschlüsse ziehen, für wie grosse Probleme ein Program noch <em>praktikabel</em> ist, d.&nbsp;h. wie grosse Probleme, das Programm mit angemessenem Aufwand noch lösen kann.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="o-rechenregeln">5. Rechenregeln mit der O-Notation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Um nicht immer direkt mit der Definition der O-Notation argumentieren zu müssen, solltest Du ein paar einfache Rechenregeln kennen.
+Damit kannst Du eine Funktion, die Programmverhalten beschreibt, rasch vereinfachen, und so ihre Komplexitätsklasse ermitteln.</p>
+</div>
+<div id="konst-regel" class="paragraph">
+<p><strong>1. Konstante Faktoren darf man streichen.</strong></p>
+</div>
+<div class="paragraph">
+<p>Es gilt \(k \cdot f ∈ O(f)\).</p>
+</div>
+<div class="paragraph">
+<p>Der konstante Faktor ändert nichts an der Komplexitätsklasse.
+Beispielsweise gilt sowohl \(\frac{n^3}{100} \in O(n^3)\) als auch \(12 \cdot n^3 \in O(n^3)\).<br></p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen (Beweis)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wähle für das \(c\) der Definition der O-Notation den Wert \(k\).
+Es gilt dann für alle Werte von \(n \gt 0\), \(k \cdot f(n) \le c \cdot f(n)\).</p>
+</div>
+</div>
+</details>
+<div id="sum-regel" class="paragraph">
+<p><strong>2. Bei Summen kommt es nur auf den am schnellsten wachsenden Term an.</strong></p>
+</div>
+<div class="paragraph">
+<p>Falls \(f \in O(g)\) folgt, dass auch \(f+g \in O(g)\).</p>
+</div>
+<div class="paragraph">
+<p>Beispielsweise \(n^2+100n+10'000 \in O(n^2)\) und \(n + \log{n} \in O(n)\).</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen (Beweis)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wenn \(f \in O(g)\), dann gibt es Werte \(c\) und \(n_0\), sodass für alle \(n \ge n_0\) gilt \(f(n) \le c \cdot g(n)\).</p>
+</div>
+<div class="paragraph">
+<p>Addition von \(g(n)\) auf beiden Seiten der Ungleichung ergibt</p>
+</div>
+<div class="paragraph">
+<p>\(f(n) + g(n) \le c \cdot g(n) + g(n) = (c+1) \cdot g(n)\).</p>
+</div>
+<div class="paragraph">
+<p>Mit der Multiplikationskonstanten \(c+1\) ist die Definition für \(f+g \in O(g)\) erfüllt.</p>
+</div>
+</div>
+</details>
+<div id="polynom-regel" class="paragraph">
+<p><strong>3. Von Polynomen ist nur der Grad ausschlaggebend.</strong></p>
+</div>
+<div class="paragraph">
+<p>Beispiel:
+\(10n^5+20n^4+30n^3+40n^2+50n+60 \in O(n^5)\).</p>
+</div>
+<div class="paragraph">
+<p>Diese oft nutzbare Regel ergibt sich direkt aus der Kombination der beiden vorangegangenen Regeln.</p>
+</div>
+<div id="log-regel" class="paragraph">
+<p><strong>4. Die Basis von Logarithmen ist bei der O-Notation egal und wird weggelassen.</strong></p>
+</div>
+<div class="paragraph">
+<p>Beispiele: \(\log_{2}{n}\), \(\log_{10}{n}\) und \(\log_{42}{n}\) sind alle in der Klasse \(O(\log{n})\).</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen (Beweis)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Für Logarithmusfunktionen gilt der <em>Basisaustauschsatz</em>:</p>
+</div>
+<div class="paragraph">
+<p>\(\log_{a}{n}=\frac{\log_{b}{n}}{\log_{b}{a}}=\frac{1}{\log_{b}{a}} \cdot \log_{b}{n}\).</p>
+</div>
+<div class="paragraph">
+<p>\(\frac{1}{\log_{b}{a}}\) ist für gegebene Basen \(a\) und \(b\) jeweils konstant.
+Das heisst, die Logarithmen mit zwei verschiedenen Basen unterscheiden sich nur durch eine Konstante, die gemäss der <a href="#konst-regel">"Konstanten-Regel"</a> entfallen kann.</p>
+</div>
+</div>
+</details>
+<div id="exp-regel" class="paragraph">
+<p><strong>5. Exponentialfunktionen mit grösserer Basis wachsen schneller.</strong></p>
+</div>
+<div class="paragraph">
+<p>Das bedeutet beispielsweise \(3^n\) ∉ \(O(2^n)\), aber \(2^n\) ∈ \(O(3^n)\).</p>
+</div>
+<div class="paragraph">
+<p>Exponentialfunktionen sind die Umkehrfunktionen von Logarithmen.
+Im Gegensatz zu diesen sind bei Exponentialfunktionen die Basen für die asymptotische Komplexitätsklasse relevant!</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen (Beweis)</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Betrachte zwei Exponentialfunktionen \(f(n)=a^n\) mit Basis \(a\) und \(g(n)=b^n\) mit Basis \(b\).</p>
+</div>
+<div class="paragraph">
+<p>Nimm an, \(a \lt b\).</p>
+</div>
+<div class="paragraph">
+<p>Für \(n \gt 0\) gilt dann</p>
+</div>
+<div class="paragraph">
+<p>\(g(n)=b^n=\frac{a^n}{a^n} \cdot b^n=a^n \cdot \frac{b^n}{a^n}=f(n) \cdot (\frac{b}{a})^n\).</p>
+</div>
+<div class="paragraph">
+<p>Aus \(a \lt b\) folgt \(1 \lt \frac{b}{a}\) und daraus wiederum, dass für wachsende \(n\) der Wert von \((\frac{b}{a})^n\) immer weiter gegen unendlich wächst.
+Somit gibt es <em>für jeden</em> festgelegten Wert von \(c\) ein \(n_0\), sodass für alle \(n \ge n_0\) gilt \((\frac{b}{a})^n \gt c\).</p>
+</div>
+<div class="paragraph">
+<p>Gesamthaft folgt dann für alle \(n \gt n_0\):</p>
+</div>
+<div class="paragraph">
+<p>\(f(n) \cdot (\frac{b}{a})^n \gt c \cdot f(n)\)</p>
+</div>
+<div class="paragraph">
+<p>was identisch ist zu</p>
+</div>
+<div class="paragraph">
+<p>\(g(n) \gt c \cdot f(n)\).</p>
+</div>
+<div class="paragraph">
+<p>Das widerspricht der Definition für \(f \in O(g)\).
+Es gilt also das Gegenteil: \(f \notin O(g)\).</p>
+</div>
+</div>
+</details>
+<div id="exp-poly-regel" class="paragraph">
+<p><strong>6. Exponentialfunktionen wachsen schneller als jedes Polynom.</strong></p>
+</div>
+<div class="paragraph">
+<p>\(b^n \notin O(n^k)\) für <em>beliebige</em> Werte von \(b \gt 0\) und \(k \gt 0\).</p>
+</div>
+<div class="paragraph">
+<p>Merke: wenn die Problemgrösse \(n\) in einem Exponenten sitzt, dann handelt es sich um eine Exponentialfunktion 🧐.</p>
+</div>
+<div id="product-regel" class="paragraph">
+<p><strong>7. Produkte von Funktionen bilden jeweils eigene Klassen.</strong></p>
+</div>
+<div class="paragraph">
+<p>\(n \cdot log(n) \in O(n \cdot log(n))\)</p>
+</div>
+<div class="paragraph">
+<p>\(2^n \cdot n^2 \in O(2^n \cdot n^2)\)</p>
+</div>
+<div class="paragraph">
+<p>Produkte von Funktionen sind in der Komplexitätsklasse des Produkts.
+Das heisst, Du kannst daran nichts vereinfachen, es wird aber auch nicht komplexer: \(f \cdot g \in O(f \cdot g)\).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_programmlaufzeitanalyse">6. Programmlaufzeitanalyse</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_rekapitulation_wie_gehst_du_vor">6.1. Rekapitulation: Wie gehst Du vor?</h3>
+<div class="paragraph">
+<p>Aus den vorangegangenen Kapiteln solltest Du folgende Dinge gelernt haben:</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Um eine Vorstellung davon zu bekommen, wie sich die Laufzeit eines Programms bei wachsender Problemgrösse entwickelt, <em>modellierst</em> Du die Anzahl auszuführender Schritte mit einer mathematischen <em>Funktion</em>.</p>
+</li>
+<li>
+<p>Diese Funktion kannst Du mit den <a href="#o-rechenregeln">Rechenregeln der O-Notation</a> vereinfachen, und so eine asymptotische Komplexitätsklasse ermitteln.</p>
+</li>
+<li>
+<p>Ordne die Komplexitätsklasse in der <a href="#complexity-classes">Tabelle gängiger Komplexitätsklassen</a> ein.
+Dann weisst schon einiges darüber, wie sich die Programmlaufzeit im allgemeinen Vergleich entwickeln wird, wenn Du grössere Aufgaben mit Deinem Programm lösen willst.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In <a href="#count-instructions">Abschnitt 2</a> hast Du recht aufwändig alle ausgeführten Instruktionen während eines Programmlaufs gezählt und diese Anzahl in Abhängigkeit von der Problemgrösse als Funktion beschrieben.</p>
+</div>
+<div class="paragraph">
+<p>Jetzt weisst Du, warum das tatsächlich ausreicht: Der genaue Zeitaufwand für die einzelnen Instruktionen ist letztlich eine <em>Konstante</em> und beeinflusst die Komplexitätsklasse nicht.
+Das Gleiche gilt für die Frage, ob man einzelne Schritte als eine oder mehrere Instruktionen zählen soll.
+Da zeigt die <a href="#sum-regel">Summen-Regel</a>, dass es letztlich nicht darauf ankommt.</p>
+</div>
+<div class="paragraph">
+<p>Mit dem Ziel der asymptotischen Komplexitätsklasse vor Augen, kannst Du sogar noch einfacher vorgehen: Es ist gar nicht nötig, <em>alle</em> Instruktionen zu zählen.
+Es genügt <em>die eine</em> am häufigsten ausgeführte Instruktion zu finden und herauszufinden, wie oft die ausgeführt wird.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Schaue Dir mit diesem Wissen nun noch einmal die Resultate aus <a href="#count-instructions">Abschnitt 2</a> an.</p>
+</div>
+<div class="paragraph">
+<p>Welches sind die jeweils am häufigsten ausgeführten Instruktionen?
+(Schau die Tabellen nochmal an!) Zu welcher Komplexitätsklasse gehören die jeweiligen Programme?</p>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span><span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Am häufigsten wird ausgeführt: <code>i &lt; 3</code>.</p>
+</div>
+<div class="paragraph">
+<p>Laufzeit: \(O(1)\)</p>
+</div>
+<hr>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span><span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">)</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Am häufigsten wird ausgeführt: <code>i &lt; n</code>.</p>
+</div>
+<div class="paragraph">
+<p>Laufzeit: \(O(n)\)</p>
+</div>
+<hr>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="mi">500</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">j</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Am häufigsten wird ausgeführt: <code>j &lt; 500</code>.</p>
+</div>
+<div class="paragraph">
+<p>Laufzeit: \(O(n)\)</p>
+</div>
+<hr>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">j</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Am häufigsten wird ausgeführt: <code>j &lt; n</code>.</p>
+</div>
+<div class="paragraph">
+<p>Laufzeit: \(O(n^2)\)</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_geschachtelte_schleifen_mit_abhängigkeiten_modellieren">6.2. Geschachtelte Schleifen mit Abhängigkeiten modellieren</h3>
+<div class="paragraph">
+<p>Bei den bisherigen Beispielen mit geschachtelten Schleifen war die Anzahl Läufe der inneren Schleifen unabhängig von Variablen der äusseren Schleifen.
+So konntest Du die Anzahl Läufe der inneren Schleife und die der äusseren Schleife unabhängig überlegen und die Resultate einfach multiplizieren.
+Das ist nicht immer so.</p>
+</div>
+<div class="paragraph">
+<p>Hier ist ein Beispiel, bei dem die äussere Schleife die Anzahl Läufe der inneren Schleife über eine Variable beeinflusst, deren Wert schrittweise erhöht wird:</p>
+</div>
+<div id="code-example-2" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="k">for</span><span class="o">(</span><span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">i</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="c1">// Some Code</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die in diesem Beispiel am häufigsten ausgeführte Instruktion ist das Schleifenkriterium der inneren Schleife: <code>j &lt; i</code>.
+Dieser Test wird einmal mehr ausgeführt, als die ganze Schleife selbst, weil ja erkannt werden muss, dass das Ziel erreicht ist.
+Du hast aber auch im <a href="#o-rechenregeln">Abschnitt 5</a> gesehen, dass dieser Unterschied von 1 auf die asymptotische Komplexitätsklasse keinen Einfluss hat.</p>
+</div>
+<div class="paragraph">
+<p>Die Anzahl Schleifenausführungen der inneren Schleife ist vom jeweiligen Wert der Variablen <code>i</code> abhängig, der von der äusseren Schleife jedes Mal geändert wird.</p>
+</div>
+<div class="paragraph">
+<p>In der folgenden Tabelle ist der Ablauf des Programms für <code>n</code>&nbsp;=&nbsp;5 protokolliert.
+Die Tabelle zeigt für jeden Wert von <code>i</code> die jeweiligen Start- und End-Werte für <code>j</code>.
+Daraus ergibt sich die Folge aller Werte für <code>j</code>, mit denen die Anweisungen in der inneren Schleife ausgeführt werden.
+Für die asymptotische Komplexitätsklasse ist die Länge dieser Folge ausschlaggebend, also <em>die Anzahl</em> der Werte, die <code>j</code> zugewiesen werden.</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong><code>i</code></strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>j</code> von</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong><code>j</code> bis vor</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Werte von <code>j</code></strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>Anzahl</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0, 1</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0, 1, 2</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0, 1, 2, 3</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Um die Laufzeit des gesamten Programms abzuschätzen, musst Du wissen, wie oft <em>insgesamt</em> der Programmblock in der innersten Schleife ausgeführt wird.
+Das entspricht <em>der Summe</em> der Zahlen in der hintersten Spalte: \(0 + 1 + 2 + 3 + 4 = 10\).</p>
+</div>
+<div class="paragraph">
+<p>Die Programmanalyse mit so einer Tabelle funktioniert für kleine Probleme, wie hier mit <code>n</code>&nbsp;=&nbsp;5, aber nicht mehr für grosse Werte.</p>
+</div>
+<div class="paragraph">
+<p>Die Tabelle zeigt aber eine Systematik, aus der sich eine allgemeinere Analyse-Methode ableiten lässt.</p>
+</div>
+<div class="paragraph">
+<p>Starte damit zu überlegen, wie oft <em>die innerste Schleife</em> ausgeführt wird.
+Wenn diese Anzahl von veränderlichen Werten abhängt, dann schreibe das genau so auf.
+Du kannst den Zusammenhang ganz explizit als Funktion für die Laufzeit (time \(T\)) der inneren Schleife (\(T_{inner}\)) in Abhängigkeit der Variablen \(i\) formulieren: \(T_{inner}(i)\).</p>
+</div>
+<div class="paragraph">
+<p>Im <a href="#code-example-2">obigen Programmbeispiel</a> entspricht die Anzahl Läufe der inneren Schleife ganz einfach dem jeweils gerade aktuellen Wert der Variablen <code>i</code>: \(T_{inner}(i) = i\).</p>
+</div>
+<div class="paragraph">
+<p>Im folgenden Beispiel ist das anders:</p>
+</div>
+<div id="code-example-3" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span><span class="o">--)</span> <span class="o">{</span>
+    <span class="k">for</span><span class="o">(</span><span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">i</span> <span class="o">*</span> <span class="n">i</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="c1">// Some Code</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die Anzahl der Läufe der inneren Schleife ist in diesem Fall \(i^2\).
+Du erhältst also \(T_{inner}(i)=i^2\).</p>
+</div>
+<div class="paragraph">
+<p>Dieser innere Programmblock wird durch die äussere Schleife <em>mehrfach nacheinander</em> ausgeführt, allerdings mit verschiedenen Werten für die Variable <code>i</code>.
+Um eine Funktion \(T(n)\) für die Gesamtlaufzeit zu erhalten, musst Du diese einzelnen Laufzeiten <em>aufsummieren</em>:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[T(n) = T_{inner}(0) + T_{inner}(1) + T_{inner}(2) + ... + T_{inner}(n-1).\]
+</div>
+</div>
+<div class="paragraph">
+<p>Die Schreibweise mit den Auslassungspunkten (&#8230;&#8203;) ist etwas unhandlich und man kann damit schlecht rechnen.
+Deswegen verwendet man dafür meist die Notation mit <em>Gross-Sigma</em>:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[\sum_{i=0}^{n-1} T_{inner}(i) = T_{inner}(0) + T_{inner}(1) + ... + T_{inner}(n-1).\]
+</div>
+</div>
+<div class="paragraph">
+<p>Für das <a href="#code-example-2">mit der Tabelle oben untersuchte Programmbeispiel</a> kannst Du für \(T_{inner}(i)\) gerade \(i\) einsetzen:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[T(n) = \sum_{i=0}^{n-1} i\]
+</div>
+</div>
+<div class="paragraph">
+<p>Für das <a href="#code-example-3">andere Programmbeispiel</a> setzt Du stattdessen \(i^2\) ein.</p>
+</div>
+<div class="paragraph">
+<p>Du musst aber auch berücksichtigen, für <em>welche Werte von</em> <code>i</code> die innere Schleife "angestossen" wird.
+Bei diesem zweiten Beispiel sind das alle Werte ab <code>n</code> abwärts zählend bis einschliesslich 0.
+Für das Resultat der Summe ist die Reihenfolge allerdings egal und es gilt die Konvention bei <em>Gross-Sigma</em> immer den kleineren Wert unten zu schreiben und den grösseren oben.
+So erhältst Du:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[T(n) = \sum_{i=0}^{n} i^2\]
+</div>
+</div>
+<div class="paragraph">
+<p>Der Vorteil der <em>Gross-Sigma</em>-Schreibweise ist, dass es für solche Summen Formeln gibt.
+Eine davon, die sich lohnt auswendig zu kennen, ist bekannt als <em>Summenformel von Gauss</em>:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[\sum_{i=1}^{n} i = \frac{n \cdot (n+1)}{2}\]
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Wenn Du mit der Schreibweise und dem Rechnen mit der <em>Gross-Sigma</em>-Notation noch nicht geübt bist, hilft Dir vielleicht das Blatt <a href="resources/Keine Angst vor Gross-Sigma.pdf" target="_blank" rel="noopener">Keine Angst vor Gross-Sigma</a> weiter, auf dem wir Rechenregeln und auch ein paar nützliche Summenformeln aufgelistet haben.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Setzt Du diese Schritte für das erste unserer beiden Programme zusammen, erhältst Du:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[T(n) = \sum_{i=0}^{n-1} i = \frac{(n-1) \cdot n}{2} = \frac{n^2}{2} - \frac{n}{2}\]
+</div>
+</div>
+<div class="paragraph">
+<p>Zusammen mit der <a href="#polynom-regel">Regel für die asymptotische Komplexität von Polynomen</a> führt das dann schliesslich zu:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[T(n) = \frac{n^2}{2} - \frac{n}{2} \in O(n^2)\]
+</div>
+</div>
+<div class="paragraph">
+<p>Etwas anders sieht der Fall aus für das zweite Beispielprogramm:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[T(n) = \sum_{i=0}^{n} i^2 = \frac{n^3}{3} + \frac{n^2}{2} + \frac{n}{6} \in O(n^3)\]
+</div>
+</div>
+<div class="paragraph">
+<p>Die beiden Beispiele zeigen, dass eine beliebte Faustregel zur Bestimmung von Komplexitätsklassen mit Vorsicht zu geniessen ist.
+Manchmal&#8201;&#8212;&#8201;aber eben nicht in unserem zweiten Beispiel&#8201;&#8212;&#8201;kannst Du die Komplexitätsklasse einfach dadurch ablesen, dass Du zählst, wie viele Schleifen ineinander geschachtelt sind.</p>
+</div>
+<div class="paragraph">
+<p>Für Programme wie eine Matrix-Multiplikation funktioniert das gut.
+Nimm zur Vereinfachung an, die Matrizen <code>m1</code> und <code>m2</code> seien quadratisch mit Dimension <code>n</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="k">for</span> <span class="o">(</span><span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">j</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">for</span> <span class="o">(</span><span class="n">k</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">k</span><span class="o">++)</span> <span class="o">{</span>
+            <span class="n">m3</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">j</span><span class="o">]</span> <span class="o">+=</span> <span class="n">m1</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">k</span><span class="o">]</span> <span class="o">*</span> <span class="n">m2</span><span class="o">[</span><span class="n">k</span><span class="o">][</span><span class="n">j</span><span class="o">];</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Hier sind drei Schleifen ineinander geschachtelt und aus der Multiplikation der Laufzeiten (jeweils <code>n</code>) ergibt sich ein Polynom dritten Grades:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[T(n) \in O(n^3)\]
+</div>
+</div>
+<div class="paragraph">
+<p>Betrachte zum Schluss dieses Abschnitts noch dieses Programm.
+In welche Komplexitätsklasse fällt es?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">j</span> <span class="o">*</span> <span class="n">j</span> <span class="o">&lt;=</span> <span class="n">i</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// do something here</span>
+        <span class="n">j</span><span class="o">++;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Notiere zunächst die Funktion \(T(n)\) als Summe.
+(Denke daran, mit \(T_{inner}(i)\) zu beginnen.) Vermutlich brauchst Du danach etwas Hilfe mit der Summenformel.
+Die findest Du in der <em>Lösung</em>.</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="stemblock">
+<div class="content">
+\[T_{inner}(i) = \sqrt(i)\]
+</div>
+</div>
+<div class="stemblock">
+<div class="content">
+\[T(n) = \sum_{i=1}^{n} \sqrt{i}\]
+</div>
+</div>
+<div class="paragraph">
+<p>Mithilfe der Summenformel</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[\sum_{i=1}^{n} \sqrt{i} ≈ \frac{2}{3} n^\frac{3}{2}\]
+</div>
+</div>
+<div class="paragraph">
+<p>erhältst Du:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[T(n) \in O(n^\frac{3}{2}) = O(n \sqrt{n})\]
+</div>
+</div>
+<div class="paragraph">
+<p>Wo würdest Du diese Klasse in der <a href="#_gängige_komplexitätsklassen_und_deren_anwendungen">Tabelle gängiger Komplexitätsklassen</a> einordnen?</p>
+</div>
+</div>
+</details>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p><strong>Programme mit geschachtelten Schleifen analysieren - so gehst Du vor</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Analysiere zunächst nur die <em>innerste</em> Schleife. <em>Ignoriere</em> dabei zunächst das Programm darum herum.</p>
+<div class="paragraph">
+<p>Modelliere das Verhalten mit einer <em>mathematischen Funktion</em> \(T_{inner}(...)\).
+Modelliere <em>alle</em> Variablen, die das Verhalten dieses Programmstücks beeinflussen, als <em>Parameter dieser Funktion</em>.</p>
+</div>
+</li>
+<li>
+<p>Modelliere <em>die jeweils nächste, weiter aussen liegende Schleife</em> als <em>Summe von Funktionswerten \(T_{inner}\)</em>.
+Setze für Parameter von \(T_{inner}(...)\), denen in der gerade betrachteten Schleife pro Aufruf Werte zugewiesen sind, diese Werte ein.</p>
+<div class="paragraph">
+<p>So erhältst Du eine neue Funktion \(T(...)\) evtl. mit weniger Parametern.</p>
+</div>
+<div class="paragraph">
+<p>Oft eignet sich für diesen Schritt die Schreibweise mit dem Summenzeichen \(\sum\).</p>
+</div>
+</li>
+<li>
+<p><em>Wiederhole Punkt 2</em>, bis Du das <em>gesamte Programm modelliert</em> hast.
+Leite die dann immer noch verbliebenen Parameter aus der Problemgrösse ab.</p>
+</li>
+<li>
+<p>Vereinfache die schliesslich so erhaltene Funktion \(T(...)\) z.&nbsp;B. mit Formeln und Rechenregeln von <a href="resources/Keine Angst vor Gross-Sigma.pdf" target="<em>blank">Keine Angst vor Gross-Sigma</a> und ermittle z.&nbsp;B. mit den <a href="#o-rechenregeln">Rechenregeln der O-Notation</a> die _asymptotische Komplexitätsklasse</em>.</p>
+</li>
+<li>
+<p>Ziehe aus dieser Komplexitätsklasse <em>Schlüsse über das Wachstumsverhalten</em> Deines Programms bei zunehmender Problemgrösse.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_worst_best_und_average_case">7. Worst, Best und Average Case</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Betrachte als Beispiel folgende Aufgabe: Suche in einem Array <code>a</code> den kleinsten Index <code>i</code> für den gilt: <code>a[i]</code> = 42.</p>
+</div>
+<div class="paragraph">
+<p>Das lässt sich leicht mit dem Muster der sequenziellen Suche erledigen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">a</span><span class="o">.</span><span class="na">length</span> <span class="o">&amp;&amp;</span> <span class="n">a</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">!=</span> <span class="mi">42</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Im Vergleich zu den bisher in diesem Kapitel untersuchten Programmen gibt es aber einen wichtigen Unterschied:
+Wie oft wird die <code>while</code>-Schleife ausgeführt?
+Wie würdest Du den Laufzeitaufwand des Programms mit der O-Notation beschreiben?</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Das lässt sich nicht genau beantworten, denn je nachdem, ob im Array der Wert 42 überhaupt, eher am Ende oder eher am Anfang enthalten ist, wird die Schleife öfter oder weniger oft ausgeführt.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Betrachte dazu folgende Situationen:</p>
+</div>
+<div id="fig:worst" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/worst.png" alt="worst" width="800">
+</div>
+<div class="title">Abbildung 5. Die gesuchte Zahl ist im Array nicht enthalten.</div>
+</div>
+<div id="fig:best" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/best.png" alt="best" width="800">
+</div>
+<div class="title">Abbildung 6. Die gesuchte Zahl findet sich an der ersten Position im Array.</div>
+</div>
+<div id="fig:ave" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/ave.png" alt="ave" width="800">
+</div>
+<div class="title">Abbildung 7. Es werden mehrmals hintereinander verschiedene Elemente gesucht, deren Position nicht vorhersagbar ist.</div>
+</div>
+<div class="paragraph">
+<p>In den bisher betrachteten Programmbeispielen, war die Laufzeit immer <em>nur</em> von der Problemgrösse abhängig, aber nie von den Daten selbst.
+Das ist hier anders.
+Die Laufzeit hängt davon ab, ob und wenn wo in der abzusuchenden Sequenz sich ein "Treffer" ergibt.</p>
+</div>
+<div class="paragraph">
+<p>Um die Frage nach der asymptotischen Laufzeitkomplexität zu beantworten, musst Du also zunächst klären, für welche Situation die Antwort gesucht ist.
+Zu unterscheiden sind:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Worst Case</em>: Der ungünstigste Fall bzw. der maximal zu erwartende Aufwand.<br>
+Eine solche Situation ist dann ausschlaggebend, wenn die Analyse zeigen muss, mit welchem Aufwand in jedem Fall eine Lösung der Aufgabe möglich ist.<br>
+Die <em>Worst Case Analyse</em> untersucht die Situationen, in denen das Programm die maximale Anzahl Schritte macht.<br>
+Bei der sequenziellen Suche beispielsweise tritt dieser Fall ein, wenn die <code>while</code>-Schleife erst beendet wird, wenn <code>i &lt; a.length</code> nicht mehr gilt.
+Das passiert, wenn das gesuchte Element gar nicht in der Sequenz zu finden ist.
+Die Laufzeit fällt dann in \(O(n)\).</p>
+</li>
+<li>
+<p><em>Best Case</em>: Der günstigste Fall bzw. der minimal zu erwartende Aufwand.<br>
+Eine solche Situation ist dann ausschlaggebend, wenn zu erwarten ist, dass die zu bearbeitenden Daten so strukturiert sind, dass sich die Aufgabe auf spezielle Art schnell erledigen lässt.
+Algorithmen, die von dieser Situation Gebrauch machen können, haben dann einen Vorteil gegenüber Verfahren, bei denen das nicht der Fall ist.
+Die <em>Best-Case-Analyse</em> untersucht die Situationen, in denen das Programm die minimale Anzahl Schritte macht.<br>
+Bei der sequenziellen Suche beispielsweise tritt dieser Fall ein, wenn die <code>while</code>-Schleife bei der ersten möglichen Gelegenheit beendet wird, weil <code>a[i] != 42</code> nicht gilt.
+Das passiert, wenn das gesuchte Element gerade am Anfang der Sequenz zu finden ist.
+Die Laufzeit fällt dann in \(O(1)\).</p>
+</li>
+<li>
+<p><em>Average Case</em>: Der durchschnittlich zu erwartende Fall.<br>
+Wird das Programm sehr oft und in unterschiedlichen Situationen ausgeführt, stellt sich die Frage, was der zu erwartende durchschnittliche Aufwand ist.
+Das beantwortet die <em>Average-Case-Analyse</em>, die jedoch meist weniger leicht fällt als die von Worst oder Best Case.
+Sie benötigt die Mittel der Wahrscheinlichkeitsrechnung und als Ausgangslage eine <em>Wahrscheinlichkeitsverteilung</em> der verschiedenen möglichen Fälle.
+<br>
+<br>
+Im Fall der sequenziellen Suche stellt sich dazu einerseits die Frage, wie oft nach Elementen gesucht wird, die gar nicht in der Sequenz vorhanden sind, oder andersherum formuliert, mit welcher Wahrscheinlichkeit das gesuchte Element überhaupt gefunden wird.
+Die zweite Frage ist, wie verschiedene Elemente auf die Plätze verteilt sind.
+Hier kann man oft annehmen, dass alle <code>n</code> Plätze gleich wahrscheinlich sind, oder andersherum, dass für jeden Platz \(i\) die Wahrscheinlichkeit das Element dort das erste Mal anzutreffen gerade \(\frac{1}{n}\) ist.<br>
+<br>
+Die im Mittel zu erwartende Anzahl Schleifendurchläufe berechnest Du dann als Summe der mit der jeweiligen Wahrscheinlichkeit gewichteten Anzahl Schleifenläufe für jeden Platz:</p>
+</li>
+</ul>
+</div>
+<div class="stemblock">
+<div class="content">
+\[\sum_{i=0}^{n-1} (\frac{1}{n} \cdot (i+1)) = \frac{1}{n} \cdot \sum_{i=1}^{n} i = \frac{n \cdot (n+1)}{2n} = \frac{n+1}{2} \in O(n)\]
+</div>
+</div>
+<div class="paragraph">
+<p><em>Average Case Analyse</em> werden wir im Modul <em>Programmieren 1</em> nicht weiter vertiefen.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_komplexitätsklassen_und_kleine_problemgrössen">8. Komplexitätsklassen und kleine Problemgrössen</h2>
+<div class="sectionbody">
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Das Mass der Asymptotischen Komplexität mit seiner O-Notation wurde bewusst so definiert, dass es für Problemgrössen etwas aussagt, die gegen unendlich wachsen.
+Das passt insofern zur Praxis, als Algorithmen auf immer grössere Probleme angewendet werden und ein Mass für den Zuwachs der Rechenzeit (oder des Bedarfs an anderen Ressourcen wie Speicher) dann wichtig ist.
+Ausserdem ist oft der Grenzwert \(n_0\) aus der Definition der O-Notation genügend klein, um von realen Problemgrössen bereits überschritten zu werden.</p>
+</div>
+<div class="paragraph">
+<p>Andererseits erklärt diese Grenze bei \(n_0\), warum für kleine Probleme ein asymptotisch effizienter Algorithmus langsamer sein kann, als ein asymptotisch ineffizienter.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Achte auf diese Möglichkeit!</p>
+</div>
+<div id="fig:n0check" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/n0check.png" alt="n0check" width="800">
+</div>
+<div class="title">Abbildung 8. Laufzeit-Modelle von zwei Algorithmen: \(f(n \cdot log_2{n}+40)\) (rot) und \(g(n^2 + 2)\) (grün).</div>
+</div>
+<div class="paragraph">
+<p>Obwohl der Algorithmus mit der Komplexität \(n \cdot log_2{n}+40\) in die effizientere Komplexitätsklasse \(O(n \cdot log(n))\) fällt, wird er bei einer kleinen Problemgrösse, vom Algorithmus mit der Komplexität \(n^2 + 2\), welcher in die schneller wachsende Komplexitätsklasse \(O(n^2)\) fällt, überholt.</p>
+</div>
+<div class="paragraph">
+<p>Falls Schnittpunkt der Funktionen bekannt ist oder sich einigermassen genau abschätzen lässt, kann man sich dies zunutze machen und einen Cutoff im Code einführen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span><span class="o">(</span><span class="n">n</span> <span class="o">&lt;</span> <span class="no">CUTOFF</span><span class="o">){</span>
+    <span class="n">algoN2</span><span class="o">(...);</span> <span class="c1">// faster until CUTOFF</span>
+<span class="o">}</span>
+<span class="k">else</span> <span class="o">{</span>
+    <span class="n">algoNLogN</span><span class="o">(...);</span> <span class="c1">// faster after CUTOFF</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_zum_abschluss_analyse_des_motivations_beispiels">9. Zum Abschluss: Analyse des Motivations-Beispiels</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Nun kannst Du den Kreis schliessen und die Programme <a href="#prime-testing">vom Anfang</a> nochmals anschauen.</p>
+</div>
+<div class="paragraph">
+<p>Die Methode <code>isPrime</code> ist jeweils eine sequenzielle Suche nach dem kleinsten Teiler.
+Ein genaues Modell, wann diese Suche genau abbricht, ist zu schwierig zu finden, da Primzahlen sehr unregelmässig verteilt sind.
+Beschränke Dich daher auf eine Worst Case Analyse.</p>
+</div>
+<div class="paragraph">
+<p>Die Worst Case Laufzeit der fünf Versionen von <code>isPrime</code> zur Suche eines Teilers von <code>x</code> lassen sich durch die folgenden Funktionen beschreiben: \(f_1(x)=x\), \(f_2(x) = \frac{x}{2}\), \(f_3(x) = \frac{x}{4}\), \(f_(x)=\frac{x}{6}\), \(f_5(x)=\sqrt{x}\).</p>
+</div>
+<div class="paragraph">
+<p>Da konstante Faktoren auf die asymptotische Komplexitätsklasse keinen Einfluss haben, gehören die Funktionen \(f_1(n)\) bis \(f_4(n)\) allesamt zu \(O(n)\).
+Für alle vier Programme gilt deswegen gleichermassen, dass sie auf eine Verdoppelung der Problemgrösse mit einer Verdoppelung der Laufzeit reagieren.</p>
+</div>
+<div class="paragraph">
+<p>Anders sieht es bei dem fünften Programm aus.
+Es gilt \(f_5(n) \in O(\sqrt{n})\).</p>
+</div>
+<div class="paragraph">
+<p>Es gilt: \(\frac{\sqrt{2n}}{\sqrt{n}} = \sqrt{\frac{2n}{n}}=\sqrt{2}=1.41421...\).
+Diese Rechnung zeigt, dass bei einer Verdoppelung der Problemgrösse die Zeit nur um den Faktor 1.41421&nbsp;&#8230;&#8203; anwächst. <a href="#plot_isprime_o">Abbildung 9</a> zeigt diese Verhältnisse.
+Auch für anwachsende Werte bleibt \(f_5\) vergleichsweise nahe bei der x-Achse, während sich die Geraden von \(f_1\) bis \(f_4\) klar davon entfernen.</p>
+</div>
+<div id="plot_isprime_o" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/plot_isprime_o.png" alt="plot isprime o">
+</div>
+<div class="title">Abbildung 9. <strong>Funktionen \(f_1\) bis \(f_5\)</strong></div>
+</div>
+<div class="paragraph">
+<p>Noch deutlicher wird dieser Unterschied, wenn Du in <a href="#plot-million-primes-o">Abbildung 10</a> die Summen der Funktionen betrachtest, entsprechend der Berechnung aller Primzahlen bis zur Grenze <code>n</code>.
+Hier kannst Du gut den Unterschied zwischen dem Wachstum <em>irgendeiner</em> quadratisch anwachsenden Funktion zu einer Funktion aus \(O(n\sqrt{n})\) erkennen.</p>
+</div>
+<div id="plot-million-primes-o" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/plot-million-primes-o.png" alt="plot million primes o">
+</div>
+<div class="title">Abbildung 10. <strong>Summen der Funktionswerte von \(f_1\) bis \(f_5\)</strong></div>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

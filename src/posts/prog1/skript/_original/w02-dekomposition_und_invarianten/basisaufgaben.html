@@ -1,0 +1,823 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Basisaufgaben - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Basisaufgaben">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w02-dekomposition_und_invarianten/basisaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w02-dekomposition_und_invarianten/basisaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    
+</head>
+
+<body class="layout--single wide" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/" class="active">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/basisaufgaben.html" class="active">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben: Grundlegende Sortierverfahren
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w02-dekomposition_und_invarianten/challengeaufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Basisaufgaben">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w02-dekomposition_und_invarianten/basisaufgaben.html" itemprop="url">Basisaufgaben
+</a>
+          </h1>
+          
+    <a href="basisaufgaben.pdf"
+       class="pdf-download" download="Basisaufgaben.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+        <div>
+          <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>In folgenden Aufgaben kannst Du die Inhalte aus dem <a href="lernprogramm.html" target="_blank" rel="noopener">Lernprogramm</a> einüben und prüfen, ob Du alles verstanden hast.
+Schritte zur Lösung der ersten Aufgabe hast Du ja mit dem Lernprogramm schon gemacht.</p>
+</div>
+<div class="paragraph">
+<p>Du findest hier kleine Aufgaben, die Du am besten mit Stift und Papier löst, da es nicht viel zu schreiben, sondern vor allem zu denken gilt.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="number_parsing_task">1. Eine Zahl aus einem String lesen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><em>Das Resultat dieser Aufgabe ist idealerweise ein kompaktes elegantes Programm, das Du (nachher) kennen und verstehen solltest.</em></p>
+</div>
+<div class="paragraph">
+<p>Programmiere eine Java-Methode <code>int&nbsp;extractNumber(String&nbsp;s)</code>, die im String <code>s</code>, eine (genauer: die <em>erste</em>) Dezimalzahl als <code>int</code> extrahiert.</p>
+</div>
+<div class="paragraph">
+<p>Alle weiteren Zahlen, die möglicherweise in <code>s</code> enthalten sind, sollen ignoriert werden.</p>
+</div>
+<div class="paragraph">
+<p>Enthält <code>s</code> gar keine Zahl, soll das Ergebnis <code>0</code> sein.</p>
+</div>
+<div class="paragraph">
+<p>Es kommen nur positive ganze Zahlen vor, deren Wert in den Wertebereich von <code>int</code> passt.
+Dein Programm braucht keine Fehlerbehandlung zu machen, falls das nicht so sein sollte.</p>
+</div>
+<div class="paragraph">
+<p>Beispiele:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="n">extractNumber</span><span class="o">(</span><span class="s">"Gewicht 750g"</span><span class="o">)</span> <span class="o">-&gt;</span> <span class="mi">750</span>
+<span class="n">extractNumber</span><span class="o">(</span><span class="s">"Hier gibt es keine Zahl."</span><span class="o">)</span> <span class="o">-&gt;</span> <span class="mi">0</span>
+<span class="n">extractNumber</span><span class="o">(</span><span class="s">"42 ist die Antwort."</span><span class="o">)</span> <span class="o">-&gt;</span> <span class="mi">42</span>
+<span class="n">extractNumber</span><span class="o">(</span><span class="s">"Dieser String enthält 2 1-stellige Zahlen."</span><span class="o">)</span> <span class="o">-&gt;</span> <span class="mi">2</span>
+<span class="n">extractNumber</span><span class="o">(</span><span class="s">"Dieser String endet mit 1234"</span><span class="o">)</span> <span class="o">-&gt;</span> <span class="mi">1234</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Verwende eine bereits vorhandene Methode <code>boolean&nbsp;isDigit(char&nbsp;ch)</code> (s.&nbsp;u.) sowie die beiden <code>String</code>-Methoden <code>char&nbsp;s.charAt(int&nbsp;i)</code> und <code>int&nbsp;s.length()</code>.
+Darüber hinaus darf Dein Programm <em>keine Methoden</em> aufrufen.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">boolean</span> <span class="nf">isDigit</span><span class="o">(</span><span class="kt">char</span> <span class="n">ch</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="n">ch</span> <span class="o">&gt;=</span> <span class="sc">'0'</span> <span class="o">&amp;&amp;</span> <span class="n">ch</span> <span class="o">&lt;=</span> <span class="sc">'9'</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="nf">extractNumber</span><span class="o">(</span><span class="nc">String</span> <span class="n">s</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">s</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">isDigit</span><span class="o">(</span><span class="n">s</span><span class="o">.</span><span class="na">charAt</span><span class="o">(</span><span class="n">i</span><span class="o">)))</span> <span class="o">{</span>
+        <span class="n">i</span><span class="o">++;</span>
+    <span class="o">}</span>
+    <span class="kt">int</span> <span class="n">res</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">s</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&amp;&amp;</span> <span class="n">isDigit</span><span class="o">(</span><span class="n">s</span><span class="o">.</span><span class="na">charAt</span><span class="o">(</span><span class="n">i</span><span class="o">)))</span> <span class="o">{</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">res</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="na">charAt</span><span class="o">(</span><span class="n">i</span><span class="o">)</span> <span class="o">-</span> <span class="sc">'0'</span><span class="o">;</span>
+        <span class="n">i</span><span class="o">++;</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">res</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_binäre_suche">2. Binäre Suche</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><em>Mit dieser Aufgabe kannst Du noch einmal Dein Verständnis der binären Suche als vielfältig nutzbares Werkzeug überprüfen.</em></p>
+</div>
+<div class="paragraph">
+<p>Du startest mit einem Array von Wahrheitswerten <code>boolean[]&nbsp;data</code>.
+Darin befinden sich am Anfang lauter <code>false</code>, gefolgt von lauter <code>true</code>.
+Es besteht also eine (einfache) Ordnung in diesem Array:<br>
+<code>{false,&nbsp;false,&nbsp;false,&nbsp;&#8230;&#8203;,&nbsp;false,&nbsp;true,&nbsp;true,&nbsp;true,&nbsp;&#8230;&#8203;,&nbsp;true}</code></p>
+</div>
+<div class="paragraph">
+<p>Du sollst mittels binärer Suche ermitteln, wie viele <code>false</code> in <code>data</code> enthalten sind.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Wie sieht das Programm aus, wenn Du von folgender Invarianten ausgehst (genau lesen!):</p>
+<div class="paragraph">
+<p><em>Alle Werte in <code>data</code> mit Index kleiner oder gleich <code>i</code> sind <code>false</code><br>
+und alle Werte in <code>data</code> mit Index grösser als <code>j</code> sind <code>true</code></em>.</p>
+</div>
+<div class="paragraph">
+<p>Skizziere die relevanten Situationen rasch mit Stift auf Papier und leite daraus die Elemente des Programs ab.</p>
+</div>
+</li>
+<li>
+<p>In Java wird das Resultat einer ganzzahligen Division auf den ganzzahligen Anteil beschränkt, allfällige Nachkommastellen werden "abgeschnitten". <code>7&nbsp;/&nbsp;2</code> ergibt 3, <code>-7&nbsp;/&nbsp;2</code> ergibt -3.</p>
+<div class="paragraph">
+<p>Warum funktioniert die Version aus a) nicht mit <code>int&nbsp;m&nbsp;=&nbsp;(i&nbsp;+&nbsp;j)&nbsp;/&nbsp;2;</code> aber mit <code>int&nbsp;m&nbsp;=&nbsp;(i&nbsp;+&nbsp;j&nbsp;+&nbsp;1)&nbsp;/&nbsp;2;</code>?</p>
+</div>
+<div class="paragraph">
+<p>Spiele beide Varianten einmal für den Fall durch, dass gilt <code>i&nbsp;+&nbsp;1&nbsp;==&nbsp;j</code> und <code>data[i]</code> den Wert <code>false</code> enthält.</p>
+</div>
+</li>
+<li>
+<p>Beantworte sowohl für die Programm-Version im Lernprogramm als auch für die aus a), welche Resultate die Programme für die folgenden Fälle liefern.
+Entsprechen diese Resultate den dann zu erwartenden Ergebnissen oder braucht es Fallunterscheidungen mit Spezialbehandlungen?</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>data.length&nbsp;==&nbsp;0</code></p>
+</li>
+<li>
+<p><code>data</code> enthält nur <code>false</code> (bzw. für alle <code>x</code> gilt <code>E(x)</code>)</p>
+</li>
+<li>
+<p><code>data</code> enthält nur <code>true</code> (bzw. für alle <code>x</code> gilt <code>¬E(x)</code>)</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Die Skizze zeigt Index-Werte für die Grenzen-Markierung:</p>
+<div class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/base_task_binsearch_invariant_a.png" alt="base task binsearch invariant a" width="80%">
+</div>
+</div>
+<div class="paragraph">
+<p>Daraus ergibt sich dieses Programm:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="nf">binsearch</span><span class="o">(</span><span class="kt">boolean</span><span class="o">[]</span> <span class="n">data</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="o">;</span>
+    <span class="kt">int</span> <span class="n">j</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="na">length</span> <span class="o">-</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">!=</span> <span class="n">j</span><span class="o">)</span> <span class="o">{</span>
+        <span class="kt">int</span> <span class="n">m</span> <span class="o">=</span> <span class="o">(</span><span class="n">i</span> <span class="o">+</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="k">if</span> <span class="o">(!</span><span class="n">data</span><span class="o">[</span><span class="n">m</span><span class="o">])</span> <span class="o">{</span>
+            <span class="n">i</span> <span class="o">=</span> <span class="n">m</span><span class="o">;</span>
+        <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Für \(i+1=j\) ergibt <code>m&nbsp;=&nbsp;(i&nbsp;+&nbsp;j)&nbsp;/&nbsp;2</code> für <code>m</code> \((2 \cdot i+1)/2\), was in Java-Ganzzahlarithmetik gerade wieder den Wert von <code>i</code> ergibt.</p>
+<div class="paragraph">
+<p>Gilt nun noch <code>!data[m]</code>, besteht die einzige Operation in der Schleife darin, diesen Wert wieder an <code>i</code> zuzuweisen.
+Das heisst, es ändert sich nichts am Zustand der Variablen.
+Das Programm macht keinen Fortschritt mehr, sondern befindet sich in einer Endlosschleife.</p>
+</div>
+<div class="paragraph">
+<p><code>m&nbsp;=&nbsp;(i&nbsp;+&nbsp;j&nbsp;+&nbsp;1)&nbsp;/&nbsp;2</code> hingegen berechnet für <code>m</code> \((2 \cdot i+2)/2=i+1\).
+Damit wird im Fall <code>!data[m]</code> der Wert von <code>i</code> vergrössert.</p>
+</div>
+<div class="paragraph">
+<p>Zwar gilt jetzt \(m = j\), aber für den Fall <code>data[m]</code> wird <code>j&nbsp;=&nbsp;m&nbsp;-&nbsp;1</code> ausgeführt und dabei der Wert von <code>j</code> unbedingt verändert.</p>
+</div>
+</li>
+<li>
+<p>Edge Cases:</p>
+<div class="paragraph">
+<p>Alle korrekt implementierten Varianten der Binären Suche funktionieren in den genannten Spezialfällen korrekt.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_effiziente_potenzberechnung">3. Effiziente Potenzberechnung</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Wie viele Schleifenläufe braucht man mindestens um \(5^{25}\) zu berechnen?
+Das Resultat ist immerhin eine recht grosse Zahl (298'023'223'876'953'125).
+Java kann solche Zahlen nicht mehr im Typ <code>int</code> darstellen, aber der Datentyp <code>long</code> reicht aus.</p>
+</div>
+<div class="paragraph">
+<p>Eine offensichtliche Lösung wäre, in einer Schleifenanweisung in 24 Durchläufen immer wieder mit 5 zu multiplizieren.</p>
+</div>
+<div class="paragraph">
+<p>Tatsächlich lässt sich die Aufgabe aber auch mit deutlich weniger Schleifendurchläufen lösen.</p>
+</div>
+<div class="paragraph">
+<p>Dazu muss Du folgenden mathematischen Zusammenhang zwischen ganzzahligen Variablen <code>long&nbsp;x</code>, <code>long&nbsp;b</code> und <code>int&nbsp;e</code> verwenden:</p>
+</div>
+<div class="paragraph">
+<p>Falls \(e\) ungerade: \(x \cdot b^e = (x \cdot b) \cdot b^{e-1}\)<br>
+und falls \(e\) gerade: \(x \cdot b^e = x \cdot (b \cdot b)^{e / 2}\)</p>
+</div>
+<div class="paragraph">
+<p>Kannst Du daraus ein Programm (zum Gebrauch in einer Schleife) ableiten, dass den Wert von <code>e</code> verkleinert, den Wert von \(x \cdot b^e\) aber unverändert lässt?</p>
+</div>
+<div class="paragraph">
+<p>Jetzt musst Du nur noch wissen, dass \(b^0 = 1\), um daraus ein Programm mit einer Schleife zu machen, das in der Variablen <code>x</code> den Wert von \(b^e\) berechnet.</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">long</span> <span class="nf">power</span><span class="o">(</span><span class="kt">long</span> <span class="n">b</span><span class="o">,</span> <span class="kt">int</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">long</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="o">;</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">e</span> <span class="o">!=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">e</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">!=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">b</span><span class="o">;</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">e</span> <span class="o">-</span> <span class="mi">1</span><span class="o">;</span>
+        <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span><span class="o">;</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">e</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">x</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

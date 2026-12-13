@@ -1,0 +1,1741 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Lernprogramm - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Lernprogramm">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w06-listen-sets-maps/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w06-listen-sets-maps/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/" class="active">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w06-listen-sets-maps/lernprogramm.html" class="active">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w06-listen-sets-maps/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w06-listen-sets-maps/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w06-listen-sets-maps/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Lernprogramm">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w06-listen-sets-maps/lernprogramm.html" itemprop="url">Lernprogramm
+</a>
+          </h1>
+          
+    <a href="lernprogramm.pdf"
+       class="pdf-download" download="Lernprogramm.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_collections_sammlungen_von_objekten">1. Collections: Sammlungen von Objekten</a></li><li><a href="#_lists">2. Lists</a><ul><li><a href="#motivation">2.1. Motivation</a></li><li><a href="#_arrays_sind_statisch">2.2. Arrays sind statisch</a></li><li><a href="#_listen_sind_dynamisch">2.3. Listen sind dynamisch</a></li><li><a href="#_java_klasse_arraylist">2.4. Java-Klasse ArrayList</a><ul><li><a href="#unterschiede_array_list">2.4.1. Wesentliche Unterschiede zwischen Arrays und ArrayList</a></li><li><a href="#arraylist-operations">2.4.2. Weitere Operationen auf ArrayList</a></li></ul></li></ul></li><li><a href="#_sets">3. Sets</a></li><li><a href="#maps">4. Maps</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_collections_sammlungen_von_objekten">1. Collections: Sammlungen von Objekten</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Schon <a href="../w03-objekte-klassen/lernprogramm.html#webshop">bei den ersten Zeichnungen von Objektdiagrammen</a> mussten immer wieder Referenzen auf mehrere Objekte dargestellt werden.
+In den Programmieraufgaben haben wir Arrays verwendet, um beispielsweise Referenzen auf mehrere Lampen in einem Raum-Objekt speichern zu können, oder um eine wechselnde Anzahl von Bällen eines Pong-Spiels zusammenzuhalten.</p>
+</div>
+<div class="paragraph">
+<p>Für derartige Aufgaben gibt es in wohl allen Programmiersprachen spezielle <em>Sammlungstypen</em> (englisch. <em>Collections</em>).
+Werte solcher Datentypen sind eben gerade <em>(An-)Sammlungen</em> einer unterschiedlichen Anzahl von Objekten.</p>
+</div>
+<div class="paragraph">
+<p>In Java sind <em>Collections</em> als Klassen für Objekte im <em>Collection Framework</em> programmiert.
+In anderen Sprachen, z.B. Python, sind solche Datentypen direkt in die Sprache integriert.</p>
+</div>
+<div class="paragraph">
+<p>Es gibt drei wesentliche Grundtypen von <em>Collections</em>, die sich dadurch unterscheiden, wie die Daten organisiert sind: <em>Liste</em>, <em>Menge</em> und <em>Map</em>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_lists">2. Lists</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="motivation">2.1. Motivation</h3>
+<div class="paragraph">
+<p>Bei unserer <a href="../w04-objekte-verbinden-kapseln/vertiefungsaufgaben.html#_smart_home" target="_blank" rel="noopener">SmartHome-Aufgabe</a> sind wir davon ausgegangen, dass sich am einmal konfigurierten <code>Home</code> nichts mehr verändert.
+Es wäre doch aber denkbar, dass einmal in einem Raum eine Lampe entfernt oder in einem anderen eine neue montiert wird.</p>
+</div>
+<div class="paragraph">
+<p>Um ein solches Szenario zu unterstützen, müsste <code>Room</code> mit Methoden wie <code>void&nbsp;removeLamp(int&nbsp;index)</code> und <code>void&nbsp;installLamp(Lamp&nbsp;l)</code> erweitert werden.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">class</span> <span class="nc">Room</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="nc">Lamp</span><span class="o">[]</span> <span class="n">lamps</span><span class="o">;</span>
+    <span class="kd">public</span> <span class="nf">Room</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="nc">Lamp</span><span class="o">[]</span> <span class="n">lamps</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">lamps</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Lamp</span><span class="o">[</span><span class="n">lamps</span><span class="o">.</span><span class="na">length</span><span class="o">];</span>
+        <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">lamps</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+            <span class="k">this</span><span class="o">.</span><span class="na">lamps</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">=</span> <span class="n">lamps</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="nc">Lamp</span><span class="o">[]</span> <span class="nf">getLamps</span><span class="o">()</span> <span class="o">{</span> <span class="o">...</span> <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">installLamp</span> <span class="o">(</span><span class="nc">Lamp</span> <span class="n">l</span><span class="o">)</span> <span class="o">{</span> <span class="o">...</span> <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">removeLamp</span> <span class="o">(</span><span class="kt">int</span> <span class="n">index</span><span class="o">)</span> <span class="o">{</span> <span class="o">...</span> <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Aus Klientenseite sähe das dann beispielsweise so aus:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="c1">// create Hallway with initial lamps</span>
+<span class="nc">Room</span> <span class="n">hallway</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Room</span><span class="o">(</span><span class="s">"Hallway"</span><span class="o">,</span> <span class="k">new</span> <span class="nc">Lamp</span><span class="o">[]{</span>
+        <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Ceiling Lamp"</span><span class="o">,</span> <span class="mf">22.4</span><span class="o">),</span>
+        <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Sofa Lamp"</span><span class="o">,</span> <span class="mf">7.8</span><span class="o">),</span>
+        <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Entry Lamp"</span><span class="o">,</span> <span class="mf">6.6</span><span class="o">),</span>
+        <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Mirror Lamp 1"</span><span class="o">,</span> <span class="mf">3.5</span><span class="o">),</span>
+        <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Mirror Lamp 2"</span><span class="o">,</span> <span class="mf">3.8</span><span class="o">)});</span>
+
+<span class="c1">// install a new "Reading Lamp"</span>
+<span class="n">hallway</span><span class="o">.</span><span class="na">installLamp</span><span class="o">(</span><span class="k">new</span> <span class="nc">Lamp</span><span class="o">(</span><span class="s">"Reading Lamp"</span><span class="o">,</span> <span class="mf">8.3</span><span class="o">));</span>
+
+<span class="c1">// remove old "Entry Lamp"</span>
+<span class="kt">var</span> <span class="n">hallwayLamps</span> <span class="o">=</span> <span class="n">hallway</span><span class="o">.</span><span class="na">getLamps</span><span class="o">();</span>
+<span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">hallwayLamps</span><span class="o">.</span><span class="na">length</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">hallwayLamps</span><span class="o">[</span><span class="n">i</span><span class="o">].</span><span class="na">equals</span><span class="o">(</span><span class="s">"Entry Lamp"</span><span class="o">))</span> <span class="o">{</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span>
+<span class="k">if</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">hallwayLamps</span><span class="o">.</span><span class="na">length</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">hallway</span><span class="o">.</span><span class="na">removeLamp</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Wie würdest Du die Methoden <code>installLamp</code> und <code>removeLamp</code> in <code>Room</code> implementieren?</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Zeichne auf, wie das Array <code>lamps</code> am Anfang und nach jeder der Operationen aussehen muss, damit <code>getLamps()</code> wie gewohnt funktioniert.</p>
+</li>
+<li>
+<p>Was muss man tun dafür?
+Beschreibe in Stichworten die groben Schritte, die es in den Methoden <code>installLamp</code> und der <code>removeLamp</code> braucht.</p>
+</li>
+<li>
+<p>Welche alternativen Lösungsansätze könntest Du Dir vorstellen?</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_arrays_sind_statisch">2.2. Arrays sind statisch</h3>
+<div class="paragraph">
+<p><em>Arrays</em> sind eine hardwarenahe Datenstruktur.
+Technisch handelt es sich schlicht um einen zusammenhängenden Speicherblock.
+Das hat den Vorteil, dass die Operationen darauf jeweils sehr schnell ausgeführt werden können.
+Beispielsweise lässt sich aus dem Index eines Elements sehr einfach und schnell die Speicheradresse berechnen, an der dieses Element zu finden ist.</p>
+</div>
+<div id="array_schema" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/array_schema.png" alt="array schema">
+</div>
+<div class="title">Abbildung 1. In Arrays kann man die Adressen der Elemente aus dem Index direkt berechnen</div>
+</div>
+<div class="paragraph">
+<p>Weil <em>Arrays</em> als Speicherblock praktisch direkt von der Speicherverwaltung der Maschine bezogen werden, können sie nicht verschoben, vergrössert oder verkleinert werden.
+Sie haben eine fixe Grösse, die man bei der Erzeugung festlegt.
+Möchte man die Grösse ändern, um wie in unserem Beispiel Platz für zusätzliche Elemente zu schaffen oder damit die Anzahl Plätze exakt der Anzahl tatsächlich enthaltener Elemente entspricht, muss ein neues Array erzeugt werden.
+Anschliessend müssen alle Elemente dorthin kopiert werden.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_listen_sind_dynamisch">2.3. Listen sind dynamisch</h3>
+<div class="paragraph">
+<p>Listen sind eine verbreitete Art um Informationen zu sammeln und zu präsentieren.
+Sie werden auch in Computer-Programmen häufig als Datenstruktur oder eben <em>Collection</em> von Objekten verwendet.</p>
+</div>
+<div class="paragraph">
+<p>Listen und Arrays haben denselben Informationsgehalt.
+Darin enthaltene Objekte haben</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>eine definierte und</p>
+</li>
+<li>
+<p>beeinflussbare Reihenfolge und</p>
+</li>
+<li>
+<p>sind über ihre Position in der Liste, also einen Index, identifizierbar,</p>
+</li>
+<li>
+<p>können in einer Liste mehrfach enthalten sein.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Es gibt verschiedene Möglichkeiten, Listen zu implementieren.
+Hier geht es aber jetzt ausdrücklich um Implementierungen <em>auf der Basis von Arrays</em>.
+Das ist auch die am meisten genutzte Variante.</p>
+</div>
+<div class="paragraph">
+<p>Ein typisches solches Array-Listen-Objekt hat zwei Variablen: Ein <em>Array</em> als Datenspeicher (<code>elementData</code>) und die <em>Anzahl aktuell enthaltener Elemente</em> (<code>size</code>).
+Die in der Liste enthaltenen Elemente sind dann in <code>elementData[0]</code> bis <code>elementData[size-1]</code> gespeichert, also gerade wie in einem Array von der genau richtigen Grösse <code>size</code>.
+Entsprechende <a href="../w04-objekte-verbinden-kapseln/lernprogramm.html#_klasseninvarianten">Klassen-Invarianten</a> schützen die Einhaltung.</p>
+</div>
+<div id="eingangskontrolle" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/arraylist_schema.png" alt="arraylist schema">
+</div>
+<div class="title">Abbildung 2. <code>ArrayList</code> mit Datenspeicher und Grössenangabe</div>
+</div>
+<div class="paragraph">
+<p>Das tatsächlich verwendete Array kann dann grösser sein als die Anzahl gerade darin gespeicherter Elemente.
+So muss nicht bei jedem Einfügen oder Entfernen eines Elements ein neues Array erzeugt werden.</p>
+</div>
+<div class="paragraph">
+<p>Solche Array-Listen sind beim Programmieren "komfortabler" zu benutzen, weil sie Operationen auf höherem Abstraktionsniveau anbieten, als die maschinennahen Arrays.
+Programme, die das höhere Abstraktionsniveau nutzen, werden kürzer und damit schneller zu überschauen.
+Da diese Abstraktionen aber auch sehr häufig gebraucht werden, lohnt es, sie als fertige Komponente anzubieten.</p>
+</div>
+<div class="paragraph">
+<p>Array-Listen-Objekte kapseln also oft benötigte Operationen, um aus Arrays allgemeinere Listen zu machen.
+Gegenüber Arrays benötigen Listen zusätzliche Laufzeit und zusätzlichen Speicher, aber nur im Rahmen von (eher kleinen) konstanten Faktoren.
+Die asymptotischen Komplexitätsklassen bleiben daher gleich.
+Als Gewinn dieses Trade-Offs kann man mit den Operationen auf höherem Abstraktionsniveau schneller und kürzer programmieren.</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Listen auf Array-Basis lösen das Problem der fixen Array-Grösse natürlich auch dadurch, dass sie gelegentlich neue Arrays erzeugen und alle Elemente umkopieren.
+Wählt man dafür die richtige Vergrösserungsstrategie, wird dieser Zusatzaufwand sich auf die Dauer jedoch nur als (geringer) konstanter Faktor niederschlagen und so kaum auffallen.
+Man sagt auch, der Aufwand wird <em>amortisiert</em>.</p>
+</div>
+<div class="paragraph">
+<p>Konkret bedeutet das, dass der Aufwand, \(n\) Elemente in eine richtig programmierte Liste einzufügen, bei \(O(n)\) bleibt, auch wenn dabei einige Male alle bereits eingefügten Elemente in ein grösseres Array umkopiert werden müssen.
+(Mit einer weniger guten Lösung entsteht Aufwand von \(O(n^2)\).)</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_java_klasse_arraylist">2.4. Java-Klasse <code>ArrayList</code></h3>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Die Java-Bibliothek enthält die Klasse <code>ArrayList</code> für Objekte dieser Art.
+Als Bibliotheksklasse muss sie <em>importiert</em> werden.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kn">import</span> <span class="nn">java.util.ArrayList</span><span class="o">;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die folgende Tabelle zeigt, die wesentlichen Entsprechungen zwischen einem Array <code>arr</code> und einer <code>ArrayList</code> <code>lst</code>.</p>
+</div>
+<table class="tableblock frame-ends grid-none stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Array</th>
+<th class="tableblock halign-left valign-top">ArrayList</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Typ</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lamp[]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ArrayList&lt;Lamp&gt;</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">erzeugen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>new Lamp[n]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>new ArrayList&lt;Lamp&gt;(n)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lesen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>l = arr[i]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>l = lst.get(i)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">schreiben</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>arr[i] = l</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.set(i, l)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Grösse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>arr.length</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.size()</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="unterschiede_array_list">2.4.1. Wesentliche Unterschiede zwischen Arrays und <code>ArrayList</code></h4>
+<div class="paragraph">
+<p>Obwohl diese Deklarationen und Anweisungen auf den ersten Blick recht ähnlich und leicht zu übersetzen aussehen, gibt es doch noch ein paar wesentliche Unterschiede.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Elementare Datentypen nur in Arrays</strong>:<br>
+Bei Array-Deklarationen gibst Du den sogenannten <em>Basistyp</em> an.
+Das ist der Typ der Elemente im Array.
+Da kann entweder ein Objekt-Typ (d.h. eine Klasse, die ja eben einen solchen Typ definiert) wie <code>Lamp</code> oder <code>String</code> stehen oder einer der elementaren Typen wie <code>ìnt</code>, <code>char</code>, <code>double</code> usw.</p>
+<div class="paragraph">
+<p>Bei <code>ArrayList</code> ist der in <code>&lt;&gt;</code> angegebene Typ ein <em>Typ-Argument</em>.
+Dafür können <em>nur Objekt-Typen</em> verwendet werden.
+Der Grund ist, dass <code>ArrayList</code> grundsätzlich Referenzen auf Objekte speichert, wohingegen bei Arrays der Compiler für elementare Typen spezifischen Code erzeugen kann.</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Genau genommen …</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Zur Begriffsklärung:<br>
+Bei Deklarationen von Methoden, Klassen usw. spricht man von <em>Parametern</em>, bei Werte-Zuweisung daran von <em>Argumenten</em>.</p>
+</div>
+<div class="paragraph">
+<p>Die Deklaration der Klasse <code>ArrayList</code> enthält den <em>Typ-Parameter</em> <code>E</code> für den <em>Elementtyp</em>, und die Methode <code>get</code> enthält einen Werte-<em>Parameter</em> <code>index</code>, der die Position des zu lesenden Elements angibt.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="Java">// vereinfacht:
+public class ArrayList&lt;E&gt; {
+    ...
+    public E get(int index) { ... }
+    ...
+    public E set(int index, E element) { ... }
+    ...
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die Methoden <code>E get (int index)</code>, <code>E set (int index, E element)</code> usw. enthalten denselben <em>Typ-Parameter</em> wie die Klasse, um anzuzeigen, dass beim Aufruf von <code>get</code> ein Element des entsprechenden Typs zurückkommt und bei <code>set</code> ein solcher erwartet wird.
+(Das Funktionsresultat von <code>set</code> ist übrigens das Element, das zuvor den Platz an Position <code>i</code> in der Liste belegt hatte und jetzt dort entfernt wurde.)</p>
+</div>
+<div class="paragraph">
+<p>Deklariert man eine Variable vom Typ <code>ArrayList&lt;String&gt;</code>, ist <code>String</code> ein <em>Typ-Argument</em>, das in diesem Kontext dem Parameter <code>E</code> zugewiesen wird.</p>
+</div>
+<div class="paragraph">
+<p>In einer mit <code>new ArrayList&lt;String&gt;</code> erzeugten <code>ArrayList</code>, funktionieren die oben deklarierten Methoden dann wie <code>String get(int index)</code> und <code>String set(int index, String element)</code>.</p>
+</div>
+<div class="paragraph">
+<p>Soweit also alles ziemlich ähnlich zu Arrays.</p>
+</div>
+<div class="paragraph">
+<p>Ach ja: Und in <code>String&nbsp;s&nbsp;=&nbsp;get(0)</code> ist <code>0</code> das <em>Argument</em> für den Werte-Parameter <code>index</code>.</p>
+</div>
+</div>
+</details>
+</li>
+<li>
+<p><strong>Wrapper-Klassen als Rettung:</strong><br>
+Damit Du <code>ArrayList</code>-Objekte (und andere Collections) mit Werten elementarer Datentypen benutzen kannst, gibt es in Java <em>Wrapper-Klassen</em> <code>Integer</code> für <code>int</code>, <code>Character</code> für <code>char</code>, <code>Double</code> für <code>double</code> usw.
+Eine Array-Liste ganzer Zahlen würdest Du also deklarieren als <code>ArrayList&lt;Integer&gt;</code>.</p>
+<div class="paragraph">
+<p>Die <em>Wrapper-Klassen</em> definieren Umwandlungsmethoden <code>valueOf(&#8230;&#8203;)</code> und <code>intValue()</code> bzw. <code>charValue()</code> usw. je nach Datentyp.
+Damit kann zwischen Werten dieser Klassen und der elementaren Datentypen hin- und her konvertiert werden.</p>
+</div>
+<div class="paragraph">
+<p>Die gute Nachricht ist jedoch, dass der Compiler diese Aufrufe fast immer von selbst einfügt, Du Dich also nicht darum zu kümmern brauchst, wie das folgende Beispiel zeigt:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">var</span> <span class="n">list</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;();</span>
+<span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">42</span><span class="o">;</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">42</span><span class="o">);</span>  <span class="c1">// method `add` will be introduced below</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">list</span><span class="o">.</span><span class="na">get</span><span class="o">(</span><span class="mi">0</span><span class="o">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wrapper-Klassen brauchst Du übrigens auch nicht extra zu importieren.
+Du kannst sie einfach benutzen.</p>
+</div>
+</li>
+<li>
+<p><strong>Abkürzungsmöglichkeiten bei der Deklaration und Erzeugung:</strong><br>
+Wenn Du ein Array deklarierst, schreibst Du den Basistyp oft sowohl in die Typ-Deklaration als auch in die <code>new</code>-Anweisung.
+Mit <code>ArrayList</code> könntest Du das analog, aber üblicherweise schreibt man nur das nötige auf.
+Entweder lässt man das Typ-Argument im <code>new</code>-Teil weg (<code>&lt;&gt;</code> musst Du trotzdem hinschreiben), oder man verwendet die Typ-Deklaration mit <code>var</code>, wo zulässig (also nicht für Instanz-Variablen).
+So oder muss in der Variablendeklaration das Typ-Argument aber mindestens einmal vorkommen, damit der Compiler den Typ der Variablen herausfinden kann.</p>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">Double</span><span class="o">&gt;</span> <span class="n">list1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;();</span>
+
+<span class="kt">var</span> <span class="n">list2</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">Double</span><span class="o">&gt;();</span>  <span class="c1">// eher ungebräuchlich</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Argumente im Konstruktor</strong>:<br>
+Dem Konstruktor von <code>ArrayList</code> brauchst Du keine Argumente mitzugeben, Du kannst das aber tun.
+Zwei Varianten sind hier interessant:</p>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Wenn Du schon weisst, wie gross die <code>ArrayList</code> wird, kannst Du diese Grösse als Zahlen-Argument mitgeben.
+Damit lassen sich bei grossen Listen Array-Vergrösserungsschritte vermeiden, weil von vornherein mehr Speicher bereitgestellt wird.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">var</span> <span class="n">myList</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;(</span><span class="mi">125</span><span class="o">);</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic" start="2">
+<li>
+<p>Wenn Du schon ein <em>Collection</em>-Objekt hast, kannst Du das als Argument mitgeben und erhältst eine <em>neue</em> <code>ArrayList</code> mit allen diesen Elementen.
+Das ist eine einfache Möglichkeit, um Kopien von Listen zu erhalten.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">var</span> <span class="n">otherList</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;(</span><span class="n">oldList</span><span class="o">);</span>
+<span class="c1">// type argument will be taken from type of `oldList`</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="arraylist-operations">2.4.2. Weitere Operationen auf <code>ArrayList</code></h4>
+<div class="paragraph">
+<p>Auf <code>ArrayList</code>-Objekten kannst Du noch weitere oft benutzte Operationen aufrufen, die Du für Arrays selbst programmieren müsstest.
+Hier findest Du eine Auswahl der wichtigsten davon.
+Mehr Informationen auch über noch mehr Operationen der Klasse <code>ArrayList</code> findest Du in der <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html" target="_blank" rel="noopener">Java Dokumentation zur Klasse <code>ArrayList</code></a>.</p>
+</div>
+<div class="paragraph">
+<p>Überlege, wie Du die Operationen jeweils selbst programmieren würdest, und welche Laufzeitkomplexitätsklasse Deine Lösungen für allgemeine Fälle hätten, in der Annahme, dass gerade keine Array-Vergrösserung nötig ist.</p>
+</div>
+<div class="paragraph">
+<p>Da auch die Klasse <code>ArrayList</code> keine Magie enthält, fallen die Operationen dort in dieselben Komplexitätsklassen.</p>
+</div>
+<div class="paragraph">
+<p>Für die Beispiele setze jeweils frisch folgende Liste <code>lst</code> voraus mit den Werten [1, 2, 3, 2].</p>
+</div>
+<div class="openblock lib-box">
+<div class="content">
+<table id="tab_listoperations" class="tableblock frame-ends grid-none stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 12.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Methode</th>
+<th class="tableblock halign-left valign-top">Beschreibung</th>
+<th class="tableblock halign-left valign-top">Beispiel &#8594; <code>lst</code> wird zu …</th>
+<th class="tableblock halign-left valign-top">Laufzeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean add (E element)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hänge <code>element</code> am Ende der Liste an.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.add(0)</code> &#8594; <code>true</code><br>
+<code>lst</code> &#8594; [1, 2, 3, 2, 0]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void add (int index, E element)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Füge <code>element</code> an Position <code>index</code> der Liste hinzu. Verschiebe die Elemente dahinter entsprechend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst</code> &#8594; [1, 9, 2, 3, 2]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean remove (int index)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entferne das Element an der Stelle <code>index</code> aus der Liste. Verschiebe die Elemente dahinter entsprechend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.remove(1)</code> &#8594; <code>true</code><br>
+<code>lst</code> &#8594; [1, 3, 2]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean remove (Object o)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entferne das erste Element gleich <code>o</code> aus der Liste. Verschiebe die Elemente dahinter entsprechend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.remove(Integer.valueOf(1))</code> &#8594; <code>true</code><br>
+<code>lst</code> &#8594; [2, 3, 2]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean contains (Object o)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prüft, ob <code>o</code> in der Liste enthalten ist.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.contains(2)</code> &#8594; <code>true</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int indexOf (Object o)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sucht ersten Index, an dem <code>o</code> in der Liste enthalten ist.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.indexOf(2)</code> &#8594; 1</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int size ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anzahl aktuell in der Liste enthaltener Elemente.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.size()</code> &#8594; <code>4</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean isEmpty ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Testet, ob die Liste keine Elemente enthält.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst.isEmpty()</code> &#8594; <code>false</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void clear ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entfernt sämtliche Elemente aus der Liste.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lst</code> &#8594; [ ]</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p><code>add(element)</code>: \(O(1)\)<br>
+<code>add(index, element)</code>, <code>remove(index)</code>,<code>remove(o)</code>, <code>contains(o)</code>, <code>indexOf(o)</code>: \(O(n)\)<br>
+<code>size()</code> <code>isEmpty()</code>, <code>clear()</code>: \(O(1)\)</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Die <code>boolean</code> Resultate der die Liste ändernden Funktionen zeigen an, ob der Inhalt der Liste durch die Operation <em>verändert</em> wurde.
+Wenn eine Funktion gar nicht ausgeführt werden kann, z.B. weil der Index ungültig ist, wird eine Exception geworfen.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Du anstelle eines <em>Arrays</em> ein <code>ArrayList</code>-Objekt verwendest, stehen Dir augenscheinlich "mächtigere" bzw. "komfortablere" Operationen zur Verfügung.
+Auf jeden Fall sind es Operationen, auf einem höheren Abstraktionsniveau.
+Das hilft Programme kürzer zu machen.</p>
+</div>
+<div class="paragraph">
+<p>Gleichzeitig verstecken diese Operationen hinter der Abstraktion aber auch Details, die man sonst explizit sichtbar gemacht hätte.
+Du musst deswegen bisweilen auch hinter die Abstraktion schauen, bzw. genau überlegen, was passiert, wie folgendes Beispiel etwas illustriert.
+Abstraktionen können also gleichzeitig Dinge klarer und unklarer machen.
+🧐</p>
+</div>
+<div class="paragraph">
+<p>Was ist die Ausgabe dieses Programms&#8201;&#8212;&#8201;und warum?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span> <span class="n">list</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;();</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">1</span><span class="o">);</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">2</span><span class="o">);</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">2</span><span class="o">);</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">2</span><span class="o">);</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">2</span><span class="o">);</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">2</span><span class="o">);</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="mi">3</span><span class="o">);</span>
+<span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">list</span><span class="o">.</span><span class="na">size</span><span class="o">();</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">list</span><span class="o">.</span><span class="na">get</span><span class="o">(</span><span class="n">i</span><span class="o">)</span> <span class="o">==</span> <span class="mi">2</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">list</span><span class="o">.</span><span class="na">remove</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">list</span><span class="o">.</span><span class="na">size</span><span class="o">());</span></code></pre>
+</div>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p><strong>Array oder ArrayList?</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Beantworte für Deine Aufgabe:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Bleibt der Inhalt der Datenstruktur über die Zeit hinweg unverändert oder zumindest die Anzahl der Elemente?</p>
+</li>
+<li>
+<p>Ist die Anzahl der Elemente von vornherein bekannt?</p>
+</li>
+<li>
+<p>Müssen auf der Datenstruktur nur einfache Operationen ausgeführt werden, die Du in sehr wenigen Zeilen selbst programmieren kannst oder sehr spezielle Operationen, die Du selbst programmieren musst?</p>
+</li>
+<li>
+<p>Ist der Typ der zu speichernden Elemente elementar?</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Hast Du die meisten oder alle Fragen mit "Ja" beantwortet?
+Dann ist vermutlich ein Array das Richtige für Dein Programm.
+Andernfalls ist vermutlich eine ArrayList besser geeignet.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_sets">3. Sets</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Arrays und Listen sind einfach verständliche Datenstrukturen.
+Die Idee einer Liste mit durchnummerierten Plätzen ist aus dem Alltagsleben gut bekannt.</p>
+</div>
+<div class="paragraph">
+<p>Für manche Anwendungen spielen jedoch Positionen und Reihenfolge von Elementen in einer Ansammlung gar keine Rolle.
+Ein Index als Platznummer ist dann nicht nötig.
+Oft genügt es auch, wenn Elemente nur einmalig enthalten sein können und nicht in unterschiedlicher Anzahl, beispielsweise immer dann, wenn man einfach prüfen können möchte, ob bestimmte Objekte in der Sammlung vorhanden sind.</p>
+</div>
+<div class="paragraph">
+<p>Stelle Dir beispielsweise Eintritts-Tickets zu einer Veranstaltung vor.
+Von diesen wird ein Code gescannt und es muss geprüft werden, ob der gültig ist, d.h. ob ein Ticket mit diesem Code verkauft wurde und ob dieses Ticket nicht schon benutzt wurde.
+Müsstest Du das anhand einer Papierdokumentation prüfen, wäre das sicher eine Liste, auf der Du den Code suchen und nachher streichen könntest.</p>
+</div>
+<div id="eingangskontrolle" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/eingangskontrolle.png" alt="eingangskontrolle" width="60%">
+</div>
+<div class="title">Abbildung 3. Ticketkontrolle anhand einer Liste gültiger Codes</div>
+</div>
+<div class="paragraph">
+<p>In einem Computerprogramm könntest Du die Aufgabe in einer Klasse <code>Tickets</code> lösen, die für den Ticket-Verkauf eine Methode <code>newTicket</code> und für die Eingangskontrolle eine Methode <code>checkIn</code> implementiert.
+Die <em>Klasseninvariante</em> soll dafür sorgen, dass <code>checkIn</code> nur dann Erfolg meldet, wenn ein zuvor durch <code>newTicket</code> verkauftes Ticket zum ersten Mal verwendet wird.</p>
+</div>
+<div id="class_tickets" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kn">import</span> <span class="nn">java.util.ArrayList</span><span class="o">;</span>
+
+<span class="kd">class</span> <span class="nc">Tickets</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">validTickets</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;();</span>
+
+    <span class="kd">private</span> <span class="nc">String</span> <span class="nf">randomString</span><span class="o">()</span> <span class="o">{</span>
+        <span class="c1">// returns some randomly generated String</span>
+    <span class="o">}</span>
+
+    <span class="c1">// generate and register a unique string representing a ticket</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">newTicket</span><span class="o">()</span> <span class="o">{</span>
+        <span class="kt">var</span> <span class="n">s</span> <span class="o">=</span> <span class="n">randomString</span><span class="o">();</span>
+        <span class="k">while</span> <span class="o">(</span><span class="n">validTickets</span><span class="o">.</span><span class="na">contains</span><span class="o">(</span><span class="n">s</span><span class="o">))</span> <span class="o">{</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">randomString</span><span class="o">();</span>
+        <span class="o">}</span>
+        <span class="n">validTickets</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">s</span><span class="o">);</span>
+        <span class="k">return</span> <span class="n">s</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="c1">// allow check-in only if a string generated by `newTicket`</span>
+    <span class="c1">// is presented for the first time</span>
+    <span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">checkIn</span><span class="o">(</span><span class="nc">String</span> <span class="n">ticket</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// remove returns `true` if ticket was found</span>
+        <span class="k">return</span> <span class="n">validTickets</span><span class="o">.</span><span class="na">remove</span><span class="o">(</span><span class="n">ticket</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Analog zur Papierliste eines Menschen an der Eingangskontrolle verwendet die Klasse <code>Tickets</code> in dieser Version eine <code>ArrayList</code>.
+Die Listenstruktur braucht es im Computer aber gar nicht.
+Keine der hier von <code>ArrayList</code> verwendeten Operationen (<code>contains</code>, <code>add</code>, <code>remove</code>) basiert auf der Position bzw. dem Index eines Elements.
+Jedes Element soll auch höchstens einmal in der Liste enthalten sein.</p>
+</div>
+<div class="paragraph">
+<p>Die tatsächlich benötigten Operationen passen gut zur mathematischen Struktur <em>Menge</em>: Ein Container, der ein Objekt entweder enthält oder eben nicht.
+Für <em>Mengen</em> gibt es drei Grund-Operationen:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Objekt hinzufügen,</p>
+</li>
+<li>
+<p>ein Objekt entfernen und</p>
+</li>
+<li>
+<p>prüfen, ob ein Objekt in der Menge enthalten ist.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Die Informatik hat Wege gefunden, solche Operationen mit minimaler Laufzeit umzusetzen, jenseits von alltagstauglichen Werkzeugen wie Listen auf Papier oder Stapeln von Karten.
+In Java ist eine solche Datenstruktur für Mengen in der Klasse <code>HashSet</code> implementiert.
+(In anderen Programmiersprachen, wie z.B. Python, wird auch einfach der Name <code>set</code> verwendet.)</p>
+</div>
+<div class="paragraph">
+<p>Wenn Du aus der Tabelle von <a href="#tab_listoperations">Listenoperationen oben</a> alle Operationen weglässt, die mit der <em>Position eines Elements auf der Liste</em> zu tun haben, erhältst Du die Operationen, die Du auf einer Menge verwenden kannst.</p>
+</div>
+<div class="paragraph">
+<p>Anders ist dann eigentlich nur, dass <code>add</code> ein Element, das schon in der Menge enthalten ist, nicht ein zweites Mal einfügt.
+Die Menge bleibt in diesen Fällen einfach unverändert, was durch das Resultat <code>false</code> des <code>add</code>-Aufrufs angezeigt wird.</p>
+</div>
+<div class="paragraph">
+<p>Die Spalte mit der asymptotischen Laufzeitkomplexität kannst Du füllen, nachdem Du das <a href="#hashset-experiment">Experiment zum Laufzeitvergleich</a> weiter unten gemacht hast.</p>
+</div>
+<div class="openblock lib-box">
+<div class="content">
+<table class="tableblock frame-ends grid-none stripes-even stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 40%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><strong>Methode</strong></th>
+<th class="tableblock halign-left valign-top"><strong>Beschreibung</strong></th>
+<th class="tableblock halign-left valign-top"><strong>Laufzeit</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean add (E element)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Füge <code>element</code> der Menge hinzu.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean remove (Object o)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entferne das Element gleich <code>o</code> aus der Menge.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean contains (Object o)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prüft, ob <code>o</code> in der Menge enthalten ist.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int size ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anzahl aktuell in der Menge enthaltener Elemente.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean isEmpty ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Testet, ob die Menge keine Elemente enthält.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void clear ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entfernt sämtliche Elemente aus der Menge.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">\(O(\)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\()\)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="paragraph">
+<p>Weil diese Operationen aber gleich aufgerufen werden, kannst Du in der <a href="#class_tickets">Klasse <code>Tickets</code> oben</a> die Deklaration der Instanzvariablen einfach ersetzen durch:</p>
+</div>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">private</span> <span class="kd">final</span> <span class="nc">HashSet</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">validTickets</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">HashSet</span><span class="o">&lt;&gt;();</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Analog zur Deklaration und Instanziierung einer <code>ArrayList</code> wird in Java so eine Variable <code>validTickets</code> vom Typ eines <code>HashSet</code> mit Typ-Argument <code>String</code> deklariert und ein neu erzeugtes Objekt dieses Typs als Wert zugewiesen.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p><code>HashSet</code> bietet weniger Operationen an als <code>ArrayList</code> und weniger Information: kein Index, keine Position bzw.
+Reihenfolge der Elemente.
+Im Gegenzug können die von <code>Tickets</code> verwendeten Operationen deutlich schneller ausgeführt werden.
+Du kannst das ausprobieren, indem Du die <code>Tickets</code>-Implementierungen mit <code>ArrayList</code> bzw. <code>HashSet</code> mit vielen (mehr als 100'000) einzelnen Tickets ausprobierst.
+Du kannst aber auch die Bibliotheksdatenstrukturen direkt in der folgenden Aufgabe untersuchen.</p>
+</div>
+<div id="hashset-experiment" class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Experiment zum Laufzeitvergleich</strong></p>
+</div>
+<div class="paragraph">
+<p>Mache folgendes Experiment, um die Laufzeit der Operationen von <code>HashSet</code> und <code>ArrayList</code> zu vergleichen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">main</span> <span class="o">()</span> <span class="o">{</span>
+    <span class="kt">var</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">100_000</span><span class="o">;</span>
+    <span class="kt">var</span> <span class="n">numbers</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;();</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">numbers</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"starting search..."</span><span class="o">);</span>
+    <span class="kt">long</span> <span class="n">start</span> <span class="o">=</span> <span class="nc">System</span><span class="o">.</span><span class="na">currentTimeMillis</span><span class="o">();</span>
+    <span class="kt">int</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">numbers</span><span class="o">.</span><span class="na">contains</span><span class="o">(</span><span class="n">i</span><span class="o">))</span> <span class="o">{</span>
+            <span class="n">c</span><span class="o">++;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="kt">long</span> <span class="n">end</span> <span class="o">=</span> <span class="nc">System</span><span class="o">.</span><span class="na">currentTimeMillis</span><span class="o">();</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"...done. Found "</span> <span class="o">+</span> <span class="n">c</span> <span class="o">+</span> <span class="s">" elements in "</span> <span class="o">+</span> <span class="o">(</span><span class="n">end</span> <span class="o">-</span> <span class="n">start</span><span class="o">)</span> <span class="o">+</span> <span class="s">" ms."</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Dieses Programm füllt eine <code>ArrayList</code> mit den Zahlen von 0 bis 100'000. Anschliessend prüft es für jede dieser Zahlen, ob sie tatsächlich in der Liste enthalten ist, was natürlich der Fall ist.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Wie lange braucht dieser zweite Teil ungefähr?
+Wenn Du findest, das Programm braucht zu wenig Zeit für eine Einschätzung, verwende für <code>n</code> den Wert 200'000.</p>
+</li>
+<li>
+<p>Wie lange braucht dasselbe Programmstück, wenn Du jetzt den Wert von <code>n</code> verdoppelst?
+Was kannst Du daraus für die asymptotische Komplexitätsklasse der Laufzeit schliessen?
+Stimmt das mit Deinen Erwartungen überein?</p>
+</li>
+<li>
+<p>Ersetze jetzt <code>ArrayList</code> durch <code>HashSet</code>.
+Du brauchst sonst nichts am Programm zu ändern (ausser der <code>import</code>-Anweisung).</p>
+<div class="paragraph">
+<p>Wiederhole das Experiment sowohl mit dem ursprünglichen Wert von <code>n</code> als auch mit dem doppelten davon.
+Was beobachtest Du?</p>
+</div>
+<div class="paragraph">
+<p>Was kannst Du daraus über das Laufzeitverhalten der <code>HashSet</code>-Operation <code>contains</code> ableiten?</p>
+</div>
+</li>
+<li>
+<p>Kannst Du das Experiment verändern, um auch etwas über die Laufzeit von <code>add</code> und <code>remove</code> bei <code>HashSet</code> herauszufinden?</p>
+<div class="paragraph">
+<p>Ergänze in der Tabelle oben mit den <code>HashSet</code>-Operationen die asymptotischen Komplexitätsklassen.
+Nutze dazu, was Du in den Aufgaben hier herausgefunden hast.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>So ein <code>HashSet</code> könntest Du beispielsweise auch verwenden, wenn Du herausfinden möchtest, wie viele verschiedene Wörter in einem Text vorkommen.
+Dann genügt es, ein Programm zu machen, das alle Wörter dort einfügt.
+Da ja jedes Element nur "enthalten sein" aber nicht "mehrfach vorkommen" kann, genügt das, bzw. braucht es keinen Test zuvor, ob das Wort schon in der Menge ist.</p>
+</div>
+<div class="paragraph">
+<p>Die Grösse der Menge entspricht am Ende gerade der Anzahl verschiedener Wörter.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p><strong><code>ArrayList</code> oder <code>HashSet</code>?</strong></p>
+</div>
+<div class="paragraph">
+<p>Eine wichtige frühe Entscheidung beim Programmieren ist, wie die vom Programm zu bearbeitenden Daten im Speicher repräsentiert werden sollen.
+Als <em>Container</em>- oder <em>Sammlungs</em>-Datenstrukturen haben <em>Listen</em> und <em>Mengen</em> einiges gemeinsam.
+Die Programmlaufzeit kannst Du jedoch eventuell deutlich beeinflussen, indem Du die eine oder die andere Datenstruktur wählst.</p>
+</div>
+<div class="paragraph">
+<p>Im Alltag sind <em>Listen</em> ein gängiges Werkzeug für nahezu alle "Datensammlungsaufgaben".
+Du solltest Dich davon aber nicht allzu sehr beeinflussen lassen, denn im Computerspeicher ergeben sich andere Möglichkeiten, als mit Papier und Stift.
+Insbesondere die nötige Laufzeit, um ein Element zu finden, bzw. um herauszufinden, dass es nicht enthalten ist, liegt in einer anderen kleineren Komplexitätsklasse, wenn Du eine reine <em>Mengen-Datenstruktur</em> verwenden kannst.</p>
+</div>
+<div class="paragraph">
+<p>Überlege also für die Aufgabe, die Du lösen musst:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ist für die in der Sammlung zu speichernden Elemente eine bestimmte Anordnung (Reihenfolge) wichtig?</p>
+</li>
+<li>
+<p>Braucht die Lösung Deiner Aufgabe unbedingt <em>andere</em> Operationen als</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Elemente <em>hinzuzufügen</em>,</p>
+</li>
+<li>
+<p>zu <em>entfernen</em>,</p>
+</li>
+<li>
+<p>zu testen, ob ein bestimmtes Element <em>enthalten</em> ist, und</p>
+</li>
+<li>
+<p>allenfalls die Möglichkeit etwas <em>mit allen Elementen</em> zu tun?</p>
+<div class="paragraph">
+<p>(Verschiedene Techniken, wie Programme auf alle Elemente in einer Sammlung zugreifen können, wirst Du in einer der folgenden Wochen genauer kennenlernen.)</p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Müssen einzelne Elemente <em>mehrfach</em> in die Sammlung eingefügt werden können?</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Wenn Du alle die Fragen mit "Nein" beantwortest hast, ist es meist sinnvoll, ein <code>HashSet</code> zu verwenden.
+Andernfalls hast Du vermutlich ein Argument gefunden, warum Du eine <code>ArrayList</code> brauchst.</p>
+</div>
+<div class="paragraph">
+<p><strong>Bemerkung 1</strong>: Wenn Du nur sehr wenige Elemente (~10) speichern musst, kann es sinnvoll sein, in jedem Fall eine <code>ArrayList</code> zu verwenden, denn die asymptotische Komplexität macht ja keine Aussage für kleine Probleme.</p>
+</div>
+<div class="paragraph">
+<p><strong>Bemerkung 2</strong>: Wenn die einzige Frage, die Du mit "Ja" beantwortet hast, die dritte Frage ist, solltest Du ein Lösungsmuster mit einer <code>HashMap</code> in Betracht ziehen, dass Du <a href="#maps">im nächsten Abschnitt</a> findest.</p>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Welche Anwendungen für so ein <code>HashSet</code> fallen Dir sonst noch ein?</p>
+</div>
+</div>
+</div>
+<div class="openblock lib-box">
+<div class="content">
+<div class="paragraph">
+<p>Ein spezieller Datentyp für <em>Mengen</em> sollte natürlich auch die eigentlichen typischen Mengen-Operationen kennen: <em>Vereinigung</em>, <em>Durchschnitt</em> und <em>Differenz</em>.</p>
+</div>
+<div class="paragraph">
+<p>Diese Operationen lassen sich mit drei weiteren Methoden nachbilden, die sowohl für <code>HashSet</code> als auch für <code>ArrayList</code> vorhanden sind.
+Als Argument kannst Du ebenfalls wahlweise eine dieser Klassen verwenden.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>addAll</code> fügt alle Elemente hinzu, die in der als Argument angegebenen Sammlung enthalten sind (Vereinigung),</p>
+</li>
+<li>
+<p><code>retainAll</code> entfernt alle Elemente, die nicht in der als Argument angegebenen Sammlung enthalten sind, (Durchschnitt) und</p>
+</li>
+<li>
+<p><code>removeAll</code> entfernt alle Elemente, die auch in der als Argument angegebenen Sammlung enthalten sind (Differenz).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="maps">4. Maps</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Eine dritte wichtige Art von Objekt-Sammlungen basiert auf der gleichen Technik wie <code>HashSet</code>, erlaubt Dir aber noch zusätzliche Information mit den Elementen zu verbinden.</p>
+</div>
+<div class="paragraph">
+<p>Diese Datenstruktur lässt sich für alle möglichen Arten von <em>Verzeichnissen</em> brauchen, bei denen Informationen mit einem <em>Schlüssel</em> gefunden werden sollen.
+Auch solche Datenstrukturen sind allgemein üblich, in Python beispielsweise unter dem Namen <em>Dictionary</em>.</p>
+</div>
+<div class="paragraph">
+<p>Beispiele aus dem Alltag sind Wörterbücher, Lexika, Telefonbücher etc.</p>
+</div>
+<div class="paragraph">
+<p><strong>Beispiel</strong>:<br>
+Bei den <a href="../w04-objekte-verbinden-kapseln/vertiefungsaufgaben.html#_smart_home" target="_blank" rel="noopener">SmartHome-Aufgaben</a> mussten unter anderem Räume anhand ihres Namens gesucht werden.
+Auch die Lampen haben Namen.
+Wenn Dein Programm eine Operation auf der "Ceiling-Lamp" in der "Hallway" ausführen soll, muss es zuerst mit einer sequenziellen Suche nach dem Raum "Hallway" und dann dort nach der "Ceiling-Lamp" suchen.
+Für das Mengengerüst dieser Aufgabe ist das kein grosses Problem, aber Du kannst Dir sicher Aufgaben ausdenken, bei denen es sehr viel mehr Objekte gibt, die man absuchen müsste.
+(Im Übrigen: <a href="https://www.google.com/url?sa=t&amp;source=web&amp;rct=j&amp;opi=89978449&amp;url=https://www.royal.uk/royal-residences-buckingham-palace&amp;ved=2ahUKEwirhZ3kis-QAxU_0AIHHTehOpIQFnoECBkQAQ&amp;usg=AOvVaw1yN-fTSwZpjSDOqw0Oq8m4" target="_blank" rel="noopener">Der Buckingham Palace hat 775 Räume&#8230;&#8203;</a>)</p>
+</div>
+<div class="paragraph">
+<p>Eine wesentlich elegantere Lösung wäre es, ein Verzeichnis zu haben, das zu den Namen direkt die benötigten Objekte liefert.
+Du könntest sogar Raum- und Lampennamen zu einem String kombinieren (z.B. mit <code>key = roomName + "/" + lampName</code>) und dann in einem "Lampenverzeichnis" mit diesem Namen suchen, um das Lampen-Objekt zu erhalten.</p>
+</div>
+<div class="paragraph">
+<p>Mit einer <code>HashMap</code> kannst Du genau so etwas programmieren:</p>
+</div>
+<div class="openblock lib-box">
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">HashMap</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">,</span> <span class="nc">Lamp</span><span class="o">&gt;</span> <span class="n">lampDirectory</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">HashMap</span><span class="o">&lt;&gt;();</span>
+
+<span class="c1">// fill the map with many method calls like this:</span>
+<span class="n">lampDirectory</span><span class="o">.</span><span class="na">put</span><span class="o">(</span><span class="s">"Hallway/Ceiling-Lamp"</span><span class="o">,</span> <span class="n">hallway</span><span class="o">.</span><span class="na">lamp</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span>
+
+<span class="c1">// to find a certain `Lamp` by name use</span>
+<span class="nc">Lamp</span> <span class="n">l</span> <span class="o">=</span> <span class="n">lampDirectory</span><span class="o">.</span><span class="na">get</span><span class="o">(</span><span class="s">"Hallway/Ceiling-Lamp"</span><span class="o">);</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Gerade am Anfang des Beispiels siehst Du, dass der Typ <code>HashMap</code> zwei Typ-Argumente braucht: Je eines für den Typ der <em>Schlüssel</em> und den der damit assoziierten <em>Werte</em>. <code>lampDirectory</code> im Beispiel oben assoziiert also <code>String</code> mit <code>Lamp</code>-Objekten.</p>
+</div>
+<div class="paragraph">
+<p>Eine solche <code>HashMap</code> assoziiert mit einem "Schlüsselwert", der nur einmal vorhanden sein kann, wie in einem <code>HashSet</code>, einen weiteren Wert.
+Man spricht auch von einem "Key-Value-Store", weil Paare aus Schlüsseln und zugehörigen Werten gespeichert werden.</p>
+</div>
+<div class="paragraph">
+<p>So wie die <code>containsKey</code>-Methode des <code>HashSet</code> sehr schnell prüfen kann, ob ein Schlüssel in der Menge enthalten ist, kann die <code>get</code>-Methode der <code>HashMap</code> sehr schnell den zugehörigen Wert finden.
+Ist der Schlüssel nicht vorhanden, ist das Resultat von <code>get</code> der Wert <code>null</code>.</p>
+</div>
+<div class="paragraph">
+<p>Mit der Methode <code>put(K key, V value)</code> kannst Du Einträge der <code>HashMap</code> hinzufügen oder vorhandene ändern.</p>
+</div>
+<div class="paragraph">
+<p>Die Methoden <code>size</code>, <code>isEmpty</code> und <code>clear</code> funktionieren gleich wie bei <code>ArrayList</code> und <code>HashSet</code>.</p>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

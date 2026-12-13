@@ -1,0 +1,1758 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Vertiefungsaufgaben: Suchen in Sequenzen - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Vertiefungsaufgaben: Suchen in Sequenzen">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w01-programmieren/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w01-programmieren/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/" class="active">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/vertiefungsaufgaben.html" class="active">
+                                                
+                                                    Vertiefungsaufgaben: Suchen in Sequenzen
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/trainingsaufgaben.html">
+                                                
+                                                    Trainingsaufgaben zu Sequenzieller und Binärer Suche
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w01-programmieren/challengeaufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Vertiefungsaufgaben: Suchen in Sequenzen">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w01-programmieren/vertiefungsaufgaben.html" itemprop="url">Vertiefungsaufgaben: Suchen in Sequenzen
+</a>
+          </h1>
+          
+    <a href="vertiefungsaufgaben.pdf"
+       class="pdf-download" download="Vertiefungsaufgaben - Suchen in Sequenzen.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_suchen_in_kartenstapeln">1. Suchen in Kartenstapeln</a></li><li><a href="#_sequenzielles_suchen">2. Sequenzielles Suchen</a><ul><li><a href="#_beispiel_ermittle_anzahl_der_durch_4_teilbaren_zahlen">2.1. Beispiel: Ermittle Anzahl der durch 4 teilbaren Zahlen</a></li><li><a href="#_beispiel_gibt_es_einen_wert_grösser_als_90">2.2. Beispiel: Gibt es einen Wert grösser als 90?</a></li><li><a href="#sequential-search-pattern">2.3. Algorithmus: Sequenzielle Suche</a></li><li><a href="#_aufgaben_für_sequenzielles_suchen">2.4. Aufgaben für sequenzielles Suchen</a></li></ul></li><li><a href="#_binäre_suche">3. Binäre Suche</a><ul><li><a href="#_binäre_suche_mit_zahlenkarten">3.1. Binäre Suche mit Zahlenkarten</a></li><li><a href="#_binäre_suche_im_array_aufzeichnen">3.2. Binäre Suche im Array aufzeichnen</a></li></ul></li><li><a href="#_programmieraufgaben">4. Programmieraufgaben</a><ul><li><a href="#_sequenz_sequenzieller_suchen">4.1. Sequenz sequenzieller Suchen</a></li><li><a href="#_binäre_suche_nach_erstem_element">4.2. Binäre Suche nach erstem Element</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Im <a href="lernprogramm.html">Lernprogramm</a>, bzw. im Unterricht am Montag hast Du die Grundlagen vom strukturierten Programmieren in Java kennengelernt (oder aufgefrischt) und diese vielleicht in den <a href="basisaufgaben.html">Basisaufgaben</a> bereits etwas geübt.
+Anhand der folgenden Aufgaben lernst Du nun, wie Du für einige bestimmte Arten von Problemen <em>systematisch</em> gute Lösungen programmieren kannst.
+Dazu wirst Du zuerst eine Reihe von Überlegungen «auf Papier» entwickeln, aber diese in einem zweiten Schritt auch auf konkrete Programmierprobleme anwenden.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Folgende Aufgaben bearbeiten wir im Gruppenanlass gemeinsam.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_suchen_in_kartenstapeln">1. Suchen in Kartenstapeln</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Das folgende kleine "Zirkeltraining" soll eine frische Sicht auf eine grundlegende Art von Programmen geben.
+Versuche nicht "in Programm Code" zu denken, sondern in "Kommunikation".</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Bei allen diesen Aufgaben:</p>
+</div>
+<div class="paragraph">
+<p><strong>Bitte verändert die Karten nicht.
+Nicht beschriften, nicht knicken, nichts abschneiden …; wir wollen die Karten gerne noch öfter verwenden!</strong></p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Auf einigen Tischen sind Stapel mit (verdeckten) Karten und je Tisch einer anderen Aufgabe vorbereitet.
+Jede Karte zeigt (auf der verdeckten Seite) eine Zahl.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Verteilt Euch in etwa gleich grossen Gruppen an diese Tische.
+Lest die Aufgabe an Eurem Tisch und diskutiert kurz (&le; 2 min.), wie Ihr die Aufgabe als Menschen lösen würdet.</p>
+<div class="paragraph">
+<p>Stellt Euch dann vor, die Zahlen seien im Computerspeicher in einem Array abgelegt.
+Überlegt kurz (&le; 2 min.), welchen Einschränkungen ein Computer unterliegt, die Ihr als Menschen nicht habt.</p>
+</div>
+</li>
+<li>
+<p>Als Nächstes sollt Ihr <em>beginnen</em> die an diesem Tisch gestellte Aufgabe zu lösen.
+Dazu dürft Ihr insgesamt <em>drei bis vier Karten</em> (einzeln) umdrehen und die Zahl darauf anschauen.
+(Wenn Ihr versehentlich zusätzliche Kartenwerte seht, ignoriert dieses Wissen bitte.)</p>
+</li>
+<li>
+<p>Im nächsten Schritt sollt Ihr als Gruppe nun an einen anderen Tisch wechseln und eine andere Gruppe wird an Euren Tisch kommen.</p>
+<div class="paragraph">
+<p>Überlegt, welche Information Ihr den "Nachfolgenden" geben müsst, damit sie an der Lösung der Aufgabe <em>weiterarbeiten</em> können.</p>
+</div>
+<div class="paragraph">
+<p>Hinterlasst diese Information schriftlich auf einem Zettel.
+Ihr dürft dabei aber <em>nicht</em> einfach alle gesehenen Zahlen aufschreiben!
+Welche Information genügt, damit die Nachfolgenden die Aufgabe fortsetzen können?</p>
+</div>
+</li>
+<li>
+<p>Wechselt nun an einen anderen Tisch, schaut Euch dort die Aufgabe und die dazu hinterlassene Information an.
+Was könnt Ihr daraus schliessen?
+Wie könnt Ihr diese Information erweitern, indem Ihr ebenfalls drei bis vier Karten anschaut?</p>
+<div class="paragraph">
+<p>Hinterlasst ein entsprechendes <em>Update</em> und wechselt anschliessend an einen dritten Tisch.</p>
+</div>
+</li>
+<li>
+<p>Wenn Ihr reihum alle Tische besucht habt, überlegt, was die verschiedenen Aufgaben gemeinsam haben und was sie unterscheidet.
+Beantwortet diese Fragen jeweils mit ein paar Stichworten:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Woraus besteht die Information, die schrittweise aufgebaut wird?</p>
+</li>
+<li>
+<p>Wie sieht jeweils ein nächster Schritt aus, um dieses Wissen zu erweitern?</p>
+</li>
+<li>
+<p>Wie lange muss dieser Prozess fortgesetzt werden, in welchen Situationen kann er beendet werden?</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Aufgaben für diesen Zirkel</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Wie viele durch 4 teilbare Zahlen enthält der Kartenstapel?</p>
+</li>
+<li>
+<p>Welche ist die grösste Zahl im Kartenstapel?</p>
+</li>
+<li>
+<p>Enthält der Stapel eine Zahl grösser als 90?</p>
+</li>
+<li>
+<p>Sind alle Zahlen im Kartenstapel zweistellig (&ge; 10, &lt; 100)?</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_sequenzielles_suchen">2. Sequenzielles Suchen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Übertrage nun die Beobachtungen aus dem Suchen in Kartenstapeln auf Computer-Programme.</p>
+</div>
+<div class="paragraph">
+<p>Eine sequenzielle Suche, z.B. in den Elementen eines Arrays, besteht <em>immer</em> aus einzelnen Schritten, in denen <em>jeweils ein weiteres Element</em> der Sequenz betrachtet wird.
+Implizit wird so <em>Schritt für Schritt Wissen über einen Teil der Sequenz gesammelt</em>.
+Bei jedem Schritt wird die Teil-Sequenz, über deren Elemente etwas bekannt ist, um ein Element länger.</p>
+</div>
+<div class="paragraph">
+<p>Was dieses Wissen genau ist, hängt von der zu lösenden Aufgabe ab.
+Beispiele können sein:</p>
+</div>
+<div class="paragraph">
+<p>In den bisher betrachteten Elementen &#8230;&#8203;</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>&#8230;&#8203; gibt es genau drei durch vier teilbare Zahlen.</p>
+</li>
+<li>
+<p>&#8230;&#8203; ist 42 die grösste Zahl.</p>
+</li>
+<li>
+<p>&#8230;&#8203; gibt es keinen Wert grösser als 90.</p>
+</li>
+<li>
+<p>&#8230;&#8203; sind alle Werte zweistellig.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Die grundlegende Struktur eines solchen Programms sieht also so aus:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="c1">// assuming the relevant sequence starts at the first array element</span>
+<span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="n">some</span> <span class="n">type</span> <span class="n">of</span> <span class="n">loop</span> <span class="n">here</span> <span class="o">{</span>
+    <span class="n">consider</span> <span class="n">element</span> <span class="n">with</span> <span class="n">index</span> <span class="n">i</span> <span class="n">and</span> <span class="n">update</span> <span class="n">knowledge</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span>
+<span class="n">evaluate</span> <span class="n">result</span> <span class="n">of</span> <span class="n">the</span> <span class="n">search</span></code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_beispiel_ermittle_anzahl_der_durch_4_teilbaren_zahlen">2.1. Beispiel: Ermittle Anzahl der durch 4 teilbaren Zahlen</h3>
+<div class="paragraph">
+<p>Zeichnet man so ein Array auf, kann man sich vorstellen, eine solche Schleife wäre eine Weile gelaufen und würde dann quasi mit einer Pausentaste angehalten, gerade wenn ein Durchlauf zu Ende ist, bevor der nächste beginnt (s. <a href="#array_schema_with_i">Abbildung 1</a>).</p>
+</div>
+<div id="array_schema_with_i" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/array_schematic_left_marked.png" alt="array schematic left marked" width="90%">
+</div>
+<div class="title">Abbildung 1. <strong>Schematische Darstellung eines Arrays mit markierten Elementen</strong></div>
+</div>
+<div class="paragraph">
+<p>In <a href="#array_schema_with_i">Abbildung 1</a> sind diejenigen Elemente farbig markiert, über die ein Programm nach obigem Muster Informationen angesammelt hat.</p>
+</div>
+<div class="paragraph">
+<p>Wie diese <em>Informationen</em> repräsentiert werden, hängt natürlich von der zu lösenden Aufgabe ab.
+Betrachten wir das Beispiel, dass die Anzahl der durch 4 teilbaren Zahlen gesucht ist.
+Dann muss im Programm die Information repräsentiert sein, wie viele solche Elemente im bereits "abgesuchten Bereich" enthalten sind.</p>
+</div>
+<div class="paragraph">
+<p>Information zu repräsentieren heisst im Allgemeinen, eine Programmvariable zu unterhalten.
+Nennen wir diese Variable hier kurz <code>n4</code> (die Anzahl von Vielfachen von 4&#8201;&#8212;&#8201;der Gültigkeitsbereich dieser Variablen ist ja eher klein, es genügt also ein kurzer Name).</p>
+</div>
+<div class="paragraph">
+<p>In der gefärbten Zeichnung in <a href="#array_schema_with_i">Abbildung 1</a> kannst Du ablesen, wie sich der Wert von <code>n4</code> entwickeln muss, wenn <code>i</code> um eine Position nach rechts geschoben werden soll.
+Bei diesem Beispiel braucht es eine Fallunterscheidung:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<hr>
+<hr>
+</div>
+</div>
+<div class="paragraph">
+<p>Damit hast Du den Kern einer Lösung bereits programmiert.
+Was übrig bleibt, ist eine Wiederholungsanweisung, die diesen Kern umgibt und genügend oft ausführt.</p>
+</div>
+<div class="paragraph">
+<p><strong>Aufgabe:</strong> Markiere in <a href="#array_schema">Abbildung 2</a> alle Elemente farbig, über die <code>n4</code> Information enthalten soll, <em>wenn das Programm fertig ist</em>.
+Leite daraus ab, welchen Wert die Variable <code>i</code> dann haben muss und trage sie in der Zeichnung am entsprechenden Ort ein.</p>
+</div>
+<div id="array_schema" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/array_schematic.png" alt="array schematic" width="90%">
+</div>
+<div class="title">Abbildung 2. Schematische Darstellung eines Arrays</div>
+</div>
+<div class="paragraph">
+<p>Nun musst Du nur noch überlegen, wie der Programmzustand am Anfang des Programms sein muss.
+Denke nochmal an die Kartenstapel: Welches Wissen hattet Ihr, <em>bevor</em> die allererste Karte umgedreht worden war?
+Welche Anfangswerte ergeben sich daher für <code>i</code> und <code>n4</code>?</p>
+</div>
+<div class="paragraph">
+<p><strong>Aufgabe:</strong> Setze die bis hierher gemachten Überlegungen und Lösungsbestandteile zusammen und schreibe das ganze Programm auf, das die Anzahl der durch 4 teilbaren Zahlen in einem <code>int</code>-Array ermittelt.
+Wähle den dafür geeigneten Typ von Wiederholungsanweisung.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><code>int numberOfMultiplesOf4(int[] arr) {</code></p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<div class="paragraph">
+<p><code>}</code></p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_beispiel_gibt_es_einen_wert_grösser_als_90">2.2. Beispiel: Gibt es einen Wert grösser als 90?</h3>
+<div class="paragraph">
+<p>Betrachte als zweites Beispiel die Frage, ob eine Sequenz von Werten eine Zahl grösser als 90 enthält.</p>
+</div>
+<div class="paragraph">
+<p>Studiere dazu das folgende Programm:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span><span class="o">[]</span> <span class="n">arr</span><span class="o">;</span> <span class="c1">// assume this to be initialized</span>
+<span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="o">.</span><span class="na">length</span> <span class="o">&amp;&amp;</span> <span class="n">arr</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">&lt;=</span> <span class="mi">90</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">i</span><span class="o">++;</span>
+<span class="o">}</span>
+<span class="kt">boolean</span> <span class="n">hasValueExceeding90</span> <span class="o">=</span> <span class="o">?;</span> <span class="c1">// needs completion</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die <code>while</code>-Anweisung wird beendet, sobald die Antwort bekannt ist.
+Weitere Rechenschritte wären Zeit- und Energie-Verschwendung.
+Sie würden sogar einen Teil der ermittelten Information wieder zerstören.</p>
+</div>
+<div class="paragraph">
+<p><strong>Aufgabe:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Betrachte nochmals <a href="#array_schema_with_i">Abbildung 1</a>.
+Welche Aussage kannst Du bei dieser Aufgabe über die markierten Elemente machen?</p>
+</li>
+<li>
+<p>Setze diese Aussage voraus und nimm an, das Element an der Position <code>i</code> habe den Wert 91.
+Was kannst Du dann über den Wert von <code>i</code> nach Beendigung der Schleife und was über die Elemente im Array aussagen?</p>
+</li>
+<li>
+<p>Nimm nun an, es gäbe <em>kein einziges</em> Element grösser als 90 im ganzen Array.
+Was gilt dann nach Beendigung der Schleife?</p>
+</li>
+<li>
+<p>Schliesse aus diesen Überlegungen, welcher <em>logische Ausdruck</em> im Programm anstelle des Fragezeichens stehen sollte.
+Wie lässt sich der Wert für die Variable <code>hasValueExceeding90</code> am einfachsten ermitteln?</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sequential-search-pattern">2.3. Algorithmus: Sequenzielle Suche</h3>
+<div class="paragraph">
+<p>In den vorherigen beiden Abschnitten sowie mit den Zahlenkarten hast Du Aufgaben bearbeitet, die sich in zwei Grundtypen einteilen lassen:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Aufgaben, zu deren Lösung <em>alle</em> Elemente betrachtet werden müssen (Suche nach dem grössten Wert, Zählen, Summe berechnen usw.)</p>
+</li>
+<li>
+<p>Aufgaben, zu deren Lösung es <em>möglicherweise nicht nötig ist</em> alle Elemente zu betrachten (Suche nach einem bestimmten Wert oder nach einem Wert mit einer bestimmten Eigenschaft).</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Für die Aufgaben des ersten Typs eignet sich der Denkansatz der <code>for</code>-Schleife.
+Bildlich: Alle Karten müssen einmal in die Hand genommen werden und für jede dieser Karten wird das <em>Wissen</em> über die Kartenmenge als Ganzes erweitert.</p>
+</div>
+<div class="paragraph">
+<p>Aufgaben des zweiten Typs funktionieren grundsätzlich anders.
+Bildlich: Hier wird nach <em>der ersten Karte mit einer bestimmten Eigenschaft</em> gesucht.
+Der dazu passende Algorithmus ist:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">Solange
+        noch nicht alle Karten einmal angeschaut wurden
+        und
+        die "oberste" Karte die gesuchte Eigenschaft (auch) nicht hat:
+    Lege diese Karte beiseite.
+
+Ist keine Karte mehr übrig,
+    gibt es keine mit der gesuchten Eigenschaft
+ansonsten
+    ist die zuletzt aufgedeckte Karte _die erste_ solche Karte.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Noch allgemeiner formuliert:</strong></p>
+</div>
+<div class="paragraph">
+<p>Dieser Algorithmus <em>sequenzielle Suche</em> lässt sich auf jegliche sequenzielle Strukturen anwenden: Kartenstapel, Arrays, Dateien, die natürlichen Zahlen usw., bei denen jeweils ein Element nach dem anderen (eine <em>Sequenz von Elementen</em>) betrachtet werden kann.</p>
+</div>
+<div class="paragraph">
+<p>Dabei verwendet man idealerweise das folgende Lösungsmuster:</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p><strong>Such-Aufgabe allgemein formuliert:</strong>
+Suche in einer Sequenz <code>s</code> von Elementen das erste mit der Eigenschaft <code>E</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Lösungsmuster:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="Java">Element fokus = erstes Element aus s;
+while (fokus existiert &amp;&amp; !(fokus erfüllt E)) {
+    fokus = nächstes Element aus s;
+}
+boolean found = fokus existiert;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_aufgaben_für_sequenzielles_suchen">2.4. Aufgaben für sequenzielles Suchen</h3>
+<div class="paragraph">
+<p>Das gezeigte Lösungsmuster eignet sich also für jegliche Aufgaben, bei denen in einer Sequenz ein <em>erster Wert</em> gesucht werden soll.
+Davon gibt es einige mehr als nur nach einem bestimmten Wert zu suchen.</p>
+</div>
+<div class="paragraph">
+<p>Auch die folgenden Aufgaben lassen sich mit sequenzieller Suche und damit auf immer gleiche Art lösen.
+Du musst nur jeweils überlegen, <em>wonach genau</em> eigentlich gesucht werden muss, und wie das Resultat (Suche erfolgreich oder nicht) zu nutzen ist.</p>
+</div>
+<div class="paragraph">
+<p>Löse dazu die folgenden Aufgaben mit Papier und Stift.
+Wenn Du systematisch das Muster anwendest, sollte das mit wenigen Minuten pro Aufgabe möglich sein.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Schreibe ein Programm, das in einer Variablen <code>hasZero</code> berechnet, ob <code>int[] a</code> mindestens ein Element mit Wert 0 enthält.</p>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Dazu muss gesucht werden nach:</p>
+</div>
+<hr>
+<div class="paragraph">
+<p>Programm:</p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<div class="paragraph">
+<p><code>boolean hasZero = </code></p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Schreibe ein Programm, das prüft, ob alle Werte in <code>int[] a</code> grösser als 0 sind.</p>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Dazu muss gesucht werden nach:</p>
+</div>
+<hr>
+<div class="paragraph">
+<p>Programm:</p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<div class="paragraph">
+<p><code>boolean allPositive = </code></p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Schreibe ein Programm, das nachprüft, dass zwei Arrays <code>int[] a</code> und <code>int[] b</code> genau gleich sind, d.h. bei jedem Index dieselben Werte enthalten.
+Du darfst annehmen, dass die Arrays dieselbe Länge haben.</p>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Dazu muss gesucht werden nach:</p>
+</div>
+<hr>
+<div class="paragraph">
+<p>Programm:</p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<div class="paragraph">
+<p><code>boolean arraysEqual = </code></p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Schreibe ein Programm, das <em>die erste 2er-Potenz</em> findet, die grösser als 123'456 ist.</p>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Dazu muss gesucht werden nach:</p>
+</div>
+<hr>
+<div class="paragraph">
+<p>Programm:</p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<div class="paragraph">
+<p><code>IO.println(</code></p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Schreibe ein Programm, das prüft, ob die Werte in einem <code>int[] a</code> aufsteigend geordnet sind.
+Das Array darf auch einzelne Werte mehrmals enthalten.
+Tipp: Überlege genau, was hier genau "Anfang" und "Ende" der Sequenz sind.
+Mache eine Skizze dazu!</p>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Dazu muss gesucht werden nach:</p>
+</div>
+<hr>
+<div class="paragraph">
+<p>Programm:</p>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<div class="paragraph">
+<p><code>boolean isOrdered = </code></p>
+</div>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_binäre_suche">3. Binäre Suche</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Spiele mit ein paar anderen Studierenden <em>Zahlenraten</em>:</p>
+</div>
+<div class="paragraph">
+<p>Eine Person denkt sich eine Zahl zwischen 1 und 1'000 aus.
+Deine Aufgabe ist es, diese Zahl zu erraten.
+Dazu darfst Du nach einzelnen Zahlen fragen.
+Als Antwort erhältst Du die Information, ob die gedachte Zahl gleich, kleiner oder grösser der gefragten Zahl ist.</p>
+</div>
+<div class="paragraph">
+<p>Welche Strategie wendest Du beim Raten an?
+Warum?</p>
+</div>
+<div class="paragraph">
+<p>Das bei diesem Spiel optimale Verfahren&#8201;&#8212;&#8201;der optimale Algorithmus&#8201;&#8212;&#8201;ist bekannt unter dem Namen <em>binäre Suche</em> oder <em>binary search</em>.</p>
+</div>
+<div class="paragraph">
+<p>Die Grundidee ist einfach zu verstehen und zu erklären.
+Um sie fehlerfrei und ohne langes Herumprobieren (<em>debuggen?</em>) in ein Programm umzusetzen, lohnt es, ein paar grundlegende Überlegungen anzustellen.
+Beginne nochmal mit einer Veranschaulichung mit Zahlenkarten.</p>
+</div>
+<div class="sect2">
+<h3 id="_binäre_suche_mit_zahlenkarten">3.1. Binäre Suche mit Zahlenkarten</h3>
+<div class="paragraph">
+<p>Trefft Euch nochmal in den Gruppen vom Anfang.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Jede Gruppe nimmt sich ca. 20 beliebige Zahlenkarten, ordnet diese aufsteigend und legt sie in dieser Reihenfolge verdeckt in einer Reihe aus.</p>
+<div class="paragraph">
+<p>Schreibt dann auf einen Zettel eine Zahl zwischen 1 und 100, die <em>auf keiner</em> Eurer Zahlenkarten steht, aber <em>irgendwo dazwischen</em> liegt.
+Legt diesen Zettel offen lesbar auf den Tisch.</p>
+</div>
+</li>
+<li>
+<p>Wechselt nun an einen anderen Tisch.</p>
+<div class="paragraph">
+<p>Die zu lösende Aufgabe besteht darin, herauszufinden, wie viele Karten Zahlen enthalten, die kleiner sind, als diejenige auf dem Zettel.
+Oder, um dieselbe Frage anders zu formulieren, zwischen welchen beiden Karten in der Kartenreihe eine Karte mit der Zahl auf dem Zettel einsortiert werden müsste.</p>
+</div>
+<div class="paragraph">
+<p>Natürlich könntet Ihr alle Karten der Reihe nach anschauen (sequenzielle Suche).
+Das Ziel ist aber, möglichst wenige Karten umdrehen zu müssen.</p>
+</div>
+<div class="paragraph">
+<p>Verwendet die Strategie vom <em>Zahlenraten</em>.
+Überlegt, wie Ihr dazu vorgehen müsst.</p>
+</div>
+</li>
+<li>
+<p>Beginnt die Suche auf der Basis Eurer Überlegungen.
+Wieder sollt Ihr sie aber nicht zu Ende führen, sondern nur zwei oder drei Karten anschauen und dann wieder verdeckt zurücklegen.</p>
+<div class="paragraph">
+<p>Dokumentiert Euer dadurch aufgebautes "Wissen" so, dass andere damit weiterarbeiten können.
+Ihr dürft einen Zettel beschreiben (aber nicht die Karten!) ohne Zahlen zu nennen, und auf dem Tisch könnt Ihr Markierungen deponieren (z.B. Stifte oder Papierstreifen hinterlassen).
+Ordnet die Karten selbst nicht um!</p>
+</div>
+</li>
+<li>
+<p>Wechselt nun an einen anderen Tisch, um dort die Suche auf Basis der vorgefundenen Informationen fortzusetzen.
+Wechselt eventuell auch noch ein weiteres Mal.</p>
+</li>
+<li>
+<p>Diskutiert zum Abschluss, wie diese Art der Suche funktioniert und welche Information über die Karten dabei gesammelt wird.
+Woran merkt man, dass die Suche beendet ist?</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_binäre_suche_im_array_aufzeichnen">3.2. Binäre Suche im Array aufzeichnen</h3>
+<div class="paragraph">
+<p>Vermutlich habt Ihr beim Experiment mit den Zahlenkarten in den meisten Fällen <em>zwei Markierungen</em> benötigt, um zu kennzeichnen, auf welchen Karten zu kleine Zahlen stehen und auf welchen zu grosse.</p>
+</div>
+<div class="paragraph">
+<p>Ein Computerprogramm wird dementsprechend <em>zwei Indexvariablen</em> benötigen, um die Elemente eines Arrays genauso aufzuteilen. <a href="#array_schema_with_i_j">Abbildung 3</a> zeigt diese Situation schematisch.</p>
+</div>
+<div id="array_schema_with_i_j" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/array_schematic_with_i_j.png" alt="array schematic with i j" width="90%">
+</div>
+<div class="title">Abbildung 3. Schematische Darstellung eines Arrays der Länge <code>l</code></div>
+</div>
+<div class="paragraph">
+<p>Wie waren diese Grenzen beim Experiment mit den Karten markiert?
+Waren jeweils Markierungen <em>zwischen zwei Karten</em> angebracht, oder haben sie auf Karten selbst gezeigt, wie das ein Index im Computerprogramm tut?</p>
+</div>
+<div class="paragraph">
+<p>Wiederholt eventuell die Suche mit den Karten.
+Achtet aber diesmal darauf, dass nur Markierungen auf Positionen von Karten erlaubt sind, nicht dazwischen.
+Was müsst Ihr jetzt dem Nachfolge-Team (zusätzlich) mitteilen?</p>
+</div>
+<div class="paragraph">
+<p><strong>Aufgabe:</strong></p>
+</div>
+<div class="paragraph">
+<p>Bei dieser Aufgabe gibt es mehr als eine Lösungsmöglichkeit (genaugenommen vier).
+Es kommt nicht darauf an, welche Du wählst.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Markiere in <a href="#array_schema_with_i_j">Abbildung 3</a> diejenigen Elemente, von denen im Programmlauf bekannt sein soll, dass sie <em>kleiner</em> sind als der vorgegebene Wert.</p>
+<div class="paragraph">
+<p>Beschreibe den Zusammenhang zwischen den Elementen im Array und dem Index <code>i</code> in <a href="#array_schema_with_i_j">Abbildung 3</a>:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+</li>
+<li>
+<p>Markiere in <a href="#array_schema_with_i_j">Abbildung 3</a> diejenigen Elemente, von denen im Programmlauf bekannt sein soll, dass sie <em>grösser</em> sind als der vorgegebene Wert.</p>
+<div class="paragraph">
+<p>Beschreibe den Zusammenhang zwischen den Elementen im Array und dem Index <code>j</code> in <a href="#array_schema_with_i_j">Abbildung 3</a>:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<hr>
+<hr>
+<hr>
+</div>
+</div>
+</li>
+<li>
+<p>Der Index <code>m</code> soll nun das Element in der Mitte zwischen <code>i</code> und <code>j</code> bezeichnen: <code>int&nbsp;m&nbsp;=&nbsp;(i&nbsp;+&nbsp;j)&nbsp;/&nbsp;2;</code></p>
+<div class="paragraph">
+<p><a href="#array_schema_with_i_m_j_1">Abbildung 4</a> und <a href="#array_schema_with_i_m_j_2">Abbildung 5</a> zeigen diese Situation.</p>
+</div>
+<div class="paragraph">
+<p>Nimm an, an der Stelle <code>m</code> enthalte das Array eine Zahl, die <em>kleiner</em> ist als der vorgegebene Wert.
+Markiere in <a href="#array_schema_with_i_m_j_1">Abbildung 4</a> analog zu <a href="#array_schema_with_i_j">Abbildung 3</a> das <em>erweiterte Wissen</em>, das sich daraus ergibt.</p>
+</div>
+<div class="paragraph">
+<p>Zeichne ausserdem ein, welches Element der Index <code>i</code> jetzt neu bezeichnen muss so, dass es mit Deiner Antwort auf 1. übereinstimmt.</p>
+</div>
+<div id="array_schema_with_i_m_j_1" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/array_schematic_with_i_m_j.png" alt="array schematic with i m j" width="90%">
+</div>
+<div class="title">Abbildung 4. Schematische Darstellung mit Index <code>m</code></div>
+</div>
+</li>
+<li>
+<p>Nimm an, an der Stelle <code>m</code> enthalte das Array eine Zahl, die <em>grösser</em> ist als der vorgegebene Wert.
+Markiere in <a href="#array_schema_with_i_m_j_2">Abbildung 5</a> analog zu <a href="#array_schema_with_i_j">Abbildung 3</a> das <em>erweiterte Wissen</em>, das sich daraus ergibt.</p>
+<div class="paragraph">
+<p>Zeichne ausserdem ein, welches Element der Index <code>j</code> jetzt neu bezeichnen muss so, dass es mit Deiner Antwort auf 2. übereinstimmt.</p>
+</div>
+<div id="array_schema_with_i_m_j_2" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/array_schematic_with_i_m_j.png" alt="array schematic with i m j" width="90%">
+</div>
+<div class="title">Abbildung 5. Schematische Darstellung mit Index <code>m</code></div>
+</div>
+</li>
+<li>
+<p>Leite aus Deinen Überlegungen bei 3. und 4. ab, wie der Kern Deines Programms zur binären Suche aussehen muss.
+Ordne den Fall, dass an der Stelle <code>m</code> eine Zahl gleich dem gesuchten Wert steht, einem der beiden Fälle zu.
+Welchem ist (erst einmal) egal.
+Ergänze entsprechend:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">m</span> <span class="o">=</span> <span class="o">(</span><span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+
+<span class="k">if</span> <span class="o">(</span><span class="n">arr</span><span class="o">[</span><span class="n">m</span><span class="o">]</span> <span class="o">&lt;</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+
+<span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Genau genommen</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Hast Du die Bedeutung der beiden Index <code>i</code> und <code>j</code> gewählt wie auf diesem Bild?</p>
+</div>
+<div class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/array_difficult_choice.png" alt="array difficult choice" width="90%">
+</div>
+</div>
+<div class="paragraph">
+<p>Also: <code>i</code> ist der Index des letzten Elements, von dem bekannt ist, dass es zu klein ist, und <code>j</code> ist der Index des letzten Elements, über das noch nichts bekannt ist.</p>
+</div>
+<div class="paragraph">
+<p>Dann musst Du anstelle von <code>int&nbsp;m&nbsp;=&nbsp;(i&nbsp;+&nbsp;j)&nbsp;/&nbsp;2;</code> schreiben <code>int&nbsp;m =&nbsp;(i&nbsp;+&nbsp;j&nbsp;+&nbsp;1)&nbsp;/&nbsp;2;</code>.</p>
+</div>
+<div class="paragraph">
+<p>Der Grund: In diesem&#8201;&#8212;&#8201;und nur in diesem Fall&#8201;&#8212;&#8201;ist es wichtig, dass bei der Division einer ungeraden Zahl auf- und nicht abgerundet wird.</p>
+</div>
+</div>
+</details>
+</li>
+<li>
+<p>Dieser Programmblock muss nun so lange wiederholt werden, bis die genaue Grenze zwischen den zu kleinen und den zu grossen Werten bekannt ist.</p>
+<div class="paragraph">
+<p>Zeichne in <a href="#array_schema_binsearch_end">Abbildung 6</a> eine solche Situation ein.
+Auf welche Elemente müssen dann Index <code>i</code> und <code>j</code> verweisen in Einklang mit Deiner Festlegung in 1. und 2.?</p>
+</div>
+<div id="array_schema_binsearch_end" class="imageblock invert-in-dark">
+<div class="content">
+<img src="resources/array_schematic.png" alt="array schematic" width="90%">
+</div>
+<div class="title">Abbildung 6. Schematische Darstellung eines Arrays</div>
+</div>
+<div class="paragraph">
+<p>Formuliere anhand dieser Zeichnung eine entsprechende Schleifenbedingung.
+Die binäre Suche muss so lange ausgeführt werden, wie die Situation noch nicht aussieht wie in <a href="#array_schema_binsearch_end">Abbildung 6</a> gezeichnet:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">while</span> <span class="o">(</span>
+
+    <span class="kt">int</span> <span class="n">m</span> <span class="o">=</span> <span class="o">(</span><span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="o">...</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Es bleibt eine letzte Überlegung: Wie müssen die Variablen <code>i</code> und <code>j</code> vor der <code>while</code>-Anweisung initialisiert werden?</p>
+<div class="paragraph">
+<p>Um das herauszufinden, machst Du am besten rasch selbst eine Skizze im Stil der bisherigen Abbildungen mit folgender Überlegung:</p>
+</div>
+<div class="paragraph">
+<p>Am Anfang ist kein einziger Wert aus dem Array bekannt, noch keine Karte wurde aufgedeckt.
+Du darfst also in Deiner Zeichnung noch keine Elemente farbig markieren.
+Die Werte von <code>i</code> und <code>j</code> sollen trotzdem zu Deiner Festlegung in 1. und 2. passen.
+Wo müsstest Du sie einzeichnen?
+Welche Zuweisungen ergeben sich daraus?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span>
+
+<span class="kt">int</span> <span class="n">j</span> <span class="o">=</span>
+
+<span class="k">while</span> <span class="o">(</span>
+    <span class="o">...</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Schaue nochmal auf Deine Zeichnung in <a href="#array_schema_binsearch_end">Abbildung 6</a>.
+Wenn Dein Programm die Frage beantworten soll, wie viele Elemente im Array kleiner als die Vergleichszahl <code>x</code> sind: Wie kannst Du dieses Resultat aus den Werten von <code>i</code> und <code>j</code> ableiten, nachdem die Schleife beendet ist?</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>In den bisherigen 8 Schritten hast Du nun alle Elemente entwickelt, um binäre Suche vollständig und korrekt zu programmieren.</p>
+</div>
+<div class="paragraph">
+<p>Wichtig waren zwei Dinge:</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>In den Schritten 1. und 2. hattest Du eine freie Wahlmöglichkeit.
+Ab da müssen alle weiteren Schritte in Einklang mit dieser Wahl stehen, sonst geht es am Schluss nicht auf.</p>
+</li>
+<li>
+<p>Es kommt bei der Programmierung auf die genauen Werte an.
+Liegt ein Index auch nur um eins daneben, funktioniert das Programm nicht in allen Fällen korrekt: <em>Um eins daneben ist auch vorbei.</em> Derartige Fehler solltest Du jetzt vermieden haben, wenn Du geduldig Schritt für Schritt die Situation immer wieder aufgezeichnet hast.</p>
+<div class="paragraph">
+<p>Wichtig ist nun nur noch, die Zeichnungen als <em>Konstruktionszeichnungen</em> zu sehen und genau danach zu programmieren.
+Nenne also in Deinem Programm die Index-Variablen ebenfalls <code>i</code> und <code>j</code> (sonst besteht Verwechslungsgefahr) und programmiere genau so, wie Du es aus den Zeichnungen abgelesen hast.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_programmieraufgaben">4. Programmieraufgaben</h2>
+<div class="sectionbody">
+<div id="template-project" class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Folgende Aufgaben beginnst Du in der Übungsgruppe und schliesst sie am besten diese Woche noch ab.
+Es gibt dazu ein vorbereitetes Projekt auf <em>GitLab</em>, das Code-Vorlagen und Tests enthält.
+Die in den Aufgaben erwähnten Klassen- und Ordnernamen beziehen sich auf
+dieses Projekt. Du kannst das Projekt auf die gleiche Art beziehen wie das Projekt aus diesem <a href="https://sgi.pages.fhnw.ch/home/einfuehrungswoche/vorbereitung-prog1/" target="_blank" rel="noopener">Tutorial</a>.</p>
+</div>
+<div class="paragraph">
+<p>Für dieses und für die Projekte in den weiteren Wochen findest Du jeweils den im aktuellen Semester gültigen Projekt-Link auf der entsprechenden <a href="index.html" target="_blank" rel="noopener">Index-Seite</a> unter <em>Zusätzliches Material</em>.</p>
+</div>
+<div class="paragraph">
+<p>Löse die Aufgaben in dem von Dir lokal geklonten Repository.</p>
+</div>
+<div class="paragraph">
+<p>Um Feedback von uns zu erhalten, committe in einen <a href="https://www.jetbrains.com/help/idea/manage-branches.html" target="_blank" rel="noopener">separaten Branch</a> und erstelle am Schluss einen <em>Merge Request</em> auf GitLab. Wenn Du dort für eine Review den Dozenten Deines Gruppen-Anlasses als <em>Assignee</em> hinzufügst, erhält er eine Nachricht und kann Deine Lösung anschauen.</p>
+</div>
+<div class="paragraph">
+<p>Übrigens: Bei jedem Push in Dein GitLab-Repository wird auch das Autofeedback ausgelöst. Sollte Dir insbesondere das LLM-Feedback seltsam vorkommen, nutze das gerne als Anknüpfungspunkt für eine Unterhaltung mit Deinem Dozenten oder einem Tutor oder Floor Coach.</p>
+</div>
+<details>
+<summary class="title"><strong>Etwas Hilfe?</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Bevor Du committest, erstelle einen neuen Branch in Deinem lokalen Repo (siehe z. B. die IntelliJ-Dokumentation oben).</p>
+</li>
+<li>
+<p>Pushe den Branch auf GitLab.</p>
+</li>
+<li>
+<p>Auf der GitLab-Seite für Dein Projekt solltest Du folgende Meldung sehen; drücke <em>Erstelle Merge Request</em>:</p>
+<div class="imageblock">
+<div class="content">
+<img src="resources/merge-request-1.png" alt="merge request 1" width="600">
+</div>
+</div>
+</li>
+<li>
+<p>Füge Deinen zuständigen Dozenten als «Assignee» / «Beauftragter» hinzu:</p>
+<div class="imageblock">
+<div class="content">
+<img src="resources/merge-request-2.png" alt="merge request 2" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>(Solltest Du den Dozenten nicht auswählen können, musst Du ihn zuerst als «Member» / «Mitglied» zu Deinem GitLab-Projekt hinzufügen.)</p>
+</div>
+</li>
+<li>
+<p>Dein Dozent wird benachrichtigt und gibt Dir bei Gelegenheit Feedback, direkt über diesen Merge-Request.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_sequenz_sequenzieller_suchen">4.1. Sequenz sequenzieller Suchen</h3>
+<div class="paragraph">
+<p>Programmiere eine Java-Methode <code>boolean hasSequence(int[]&nbsp;nums)</code>, die prüft, ob die Zahlenfolge im Array <code>nums</code> in dieser Reihenfolge aber nicht notwendigerweise direkt hintereinander die Zahl 7, eine negative Zahl und eine gerade Zahl enthält.</p>
+</div>
+<div class="paragraph">
+<p>Beispiele für Zahlenfolgen, für die das Ergebnis <code>true</code> erwartet wird, sind:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><span class="underline">7</span>, <span class="underline">-11</span>, <span class="underline">6</span></p>
+</li>
+<li>
+<p>1, <span class="underline">7</span>, 2, <span class="underline">-7</span>, 3, 7, <span class="underline">4</span>, 5, 6</p>
+</li>
+<li>
+<p>5, <span class="underline">7</span>, 2, 5, <span class="underline">-11</span>, <span class="underline">4</span>, 5, 5, 6</p>
+</li>
+<li>
+<p>5, <span class="underline">7</span>, 2, 7, <span class="underline">-3</span>, 7, <span class="underline">-2</span>, 6, 7</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Das Ergebnis sollte <code>false</code> sein für:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>7, 7, -2 (keine gerade Zahl nach einer negativen Zahl)</p>
+</li>
+<li>
+<p>4, -2, 7, 2 (keine 7 vor negativen und geraden Zahlen)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Verwende eine geeignete Kombination aus mehreren sequenziellen Suchen.
+Überlege, innerhalb welcher Index-Bereiche jeweils wonach gesucht werden muss.</p>
+</div>
+<div class="paragraph">
+<p>Programmiere Deine Lösung zu dieser Aufgabe in die Klasse <code>TripleSeqSearch</code> im vorbereiteten Projekt.
+In der entsprechenden JUnit-Testklasse im Ordner «test» findest Du Tests dazu.
+In IntelliJ kannst Du diese Tests mit einem Rechtsklick auf die Testklasse und der Option «Run 'TripleSeqSearchTest'» ausführen.</p>
+</div>
+<details>
+<summary class="title"><strong>«Klicken»? Mit einer Maus?</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Wenn Du die Kommandozeile bevorzugst, verwende folgende Befehle im Root-Verzeichnis des Projekts:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Windows (PowerShell):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">.\mvnw.cmd test -Dtest=TripleSeqSearchTest</pre>
+</div>
+</div>
+</li>
+<li>
+<p>macOS / Linux:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">./mvnw test -Dtest=TripleSeqSearchTest</pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_binäre_suche_nach_erstem_element">4.2. Binäre Suche nach erstem Element</h3>
+<div class="paragraph">
+<p>Programmiere eine binäre Suche, die in einem Array von aufsteigend angeordneten ganzen Zahlen nach einem angegebenen Wert sucht.
+Im Array können <em>gleiche Werte mehrfach</em> enthalten sein.
+Dein Programm soll immer <em>den ersten</em> davon, also den mit dem kleinsten Index finden.</p>
+</div>
+<div class="paragraph">
+<p>Ist das gesuchte Element im Array nicht enthalten, ist die Position gesucht, an der es gemäss der Ordnung eingefügt werden müsste.</p>
+</div>
+<div id="sample_array" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/sample_array.png" alt="sample array" width="90%">
+</div>
+<div class="title">Abbildung 7. Beispieldaten für binäre Suche</div>
+</div>
+<div class="paragraph">
+<p>Für die Beispieldaten in <a href="#sample_array">Abbildung 7</a> wäre erwartet:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Bei Suche nach <em>14</em> das Resultat <em>7</em>.</p>
+</li>
+<li>
+<p>Bei Suche nach <em>24</em> das Resultat <em>10</em>.</p>
+</li>
+<li>
+<p>Bei Suche nach <em>17</em> das Resultat <em>9</em>.</p>
+</li>
+<li>
+<p>Bei Suche nach <em>0</em> das Resultat <em>0</em>.</p>
+</li>
+<li>
+<p>Bei Suche nach <em>42</em> das Resultat <em>15</em>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Wie Du gesehen hast, teilt binäre Suche die Daten in zwei Bereiche auf.
+Ein anderer Name für den Algorithmus ist deswegen auch <em>Bisektion</em>.
+Überlege Dir anhand einer Zeichnung, wo die Grenze zwischen den beiden Bereichen am Schluss liegen soll, damit es leicht ist, das Resultat abzulesen.
+Welche Elemente müssen daher in den linken unteren Bereich und welche in den rechten oberen Bereich?</p>
+</div>
+<div class="paragraph">
+<p>Anhand dieser Zeichnung musst Du das Kriterium für die Fallunterscheidung in der Schleife wählen.</p>
+</div>
+<div class="paragraph">
+<p>Auch für diese Aufgabe haben wir Unit-Tests bereitgestellt.
+Implementiere die Methode <code>int&nbsp;binSearch(int[]&nbsp;data,&nbsp;int&nbsp;value)</code> in der Klasse <code>BinSearchFirstElement</code> und teste sie mit den entsprechenden Unit-Tests.</p>
+</div>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,787 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Vertiefungsaufgaben - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Vertiefungsaufgaben">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w06-listen-sets-maps/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w06-listen-sets-maps/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/" class="active">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w06-listen-sets-maps/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w06-listen-sets-maps/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w06-listen-sets-maps/vertiefungsaufgaben.html" class="active">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w06-listen-sets-maps/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Vertiefungsaufgaben">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w06-listen-sets-maps/vertiefungsaufgaben.html" itemprop="url">Vertiefungsaufgaben
+</a>
+          </h1>
+          
+    <a href="vertiefungsaufgaben.pdf"
+       class="pdf-download" download="Vertiefungsaufgaben.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_zahlenpaar_finden">1. Zahlenpaar finden</a></li><li><a href="#sieb_des_eratosthenes">2. Sieb des Eratosthenes</a></li><li><a href="#_lampen_verzeichnis_im_smarthome">3. Lampen-Verzeichnis im SmartHome</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_zahlenpaar_finden">1. Zahlenpaar finden</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Zu Beginn dieses Semesters haben wir eine einfache <a href="../w01-programmieren/lernprogramm.html#beispielaufgabe">Beispielaufgabe</a> gezeigt.
+Als Teilprobleme (<a href="../w02-dekomposition_und_invarianten/lernprogramm.html#chapter_decomposition">Dekomposition!</a>) davon haben wir vorgeschlagen:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Wie kann die Textdatei gelesen werden?</p>
+</li>
+<li>
+<p>Wie werden aus je einer Zeile der Textdatei Zahlen?</p>
+</li>
+<li>
+<p>Wie können die bereits aus der Datei gelesenen Zahlen gespeichert werden?
+(Organisation im Speicher / Datenstruktur)</p>
+</li>
+<li>
+<p>Wie kann unter den Zahlen ein Paar gefunden werden, dessen Summe gerade der Wert von <code>x</code> ist?</p>
+</li>
+<li>
+<p>Wie lässt sich der genaue Ablauf des Programms beschreiben?</p>
+</li>
+<li>
+<p>Wie bringe ich das Programm konkret zum Laufen?</p>
+</li>
+<li>
+<p>Wie kann ich überprüfen, ob das Programm in allen Fällen korrekt funktioniert?</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Nun sollst Du diese Aufgabe lösen.
+Programmiere dazu eine Funktion <code>boolean&nbsp;hasSum(int&nbsp;goal,&nbsp;String&nbsp;path)</code>, die ermittelt, ob sich in der mit <code>path</code> bezeichneten Textdatei zwei Zahlen lesen finden, die sich zu <code>goal</code> addieren.</p>
+</div>
+<div class="paragraph">
+<p>Für die ersten beiden Teilaufgaben, das zeilenweise Lesen einer Textdatei, brauchst Du vielleicht noch etwas Unterstützung.
+Du kannst dazu diese beiden Methoden <code>openFile</code> und <code>nextInt</code> verwenden:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">BufferedReader</span> <span class="nf">openFile</span><span class="o">(</span><span class="nc">String</span> <span class="n">path</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">try</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="nc">Files</span><span class="o">.</span><span class="na">newBufferedReader</span><span class="o">(</span><span class="nc">Path</span><span class="o">.</span><span class="na">of</span><span class="o">(</span><span class="nc">ClassLoader</span><span class="o">.</span><span class="na">getSystemResource</span><span class="o">(</span><span class="n">path</span><span class="o">).</span><span class="na">toURI</span><span class="o">()));</span>
+    <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="nc">Exception</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">throw</span> <span class="k">new</span> <span class="nf">RuntimeException</span><span class="o">(</span><span class="s">"Can't open file: "</span> <span class="o">+</span> <span class="n">path</span><span class="o">,</span> <span class="n">e</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+
+<span class="nc">Integer</span> <span class="nf">nextInt</span><span class="o">(</span><span class="nc">BufferedReader</span> <span class="n">reader</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">try</span> <span class="o">{</span>
+        <span class="nc">String</span> <span class="n">line</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="na">readLine</span><span class="o">();</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">line</span> <span class="o">!=</span> <span class="kc">null</span><span class="o">)</span> <span class="k">return</span> <span class="nc">Integer</span><span class="o">.</span><span class="na">parseInt</span><span class="o">(</span><span class="n">line</span><span class="o">);</span>
+        <span class="k">else</span> <span class="k">return</span> <span class="kc">null</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="nc">Exception</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="kc">null</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Du kannst damit ein Programm nach dem Muster der sequenziellen Suche aufbauen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java">    <span class="nc">BufferedReader</span> <span class="n">reader</span> <span class="o">=</span> <span class="n">openFile</span><span class="o">(</span><span class="n">path</span><span class="o">);</span>
+    <span class="nc">Integer</span> <span class="n">i</span> <span class="o">=</span> <span class="n">nextInt</span><span class="o">(</span><span class="n">reader</span><span class="o">);</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">i</span> <span class="o">!=</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="o">...</span> <span class="o">)</span> <span class="o">{</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Auf der <a href="index.html" target="_blank" rel="noopener">Index-Seite</a> ist ein Repository verlinkt und dort im Package <code>&#8230;&#8203;exercise.pair</code> findest Du eine Vorlage für diese Aufgabe und Tests.</p>
+</div>
+<div class="paragraph">
+<p>Die Datei <code>numbers.txt</code> im Verzeichnis <code>src/test/resources</code> enthält Beispieldaten.
+Zwei Zahlen aus dieser Datei addieren sich zu 1234567.</p>
+</div>
+<div class="paragraph">
+<p>Damit kannst Du Dein Programm ausprobieren.
+Die Laufzeit sollte weniger als eine Sekunde sein.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sieb_des_eratosthenes">2. Sieb des Eratosthenes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Ein Lösungsansatz, um rasch alle Primzahlen bis zu einem maximalen Wert zu finden, ist das "Sieb des Eratosthenes".
+Die Idee dahinter ist, aus allen Zahlen von 2 bis zum maximalen Wert nach und nach alle nicht-Primzahlen wegzustreichen so, dass am Ende nur noch die Primzahlen übrig bleiben.
+Die Primzahlen werden also aus der Menge der Zahlen 2 bis <code>n</code> ausgesiebt.</p>
+</div>
+<div class="paragraph">
+<p>Da 2 bekanntlich eine Primzahl ist, kann man in einer ersten Runde alle geraden Zahlen streichen (ausser der 2 selbst natürlich).</p>
+</div>
+<div class="paragraph">
+<p>Die nächst grössere nicht gestrichene Zahl muss nun ebenfalls eine Primzahl sein, und deren Vielfache werden ebenfalls gestrichen.
+Also zunächst alle Vielfachen von 3, dann von 5, 7 usw.</p>
+</div>
+<div class="paragraph">
+<p>Es genügt dabei, jeweils beim Quadrat der neu gefundenen Primzahl zu starten, denn alle kleineren Vielfachen wurden bereits entfernt.</p>
+</div>
+<div class="paragraph">
+<p>Ist dieses Quadrat grösser als der maximale Wert, bis zu dem die Primzahlen gesucht werden sollen, hat man alle nicht-Primzahlen gestrichen und es sind nur noch die Primzahlen übrig.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://youtu.be/mX6VQtbNywg?t=91" target="_blank" rel="noopener">Hier</a> findest Du ein Video, das dieses Verfahren zeigt.</p>
+</div>
+<div class="paragraph">
+<p>Programmiere in der Klasse <code>&#8230;&#8203;.execise.eratosthenes.Eratosthenes</code> die Funktion <code>ArrayList&lt;Integer&gt;&nbsp;eratosthenes(int&nbsp;n)</code>, die dieses Verfahren implementiert und alle Primzahlen kleiner als <code>n</code> in einer aufsteigend sortierten Liste zurückgibt.</p>
+</div>
+<div class="paragraph">
+<p>Für <code>n</code> = 100 sollte sich folgendes Resultat ergeben:</p>
+</div>
+<div class="paragraph">
+<p>2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97</p>
+</div>
+<div class="paragraph">
+<p>Für wie grosse Werte von <code>n</code> funktioniert Deine Lösung noch schnell?</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_lampen_verzeichnis_im_smarthome">3. Lampen-Verzeichnis im SmartHome</h2>
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Löse diese Aufgabe im selben Projekt, wie die <a href="../w04-objekte-verbinden-kapseln/vertiefungsaufgaben.html#_smart_home" target="_blank" rel="noopener">SmartHome Vertiefungsaufgabe in Woche 3</a>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Füge der Klasse <code>Home</code> die Methode <code>public&nbsp;Lamp&nbsp;getLampByName(String&nbsp;name)</code> hinzu. Damit soll es möglich sein, Lampen anhand ihres Namens zu finden, ohne die Datenstruktur aus Raum- und Lampen-Arrays jedes Mal neu abzusuchen.</p>
+</div>
+<div class="paragraph">
+<p><code>getLampByName</code> soll zu Strings, die aus einem Raumnamen und einem Lampennamen (mit einem Schrägstrich <code>/</code> dazwischen) zusammengesetzt sind, das entsprechende Lampen-Objekt finden. Beispiele für solche Namen sind <code>Kitchen/Ceiling Lamp</code> und <code>Living Room/Table Lamp</code>.</p>
+</div>
+<div class="paragraph">
+<p>Existiert keine Lampe mit dem angegebenen Namen, soll das Resultat <code>null</code> sein.</p>
+</div>
+<div class="paragraph">
+<p>Die Methode <code>getLampByName</code> kannst Du mit <em>konstantem Laufzeitaufwand</em> (\(O(1)\)) implementieren. Dazu musst Du in der Klasse <code>Home</code> eine zusätzliche Instanzvariable einfügen mit einer geeigneten Datenstruktur, die im Konstruktor von <code>Home</code> initialisiert werden kann.</p>
+</div>
+<div class="paragraph">
+<p>Du findest unten im Falt-Block eine Test-Methode, die Du z.B. in die Klasse <code>HomeTest</code> kopieren kannst.</p>
+</div>
+<details>
+<summary class="title"><strong>Test Programm</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java">    <span class="nd">@Test</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">testLampIndex</span><span class="o">()</span> <span class="o">{</span>
+        <span class="nc">Lamp</span><span class="o">[]</span> <span class="n">kitchenLamps</span> <span class="o">=</span> <span class="o">{</span>
+                <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Ceiling Lamp"</span><span class="o">,</span> <span class="mf">2.5</span><span class="o">)};</span>
+        <span class="nc">Room</span> <span class="n">kitchen</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Room</span><span class="o">(</span><span class="s">"Kitchen"</span><span class="o">,</span> <span class="n">kitchenLamps</span><span class="o">);</span>
+        <span class="nc">Lamp</span><span class="o">[]</span> <span class="n">livingRoomLamps</span> <span class="o">=</span> <span class="o">{</span>
+                <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Table Lamp"</span><span class="o">,</span> <span class="mf">7.0</span><span class="o">),</span>
+                <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Ceiling Lamp"</span><span class="o">,</span> <span class="mf">13.6</span><span class="o">)};</span>
+        <span class="nc">Room</span> <span class="n">livingRoom</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Room</span><span class="o">(</span><span class="s">"Living Room"</span><span class="o">,</span> <span class="n">livingRoomLamps</span><span class="o">);</span>
+        <span class="nc">Lamp</span><span class="o">[]</span> <span class="n">hallwayLamps</span> <span class="o">=</span> <span class="o">{</span>
+                <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Ceiling Lamp"</span><span class="o">,</span> <span class="mf">22.4</span><span class="o">),</span>
+                <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Mirror Lamp 1"</span><span class="o">,</span> <span class="mf">3.5</span><span class="o">)};</span>
+        <span class="nc">Room</span> <span class="n">hallway</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Room</span><span class="o">(</span><span class="s">"Hallway"</span><span class="o">,</span> <span class="n">hallwayLamps</span><span class="o">);</span>
+        <span class="nc">Lamp</span><span class="o">[]</span> <span class="n">bedroomLamps</span> <span class="o">=</span> <span class="o">{</span>
+                <span class="k">new</span> <span class="nf">Lamp</span><span class="o">(</span><span class="s">"Ceiling Lamp"</span><span class="o">,</span> <span class="mf">10.1</span><span class="o">)};</span>
+        <span class="nc">Room</span> <span class="n">bedroom</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Room</span><span class="o">(</span><span class="s">"Bedroom"</span><span class="o">,</span> <span class="n">bedroomLamps</span><span class="o">);</span>
+        <span class="nc">Room</span><span class="o">[]</span> <span class="n">rooms</span> <span class="o">=</span> <span class="o">{</span><span class="n">kitchen</span><span class="o">,</span> <span class="n">livingRoom</span><span class="o">,</span> <span class="n">hallway</span><span class="o">,</span> <span class="n">bedroom</span><span class="o">};</span>
+        <span class="nc">Home</span> <span class="n">home</span> <span class="o">=</span> <span class="k">new</span>  <span class="nc">Home</span><span class="o">(</span><span class="n">rooms</span><span class="o">);</span>
+        <span class="n">assertEquals</span><span class="o">(</span><span class="n">livingRoomLamps</span><span class="o">[</span><span class="mi">0</span><span class="o">],</span> <span class="n">home</span><span class="o">.</span><span class="na">getLampByName</span><span class="o">(</span><span class="s">"Living Room/Table Lamp"</span><span class="o">));</span>
+        <span class="n">assertEquals</span><span class="o">(</span><span class="n">livingRoomLamps</span><span class="o">[</span><span class="mi">1</span><span class="o">],</span> <span class="n">home</span><span class="o">.</span><span class="na">getLampByName</span><span class="o">(</span><span class="s">"Living Room/Ceiling Lamp"</span><span class="o">));</span>
+        <span class="n">assertEquals</span><span class="o">(</span><span class="n">bedroomLamps</span><span class="o">[</span><span class="mi">0</span><span class="o">],</span> <span class="n">home</span><span class="o">.</span><span class="na">getLampByName</span><span class="o">(</span><span class="s">"Bedroom/Ceiling Lamp"</span><span class="o">));</span>
+        <span class="n">assertEquals</span><span class="o">(</span><span class="n">kitchenLamps</span><span class="o">[</span><span class="mi">0</span><span class="o">],</span> <span class="n">home</span><span class="o">.</span><span class="na">getLampByName</span><span class="o">(</span><span class="s">"Kitchen/Ceiling Lamp"</span><span class="o">));</span>
+        <span class="n">assertEquals</span><span class="o">(</span><span class="kc">null</span><span class="o">,</span> <span class="n">home</span><span class="o">.</span><span class="na">getLampByName</span><span class="o">(</span><span class="s">"Bedroom/Not existing Lamp"</span><span class="o">));</span>
+    <span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p><strong>Zusatzaufgabe:</strong><br>
+Falls Du die im <a href="lernprogramm.html#motivation" target="_blank" rel="noopener">Lernprogramm</a> diskutierten Methoden <code>installLamp</code> und <code>removeLamp</code> ebenfalls implementieren möchtest, kannst Du das tun. In diesem Fall müsstest Du auch überlegen, was Du tun musst, damit auch das Resultat von <code>getLampByName</code> nach Aufrufen davon weiterhin stimmt.</p>
+</div>
+<div class="paragraph">
+<p>Überlege Dir auch, mit welchen Tests Du die Klasse <code>HomeTest</code> erweitern könntest.</p>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,782 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Vertiefungsaufgaben - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Vertiefungsaufgaben">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w03-objekte-klassen/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w03-objekte-klassen/vertiefungsaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/" class="active">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/vertiefungsaufgaben.html" class="active">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w03-objekte-klassen/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Vertiefungsaufgaben">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w03-objekte-klassen/vertiefungsaufgaben.html" itemprop="url">Vertiefungsaufgaben
+</a>
+          </h1>
+          
+    <a href="vertiefungsaufgaben.pdf"
+       class="pdf-download" download="Vertiefungsaufgaben.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_von_prozedural_zu_objektorientiert">1. Von prozedural zu objektorientiert</a></li><li><a href="#energy-meter">2. Energy Meter</a></li><li><a href="#to-do-app">3. To-do-App</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_von_prozedural_zu_objektorientiert">1. Von prozedural zu objektorientiert</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Im Package <code>….stepstats</code> in der Code-Vorlage für diese Woche (siehe <a href="index.html" target="<em>blank">Index-Seite</a>) findest Du ein fertiges Programm, das Schrittdaten vom User einliest und auswertet. Bisher ist das Programm _prozedural</em> geschrieben, d. h. es werden keine Objekte (von eigenen Klassen) erstellt. Deine Aufgabe ist es, dieses Programm <em>objektorientiert</em> umzuschreiben.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Führe das Programm einmal aus und lies den Code in den beiden Klassen <code>StepTracker</code> und <code>StepStatistics</code> durch. Beantworte folgende Fragen:</p>
+<div class="openblock">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Weshalb gibt <code>computeStatistics</code> wohl ein <code>double</code>-Array zurück? (Gehe davon aus, dass die Autorin oder der Autor des Programms nicht wusste, wie man objektorientiert programmiert.)</p>
+</li>
+<li>
+<p>Weshalb ist es problematisch, die Resultate von <code>computeStatistics</code> als <code>double</code>-Array zurückzugeben? Überlege aus der Sicht vom Client-Code; es gibt mindestens zwei Gründe.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Die Methode produziert vier Resultate, aber Methoden können nur einen einzigen Rückgabewert haben. Diese Einschränkung wird hier mit einem Array umgangen. Die vier Resultate haben unterschiedliche Typen, <code>int</code> und <code>double</code>; da man <code>int</code>-Werte ohne Verlust in <code>double</code>-Werte umwandeln kann, aber nicht umgekehrt, werden alle Resultate als <code>double</code> zurückgegeben.</p>
+</li>
+<li>
+<p>Die Verwendung von einem Array ist aus zwei Gründen problematisch: Erstens ist beim Lesen bzw. Schreiben vom Client-Code nicht klar, was die einzelnen Elemente im Array bedeuten (und wie viele Elemente überhaupt vorhanden sind). Und zweitens müssen gewisse Werte, die eigentlich <code>int</code>s sind, aber als <code>double</code>s zurückgegeben werden, vom Client-Code wieder zu <code>int</code>s gecastet werden. Das ist fehleranfällig und kompliziert.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</li>
+<li>
+<p>Schreibe die Klasse <code>StepStatistics</code> um, sodass sie objektorientiert ist und die Probleme oben gelöst werden. Sie soll folgendermassen verwendet werden können:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">StepStatistics</span> <span class="n">stats</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">StepStatistics</span><span class="o">(</span><span class="n">steps</span><span class="o">,</span> <span class="n">goal</span><span class="o">);</span>
+<span class="kt">int</span> <span class="n">successDays</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="na">successDays</span><span class="o">;</span>
+<span class="kt">double</span> <span class="n">avgSteps</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="na">averageSteps</span><span class="o">;</span>
+<span class="kt">int</span> <span class="n">min</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="na">minSteps</span><span class="o">;</span>
+<span class="kt">int</span> <span class="n">max</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="na">maxSteps</span><span class="o">;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die Berechnungen werden also im Konstruktor von <code>StepStatistics</code> durchgeführt und anschliessend kann man über die Attribute auf die Resultate zugreifen.</p>
+</div>
+</li>
+<li>
+<p>Passe den Client-Code in <code>StepTracker</code> an, sodass er mit der neuen Version von <code>StepStatistics</code> funktioniert. Überprüfe, dass das Programm wieder gleich funktioniert wie zuvor.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="energy-meter">2. Energy Meter</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Um das Programmieren von Objektmethoden zu üben, implementierst Du in dieser Aufgabe eine kleine Komponente, die in einem Adventure-Spiel verwendet werden könnte: einen <em>Energy-Meter</em>, der einen Player-Zustand wie Leben, Magie oder Ausdauer verwaltet. Ein bekanntes Beispiel ist der Magic-Meter in verschiedenen Zelda-Spielen:</p>
+</div>
+<div class="imageblock text-center no-bg-in-dark">
+<div class="content">
+<img src="resources/magic-meter.png" alt="magic meter" width="50">
+</div>
+</div>
+<div class="paragraph">
+<p>Es bietet sich an, den Zustand des Meters (Kapazität und aktueller Füllstand) zusammen mit Zugriffsmethoden wie <code>fill</code> und <code>consume</code> in ein Objekt zu packen. So kann man an <em>einem</em> Ort im Programm definieren, wie der Energy-Meter funktioniert, z. B. in einer <code>EnergyMeter</code>-Klasse, und die verschiedenen Teile des Programms, die den Energy-Meter verwenden, können sich auf die Implementation dieser Klasse verlassen.</p>
+</div>
+<div class="paragraph">
+<p>Um die Aufgabe überschaubar zu halten, implementierst Du nur die <code>EnergyMeter</code>-Klasse selbst, nicht ein komplettes Adventure-Spiel.😉 Der einzige Client-Code der Klasse sind die vorgegebenen Unit-Tests.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Ergänze die <code>EnergyMeter</code>-Klasse im Package <code>….energymeter</code> um folgende Elemente. Den Konstruktor und die Methoden kannst Du vorerst noch leer lassen (bzw. mit einem Dummy-<code>return</code>).</p>
+<table class="tableblock frame-ends grid-none stripes-even fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Art</th>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Rückgabetyp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>capacity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Attribut</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>level</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Attribut</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EnergyMeter</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Konstruktor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kapazität (<code>double</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fill</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Methode</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Energie (<code>double</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>consume</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Methode</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Intensität (<code>double</code>),<br>
+                                Dauer (<code>double</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>percentFull</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Methode</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">keine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>double</code></p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Die vorgegebenen Unit-Tests in <code>EnergyMeterTest</code> sind zu Beginn auskommentiert; da die <code>EnergyMeter</code>-Klasse leer war, hättest Du sonst lautet Compile-Fehler im Projekt gehabt. Kommentiere die Tests ein und überprüfe, dass sie nun kompilieren. Wenn nicht, behebe die Probleme, indem Du die <code>EnergyMeter</code>-Klasse anpasst.</p>
+</li>
+<li>
+<p>Studiere die Tests und notiere Dir das erwartete Verhalten für den Konstruktor und die Methoden von <code>EnergyMeter</code>. Implementiere anschliessend alles so, dass die Tests erfolgreich sind.</p>
+<div class="paragraph">
+<p>Die Tests prüfen zum Teil, dass eine Methode eine <em>Exception</em> wirft, wenn sie mit ungültigen Parametern aufgerufen wird (siehe Tests mit <code>assertThrows</code>). Eine Exception ist ein Fehler-Objekt, das die normale Programmausführung abbricht und eine Fehlermeldung liefert - nützlich, wenn eine Methode mit Werten aufgerufen wird, die sie nicht sinnvoll verarbeiten kann. Verwendet um eine  <code>IllegalArgumentException</code> zu werfen folgendes Code-Snippet:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="k">if</span> <span class="o">(</span><span class="cm">/* ungültiger Parameter */</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalArgumentException</span><span class="o">(</span><span class="cm">/* Fehlermeldung */</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="to-do-app">3. To-do-App</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In dieser Aufgabe programmierst Du eine Konsolen-Applikation, welche es Dir erlaubt, To-dos zu notieren, aufzulisten und als erledigt zu markieren. Die To-dos modellierst Du als Objekte einer Klasse <code>Task</code>. Die Applikation soll am Ende so funktionieren:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/todo-app.gif" alt="todo app" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Entwerfe das Programm so, dass z. B. nach folgenden vier Eingaben:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">add Waschen
+add Lernen
+add Einkaufen
+mark done 0</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>folgende Objekte vorhanden sind:</p>
+</div>
+<div class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/todo-app-objekte.png" alt="todo app objekte" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Das Grundgerüst, welches die Befehle vom User einliest und parst, ist im Package <code>….todo</code> bereits vorhanden. Deine Aufgabe ist es, die <code>Task</code>-Klasse zu implementieren, in <code>ToDoApp</code> ein Array für <code>Task</code>-Objekte zu erstellen und drei vorgegebene Methoden zu implementieren. Folge dazu den  <code>// TODO</code>s im Programm und beachte die Methodenkommentare, welche Dir Hinweise darauf geben, was die Methoden tun sollen.</p>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

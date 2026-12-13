@@ -1,0 +1,2108 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Lernprogramm - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Lernprogramm">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w09-rekursion-backtracking/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w09-rekursion-backtracking/lernprogramm.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/" class="active">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w09-rekursion-backtracking/lernprogramm.html" class="active">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w09-rekursion-backtracking/basisaufgaben.html">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w09-rekursion-backtracking/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w09-rekursion-backtracking/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Lernprogramm">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w09-rekursion-backtracking/lernprogramm.html" itemprop="url">Lernprogramm
+</a>
+          </h1>
+          
+    <a href="lernprogramm.pdf"
+       class="pdf-download" download="Lernprogramm.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_motivation">1. Motivation</a><ul><li><a href="#mergesort">1.1. Karten sortieren</a></li><li><a href="#_dateien_in_einem_hierarchischen_dateiverzeichnis_auflisten">1.2. Dateien in einem hierarchischen Dateiverzeichnis auflisten</a></li></ul></li><li><a href="#recursive-solutions">2. Rekursive Lösungen</a></li><li><a href="#_rekursive_programmierung">3. Rekursive Programmierung</a><ul><li><a href="#_selbstaufrufe_von_methoden">3.1. Selbstaufrufe von Methoden</a></li><li><a href="#_lokale_variablen_in_rekursiven_methoden">3.2. Lokale Variablen in rekursiven Methoden</a></li><li><a href="#call-stack">3.3. Aufruf-Stack: Die Technik im Hintergrund</a></li></ul></li><li><a href="#recursion-components">4. Bestandteile einer rekursiven Lösung</a></li><li><a href="#_aufgaben_rekursiv_lösen">5. Aufgaben rekursiv lösen</a><ul><li><a href="#_programme_auf_rekursiven_strukturen">5.1. Programme auf rekursiven Strukturen</a></li><li><a href="#_divide_and_conquer">5.2. Divide and Conquer</a></li><li><a href="#sec_knapsack">5.3. Alle Kombinationen testen: das Rucksack-Problem</a></li><li><a href="#_pruning">5.4. Pruning</a></li><li><a href="#_backtracking">5.5. Backtracking</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_motivation">1. Motivation</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="mergesort">1.1. Karten sortieren</h3>
+<div class="paragraph">
+<p>Du bekommst einen Stapel von Zahlenkarten und den Auftrag, die Karten gemäss den Zahlen aufsteigend zu ordnen.
+Das erscheint Dir als zu viel Arbeit.
+Deswegen suchst Du Dir zwei andere Personen, die je eine Hälfte der Karten für Dich ordnen sollen.
+Das ist ja weniger Arbeit und Du nimmst an, dass die Beiden diese kleineren Aufträge erledigen können.</p>
+</div>
+<div class="paragraph">
+<p>Vielleicht machen sie es aber genauso, wie Du&nbsp;&#8230;&#8203;</p>
+</div>
+<div class="paragraph">
+<p>Die sortierten Kartenstapel, die Du zurückbekommst, fügst Du zu einem gesamthaft geordneten Stapel zusammen.
+Dazu musst Du jede Karte nur einmal in die Hand nehmen und immer nur zwei Karten miteinander vergleichen.
+So etwas hast Du als <code>merge</code>-Methode für eine <a href="../w02-dekomposition_und_invarianten/vertiefungsaufgaben.html#merge-methode" target="_blank" rel="noopener">Vertiefungsaufgabe in der Woche 2</a> schon einmal programmiert.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_dateien_in_einem_hierarchischen_dateiverzeichnis_auflisten">1.2. Dateien in einem hierarchischen Dateiverzeichnis auflisten</h3>
+<div class="paragraph">
+<p>Dein Computer speichert alle Dateien in einem <em>hierarchischen Filesystem</em>. <a href="#fig:folders">Abbildung 1</a> zeigt schematisch eine solche Verzeichnis- oder Ordnerstruktur.</p>
+</div>
+<div class="paragraph">
+<p>Wie gehst Du vor, wenn Du eine Liste aller Dateien haben möchtest, die irgendwo in diesem Verzeichnisbaum enthalten sind?</p>
+</div>
+<div id="fig:folders" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/folderview.png" alt="folderview" width="600">
+</div>
+<div class="title">Abbildung 1. Baumstruktur eines Filesystems mit Ordnern und Dateien. Jeder Ordner kann weitere Ordner und Dateien enthalten. (Aus Michael Freeman, Joel Ross and Ott Toomet: Technical Foundations of Informatics)</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Iteriere über alle Einträge im "Wurzel-Verzeichnis".
+Für die Einträge, die eine Datei direkt bezeichnen, füge den Namen dieser Datei der Liste hinzu.
+Für die Einträge, die ein weiteres Verzeichnis darstellen, lasse jemand anderen denselben Prozess ausführen, mit diesem Verzeichnis als "Wurzel-Verzeichnis".</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="recursive-solutions">2. Rekursive Lösungen</h2>
+<div class="sectionbody">
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Die in den beiden Motivations-Beispielen skizzierten Lösungsansätze folgen einer gemeinsamen Grundstruktur: Die zu lösende Aufgabe wird auf kleinere Aufgaben gleicher Art zurückgeführt, die dann wieder genauso gelöst werden, wie die ursprüngliche Aufgabe.</p>
+</div>
+<div class="paragraph">
+<p>Statt eine Aufgabe in einem Schritt&#8201;&#8212;&#8201;mit einem Methodenaufruf&#8201;&#8212;&#8201;vollständig zu lösen, wird nur deren Grösse reduziert bzw. die Aufgabe auf kleinere Teilaufgaben aufgeteilt.
+Die reduzierte(n) Aufgabe(n) zu lösen ist dann ein separater Schritt.</p>
+</div>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Statt viele Karten zu sortieren, genügt es einen Kartenstapel zu halbieren und, nachdem jemand die Hälften sortiert hat, diese geordnet zusammenzufügen.
+Das ist viel einfacher, als die ursprünglich völlig ungeordneten Karten zu sortieren.</p>
+</li>
+<li>
+<p>Es ist vergleichsweise einfach, alle Dateien eines Verzeichnisses aufzulisten, und die Unterverzeichnisse separat bearbeiten zu lassen.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Wenn Aufgaben immer kleiner werden, ist zu hoffen, dass sie irgendwann so klein sind, dass sie eine einfache offensichtliche Lösung haben.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Beim Sortieren ist das der Fall, wenn ein Kartenstapel leer ist oder nur noch aus einer Karte besteht.
+Da braucht nichts mehr geordnet zu werden.</p>
+</li>
+<li>
+<p>Der Inhalt eines Dateiverzeichnisses lässt sich komplett auflisten, wenn keine Unterverzeichnisse darin enthalten sind.</p>
+</li>
+</ul>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Dieses "Zurückführen" einer Lösung auf die Lösung kleinerer Aufgaben der genau gleichen Art wird als "Rekursion" bezeichnet.
+Einen rekursiven Lösungsansatz für eine Aufgabe findest Du, indem Du überlegst:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Wie kann die Aufgabe so verkleinert oder aufgeteilt werden, dass es genügt eine oder mehrere genau gleichartige aber kleinere Aufgaben zu lösen?</p>
+</li>
+<li>
+<p>Für wie kleine Aufgaben ist eine direkte Lösung einfach möglich, sodass es keine weitere Aufteilung mehr braucht?</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Wie würdest Du die Anzahl aller Dateien (Unterverzeichnisse selbst zählen hierbei nicht mit, deren Inhalt natürlich schon) in einem Dateiverzeichnisbaum wie in <a href="#fig:folders">Abbildung 1</a> berechnen?</p>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Die Anzahl aller Dateien in einem Verzeichnisbaum ist die Summe der Anzahlen der Dateien jedes Unterverzeichnisses plus die Anzahl der Dateien im Wurzel-Verzeichnis selbst.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p><strong>Rekursion in Mathematik und Programmierung</strong></p>
+</div>
+<div class="paragraph">
+<p>In der Mathematik wird das Konzept von Rekursion ebenfalls verwendet.
+Vielleicht hast Du es im Modul <a href="https://www.fhnw.ch/de/studium/module/9813296" target="_blank" rel="noopener">Mathematische Grundlagen der Informatik (<em>mgli</em>)</a> schon angetroffen oder wirst es demnächst dort sehen.
+Eine Anwendung dort ist, die Elemente einer Folge anhand vorangegangener Elemente zu <em>beschreiben</em>.</p>
+</div>
+<div class="paragraph">
+<p>Bei der Programmierung geht es darum, ein Resultat zu <em>berechnen</em>.
+Dann interpretierst Du die rekursiv beschriebene Struktur als Rechenschritte: Um das \(n\)-te Element einer Folge zu berechnen, musst Du zunächst das \(n-1\)-te Element, dafür erst das \(n-2\)-te Element berechnen, usw.</p>
+</div>
+<div class="paragraph">
+<p>Eine solche rekursive Beschreibung einer Folge ist eine Funktion, deren Definition ein Resultat derselben Funktion enthält.
+Rechnet man solche Funktionswerte aus, folgt man einem rekursiven Programm.</p>
+</div>
+<div class="paragraph">
+<p>Die Frage nach der Anzahl von Dateien in einem Verzeichnisbaum lässt sich gut mit einer rekursiven Funktion beantworten:</p>
+</div>
+<div class="paragraph">
+<p>Sei</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>\(d\) ein Datei-Verzeichnis (Directory),</p>
+</li>
+<li>
+<p>\(f(d)\) die Anzahl der unmittelbar im Verzeichnis \(d\) enthaltenen Files und</p>
+</li>
+<li>
+<p>\(s(d)\) die Menge aller unmittelbar in \(d\) enthaltenen Unterverzeichnisse.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Dann berechnet die Funktion \(F(d)\):</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[F(d)=f(d)+\sum_{v \in s(d)}{F(v)}\]
+</div>
+</div>
+<div class="paragraph">
+<p>die Anzahl aller Dateien im Verzeichnis \(d\).</p>
+</div>
+<div class="paragraph">
+<p>Lässt sich das so in Java notieren?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="Java">int F(File d) { // assume here `d.isDirectory()`
+    int sum = 0;
+    for (File e : d.listFiles()) {
+        if (e.isFile()) {
+            sum = sum + 1;       // to compute f(d)
+        } else if (e.isDirectory()) {  // e in s(d)
+            sum = sum + F(e);
+        }
+    }
+    return sum;
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_rekursive_programmierung">3. Rekursive Programmierung</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_selbstaufrufe_von_methoden">3.1. Selbstaufrufe von Methoden</h3>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Frage</strong></p>
+</div>
+<div class="paragraph">
+<p>Was denkst Du: Ist es erlaubt, in einer Methode einen Aufruf ebendieser Methode zu programmieren?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">int</span> <span class="nf">example</span><span class="o">(</span><span class="kt">int</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+    <span class="o">...</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">example</span><span class="o">(</span><span class="n">z</span><span class="o">);</span>
+    <span class="o">...</span>
+    <span class="k">return</span> <span class="o">...;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Du das noch nie gemacht hast, fühlt es sich vermutlich seltsam an.
+Während Du eine Methode programmierst, ist die noch nicht fertig und kann gar nicht ausgeführt werden.
+Dann bereits einen Aufruf, als Teil der Lösung hinzuschreiben, ist doch seltsam&nbsp;&#8230;&#8203;</p>
+</div>
+<div class="paragraph">
+<p>Allerdings: Bevor die Methode das erste Mal ausgeführt wird, wirst Du sie ja fertig programmiert haben.
+Sie steht dann bereit, ihre Aufgabe zu erledigen.
+Und in dem dann auszuführenden Programm kannst Du das durchaus verwenden, um eine Teilaufgabe erledigen zu lassen.</p>
+</div>
+<div id="fig:signature_as_interface" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/signature_as_interface.png" alt="signature as interface" width="80%">
+</div>
+<div class="title">Abbildung 2. Methoden-Signatur als Schnittstelle zwischen Aussen- und Innensicht</div>
+</div>
+<div class="paragraph">
+<p><a href="#fig:signature_as_interface">Abbildung 2</a> stellt die Aussensicht auf eine Methode und die Innensicht dar.
+Die Methodensignatur funktioniert als Schnittstelle:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Wenn Du eine Methode benutzt, also einen Aufruf programmierst, verwendest Du einen fertigen Baustein zur Lösung einer Aufgabe.</p>
+</li>
+<li>
+<p>Wenn Du eine Methode programmierst, beschreibst Du den Lösungsweg für eine Aufgabe.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Gewöhnlich konzentrierst Du Dich auf eine der beiden Seiten der Schnittstelle.
+Ein Selbstaufruf verbindet jedoch auf zunächst ungewohnte Weise die Innensicht mit der Aussensicht.
+Er verwendet einen als fertig betrachteten Baustein, um eine Aufgabe zu lösen, deren Lösungsweg Du gerade erst beschreibst.
+Letztlich funktioniert das aber gut und es ist nur Gewöhnung, bis Dir das ganz normal erscheint.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_lokale_variablen_in_rekursiven_methoden">3.2. Lokale Variablen in rekursiven Methoden</h3>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Was ist die Ausgabe bei einem Aufruf <code>meth1(1,&nbsp;1,&nbsp;false)</code>?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">meth1</span><span class="o">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">,</span> <span class="kt">int</span> <span class="n">j</span><span class="o">,</span> <span class="kt">boolean</span> <span class="n">innerCall</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">j</span><span class="o">;</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">innerCall</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">i</span><span class="o">++;</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"inner: "</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">j</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">k</span><span class="o">);</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="n">i</span><span class="o">++;</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"pre: "</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">j</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">k</span><span class="o">);</span>
+        <span class="n">meth1</span><span class="o">(</span><span class="n">i</span><span class="o">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="o">,</span> <span class="kc">true</span><span class="o">);</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"post: "</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">j</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">k</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">pre: ___, ___, ___
+
+inner: ___, ___, ___
+
+post: ___, ___, ___</pre>
+</div>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">pre: 2, 1, 2
+inner: 3, 2, 4
+post: 2, 1, 2</pre>
+</div>
+</div>
+</div>
+</details>
+<div class="openblock syntax-box">
+<div class="content">
+<div class="paragraph">
+<p>Aus dem Beispiel kannst Du erkennen, dass die Variablendeklarationen zwar nur einmal im Code stehen, die Werte aber für jeden Aufruf unterschiedlich sein können.
+Bei der Ausführung (zur Laufzeit) wird für jede <em>Aufruf-Instanz</em> der Methode ein separater Speicherbereich verwendet.</p>
+</div>
+<div class="paragraph">
+<p>Das gilt auch für Parameter.
+In der Innensicht sind das ebenfalls lokale Variablen, die beim Aufruf den Wert einer dann ausgewerteten Expression erhalten.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="call-stack">3.3. Aufruf-Stack: Die Technik im Hintergrund</h3>
+<div class="paragraph">
+<p>Offensichtlich wird bei jedem Methoden-Aufruf separater Speicher für die lokalen Variablen der Methode bereitgestellt.
+Das ist gut so, denn dadurch funktioniert die in <a href="#fig:signature_as_interface">Abbildung 2</a> gezeigte Abstraktion der Methoden-Schnittstelle.
+Beim Aufruf einer Methode brauchst Du die lokalen Variablen innerhalb der aufgerufenen Methode nicht zu kennen, und beim Programmieren der eigentlichen Lösung brauchst Du nicht zu wissen, wo sonst noch der Name einer lokalen Variablen Deiner Methode vorkommt.</p>
+</div>
+<div class="paragraph">
+<p>Organisiert wird der Speicher in einem <em>Stapel</em> (englisch <em>Stack</em>) von <em>Blöcken</em> (sog. <em>Frames</em>). <a href="#fig:stack_1">Abbildung 3</a> zeigt den obersten Teil dieses Stacks nach dem Aufruf von <code>meth1(1, 1, false)</code>.
+Über den lokalen Variablen der aufrufenden Methode (rot) werden die zum Aufruf selbst gehörenden Werte gespeichert (weiss).
+Das sind von unten nach oben:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>die Argumente des Aufrufs,</p>
+</li>
+<li>
+<p>die Adresse im Programm-Speicher, an der nach Ausführung der ganzen Methode das aufrufende Programm fortgesetzt werden muss, und</p>
+</li>
+<li>
+<p>die Speicheradresse der Basis des Stack Frames der aufrufenden Methode.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Darüber (blau) befindet sich dann Speicher für die lokalen Variablen der aufgerufenen Methode.</p>
+</div>
+<div id="fig:stack_1" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/stack_1.png" alt="stack 1" width="80%">
+</div>
+<div class="title">Abbildung 3. <strong>Programm-Stack nach Aufruf von <code>meth1(1, 1, false)</code></strong></div>
+</div>
+<div class="paragraph">
+<p>Für <em>jeden</em> Methodenaufruf wird so ein Stack Frame angelegt.
+Auf diese Art gibt es für die Parameter und lokalen Variablen der Methode pro Aufruf immer einen eigenen Speicherplatz.</p>
+</div>
+<div class="paragraph">
+<p>Das gilt natürlich auch bei einem Selbstaufruf einer Methode. <a href="#fig:stack_2">Abbildung 4</a> zeigt den obersten Teil desselben Stacks nachdem <code>meth1</code> von sich selbst aufgerufen wurde.</p>
+</div>
+<div id="fig:stack_2" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/stack_2.png" alt="stack 2" width="80%">
+</div>
+<div class="title">Abbildung 4. <strong>Programm-Stack nach rekursivem Selbst-Aufruf von <code>meth1</code></strong></div>
+</div>
+<div class="paragraph">
+<p>Unten siehst Du noch ein paar der Speicherplätze aus dem ersten Aufruf von <code>meth1</code> und die Variable <code>k</code>.
+Darüber liegt der Aufrufblock des rekursiven Selbstaufrufs mit den Argumenten und der Rückkehrinformation.
+Darüber siehst Du den Platz für die neue Instanz der Variablen <code>k</code>.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Was ist die Ausgabe bei einem Aufruf <code>meth2(1, 1, false)</code>?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">meth2</span><span class="o">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">,</span> <span class="kt">int</span> <span class="n">j</span><span class="o">,</span> <span class="kt">boolean</span> <span class="n">innerCall</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">innerCall</span><span class="o">)</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"inner: "</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">j</span><span class="o">);</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="n">i</span><span class="o">++;</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"pre: "</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">j</span><span class="o">);</span>
+        <span class="n">meth2</span><span class="o">(</span><span class="n">i</span><span class="o">++,</span> <span class="o">++</span><span class="n">j</span><span class="o">,</span> <span class="kc">true</span><span class="o">);</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"post: "</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="s">", "</span> <span class="o">+</span> <span class="n">j</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">pre: ___, ___
+
+inner: ___, ___
+
+post: ___, ___</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Was ist die Ausgabe bei einem Aufruf <code>meth3(new int[]{1}, false)</code>?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">meth3</span><span class="o">(</span><span class="kt">int</span><span class="o">[]</span> <span class="n">arr</span><span class="o">,</span> <span class="kt">boolean</span> <span class="n">innerCall</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">innerCall</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">arr</span><span class="o">[</span><span class="mi">0</span><span class="o">]++;</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"inner: "</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"pre: "</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span>
+        <span class="n">meth3</span><span class="o">(</span><span class="n">arr</span><span class="o">,</span> <span class="kc">true</span><span class="o">);</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"post: "</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">pre: ___
+
+inner: ___
+
+post: ___</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Was ist die Ausgabe bei einem Aufruf <code>meth4(new int[]{1}, false)</code>?</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">meth4</span><span class="o">(</span><span class="kt">int</span><span class="o">[]</span> <span class="n">arr</span><span class="o">,</span> <span class="kt">boolean</span> <span class="n">innerCall</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">innerCall</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">arr</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">int</span><span class="o">[</span><span class="mi">1</span><span class="o">];</span>
+        <span class="n">arr</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span> <span class="o">=</span> <span class="mi">42</span><span class="o">;</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"inner: "</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"pre: "</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span>
+        <span class="n">meth4</span><span class="o">(</span><span class="n">arr</span><span class="o">,</span> <span class="kc">true</span><span class="o">);</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"post: "</span> <span class="o">+</span> <span class="n">arr</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">pre: ___
+
+inner: ___
+
+post: ___</pre>
+</div>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">pre: 2, 1
+inner: 2, 2
+post: 3, 2
+
+pre: 1
+inner: 2
+post: 2
+
+pre: 1
+inner: 42
+post: 1</pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="recursion-components">4. Bestandteile einer rekursiven Lösung</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Rekursive Programmierung ist eine <em>Technik</em>, Programme zu formulieren.
+Du kannst diese Technik als Alternative zu Formulierungen mit Schleifen anwenden.</p>
+</div>
+<div class="paragraph">
+<p><strong>Beispiel Summe von Zahlen im Array</strong></p>
+</div>
+<div class="paragraph">
+<p>Statt die Summe der Elemente in einem Array mit einer Schleife zu berechnen, kannst Du das auch rekursiv programmieren.
+Anstelle von</p>
+</div>
+<div id="code:sumArrExample" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">int</span> <span class="nf">sumArr</span><span class="o">(</span><span class="kt">int</span><span class="o">[]</span> <span class="n">a</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">a</span><span class="o">.</span><span class="na">length</span><span class="o">;</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+        <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">a</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>                       <span class="c1">// Task</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">sum</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>schreibst Du dann</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">int</span> <span class="nf">sumArr</span><span class="o">(</span><span class="kt">int</span><span class="o">[]</span> <span class="n">a</span><span class="o">)</span> <span class="o">{</span>                    <span class="c1">// Wrapper / Fassaden-Methode</span>
+    <span class="k">return</span> <span class="nf">sumArrRec</span><span class="o">(</span><span class="n">a</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span>
+<span class="o">}</span>
+
+<span class="kd">private</span> <span class="kt">int</span> <span class="nf">sumArrRec</span><span class="o">(</span><span class="kt">int</span><span class="o">[]</span> <span class="n">a</span><span class="o">,</span> <span class="kt">int</span> <span class="n">i</span><span class="o">)</span> <span class="o">{</span>        <span class="c1">// Recursive Function / Rekursive Funktion</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">i</span> <span class="o">==</span> <span class="n">a</span><span class="o">.</span><span class="na">length</span><span class="o">)</span> <span class="o">{</span>                       <span class="c1">// Base Case / Basisfall</span>
+        <span class="k">return</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">a</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">+</span> <span class="n">sumArrRec</span><span class="o">(</span><span class="n">a</span><span class="o">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">);</span>     <span class="c1">// Task and recursive computation of subtask</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Binäre Suche</strong></p>
+</div>
+<div class="paragraph">
+<p>Auch die binäre Suche lässt sich rekursiv formulieren statt mit einer Schleife.
+Anstelle von</p>
+</div>
+<div id="code:binSearchExample" class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">int</span> <span class="nf">binarySearch</span><span class="o">(</span><span class="kt">double</span><span class="o">[]</span> <span class="n">a</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">left</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="o">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="na">length</span><span class="o">;</span>            <span class="c1">// initial values describing full task</span>
+    <span class="k">while</span> <span class="o">(</span><span class="n">left</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">right</span><span class="o">)</span> <span class="o">{</span>                 <span class="c1">// condition under which to compute further</span>
+        <span class="kt">int</span> <span class="n">m</span> <span class="o">=</span> <span class="n">left</span> <span class="o">+</span> <span class="o">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">left</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">a</span><span class="o">[</span><span class="n">m</span><span class="o">]</span> <span class="o">&lt;</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>                        <span class="c1">// task reduction</span>
+            <span class="n">left</span> <span class="o">=</span> <span class="n">m</span><span class="o">;</span>
+        <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+            <span class="n">right</span> <span class="o">=</span> <span class="n">m</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">right</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>schreibst Du dann</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">int</span> <span class="nf">binarySearch</span><span class="o">(</span><span class="kt">double</span><span class="o">[]</span> <span class="n">a</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>  <span class="c1">// Wrapper / Fassaden-Methode</span>
+    <span class="k">return</span> <span class="nf">binarySearchRec</span><span class="o">(</span><span class="n">a</span><span class="o">,</span> <span class="n">x</span><span class="o">,</span> <span class="o">-</span><span class="mi">1</span><span class="o">,</span> <span class="n">a</span><span class="o">.</span><span class="na">length</span><span class="o">);</span>  <span class="c1">// initial values describing full task</span>
+<span class="o">}</span>
+
+<span class="kd">private</span> <span class="kt">int</span> <span class="nf">binarySearchRec</span><span class="o">(</span><span class="kt">double</span><span class="o">[]</span> <span class="n">a</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x</span><span class="o">,</span> <span class="kt">int</span> <span class="n">left</span><span class="o">,</span> <span class="kt">int</span> <span class="n">right</span><span class="o">)</span> <span class="o">{</span> <span class="c1">// Recursive Function / Rekursive Funktion</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">left</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&gt;=</span> <span class="n">right</span><span class="o">)</span> <span class="o">{</span>                      <span class="c1">// Base Case / Basisfall</span>
+        <span class="k">return</span> <span class="n">right</span><span class="o">;</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="kt">int</span> <span class="n">m</span> <span class="o">=</span> <span class="n">left</span> <span class="o">+</span> <span class="o">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">left</span><span class="o">)</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">a</span><span class="o">[</span><span class="n">m</span><span class="o">]</span> <span class="o">&lt;</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>                          <span class="c1">// task reduction</span>
+            <span class="k">return</span> <span class="nf">binarySearchRec</span><span class="o">(</span><span class="n">a</span><span class="o">,</span> <span class="n">x</span><span class="o">,</span> <span class="n">m</span><span class="o">,</span> <span class="n">right</span><span class="o">);</span>     <span class="c1">// Task and recursive call to compute subtask</span>
+        <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+            <span class="k">return</span> <span class="nf">binarySearchRec</span><span class="o">(</span><span class="n">a</span><span class="o">,</span> <span class="n">x</span><span class="o">,</span> <span class="n">left</span><span class="o">,</span> <span class="n">m</span><span class="o">);</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Für diese und ähnliche Programme gibt es eigentlich keinen Grund, warum man sie mit Rekursion anstelle einer Schleife formulieren sollte.
+Die Beispiele eignen sich aber für einen Vergleich der beiden Formulierungsarten.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Du erkennst Ähnlichkeiten und korrespondierende Elemente in den Versionen mit Schleife bzw. mit Rekursion.
+(Die Code-Beispiele in Klammern sind dem vorangegangenen <code>binarySearch</code>-Beispiel entnommen.)</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Es braucht ein <strong>Ende-Kriterium</strong>, ob ein weiterer Schleifendurchlauf bzw. ein weiterer Rekursionsschritt nötig ist.
+Das ist das Schleifenkriterium (z.&nbsp;B. <code>while&nbsp;(left&nbsp;+&nbsp;1&nbsp;&lt;&nbsp;right)</code>) bzw. der Basisfall (z.&nbsp;B. <code>if&nbsp;(left&nbsp;+&nbsp;1&nbsp;&gt;=&nbsp;right)</code>).
+Die Lösung für den Basisfall lässt sich direkt programmieren (<code>return&nbsp;right;</code>) ohne weitere Rekursion.
+Ohne Basisfall würde eine Rekursion genauso unendlich lange laufen, wie eine Schleife ohne Ende-Kriterium.</p>
+<div class="paragraph">
+<p><em>Na ja:</em> Das stimmt natürlich nicht wirklich!
+Weil jeder Methodenaufruf etwas Speicherplatz beansprucht und Speicher nicht unendlich gross ist, wird das rekursive Programm nach kurzer Zeit mit einem <code>StackOverflowError</code> abgebrochen.
+So oder so liefert es dann aber keine brauchbaren Resultate.</p>
+</div>
+<div class="paragraph">
+<p>Auch mit korrektem Basisfall kann ein <code>StackOverflowError</code> auftreten, wenn die Rekursion sehr tief wird.
+Bei <code>sumArrRec</code> gibt es für jedes Array-Element einen Aufruf, die Rekursionstiefe wächst also linear mit der Länge des Arrays.
+Für Arrays mit Millionen von Elementen reicht der Stack dann nicht mehr aus.
+Bei <code>binarySearchRec</code> halbiert jeder Aufruf die Aufgabe, die Tiefe wächst also nur logarithmisch: Selbst bei einer Milliarde Elementen sind es nur etwa 30 Aufrufe.</p>
+</div>
+</li>
+<li>
+<p>Die Berechnung muss <strong>Fortschritte</strong> machen.
+Jeder Schleifendurchlauf muss die noch zu lösende Aufgabe verkleinern, im Allgemeinen durch Zuweisung neuer Werte an Variablen (z.&nbsp;B. <code>left&nbsp;=&nbsp;m;</code>), was den Zustand im Speicher näher an das Ziel des Programms heranbringt.
+Genauso muss jeder rekursive Aufruf eine kleinere noch zu lösende Aufgabe beschreiben (z.&nbsp;B. <code>binarySearchRec(a,&nbsp;x,&nbsp;m,&nbsp;right);</code>).</p>
+<div class="paragraph">
+<p>Welche Rechenschritte es braucht, um die Lösung einer Aufgabe auf die Lösung einer kleineren Aufgabe zurückzuführen, hängt von der konkreten Aufgabe ab.</p>
+</div>
+</li>
+<li>
+<p>Die Lösung der verkleinerten Aufgabe(n) muss ausgelöst werden.
+Bei Schleifen passiert das bereits automatisch durch die <strong>Wiederholungsanweisung</strong> selbst.
+In einem rekursiven Programm musst Du den oder die rekursiven Aufrufe explizit aufschreiben.</p>
+<div class="paragraph">
+<p>Während in Schleifen einfach die veränderten Werte der Variablen für den nächsten Lauf weiterverwendet werden, muss bei Rekursion das Resultat explizit per Zuweisung gespeichert oder an den Aufrufer weitergegeben werden (<code>return&nbsp;binarySearchRec(&#8230;&#8203;);</code>).</p>
+</div>
+</li>
+<li>
+<p>Die Variablen müssen zu Beginn mit den richtigen <strong>Startwerten</strong> initialisiert werden.
+Bei einer Schleife kannst Du das einfach im Programmtext <em>davor</em> hinschreiben (z.&nbsp;B. <code>int&nbsp;left&nbsp;=&nbsp;-1,&nbsp;right&nbsp;=&nbsp;a.length;</code>), denn dieser Programmteil ist klar ausserhalb des wiederholt ausgeführten Blocks.</p>
+<div class="paragraph">
+<p>Bei einem rekursiven Programm fehlt dieser natürliche Ort und muss extra geschaffen werden, immer wenn es Werte braucht, die nicht vom Klienten bereits im Aufruf angegeben werden.
+Das ist meist nötig, da der rekursive Ablauf Parameter in der rekursiven Methode braucht, die bei jedem Rekursionsschritt fortgeschrieben werden.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Du nicht möchtest, dass Benutzer Deiner Programme die Startwerte für diese Parameter korrekt setzen müssen, programmierst Du eine "Fassaden-Methode" oder "Wrapper-Methode", die mit weniger Parametern aufgerufen werden kann und dann die rekursive Methode mit den richtigen Startwerten aktiviert:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">int</span> <span class="nf">binarySearch</span><span class="o">(</span><span class="kt">double</span><span class="o">[]</span> <span class="n">a</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="nf">binarySearchRec</span><span class="o">(</span><span class="n">a</span><span class="o">,</span> <span class="n">x</span><span class="o">,</span> <span class="o">-</span><span class="mi">1</span><span class="o">,</span> <span class="n">a</span><span class="o">.</span><span class="na">length</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das ist ein häufig anzutreffendes Muster bei rekursiven Programmen.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_aufgaben_rekursiv_lösen">5. Aufgaben rekursiv lösen</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_programme_auf_rekursiven_strukturen">5.1. Programme auf rekursiven Strukturen</h3>
+<div class="paragraph">
+<p>Das am Anfang diskutierte Beispiel von Operationen auf einem hierarchischen Dateisystem ist typisch für Programme, die man rekursiv programmiert, weil die zu bearbeitenden Daten eine rekursive Struktur haben.
+Die Analyse der geschachtelten Datei-Verzeichnisse übersetzt sich fast von selbst auf eine entsprechende Programmstruktur.</p>
+</div>
+<div class="paragraph">
+<p>Eine andere Art von Beispiel sind Grafiken, deren Struktur rekursiv ist.
+Probiere das an einer Aufgabe selbst aus.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Das folgende Programm kannst Du in einem Projekt ausführen, das auf <code>trick17</code> Zugriff hat.
+Du kannst das Programmierprojekt zu dieser Woche (Link auf der Index-Seite) nehmen oder Du verwendest dafür eines der früheren Projekte mit <code>trick17</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kn">import</span> <span class="nn">ch.trick17.gui.Gui</span><span class="o">;</span>
+
+<span class="kt">double</span> <span class="no">SQRT3</span> <span class="o">=</span> <span class="nc">Math</span><span class="o">.</span><span class="na">sqrt</span><span class="o">(</span><span class="mi">3</span><span class="o">);</span>
+
+<span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="nc">Gui</span> <span class="n">gui</span> <span class="o">=</span> <span class="nc">Gui</span><span class="o">.</span><span class="na">create</span><span class="o">(</span><span class="s">"Simple Fractal"</span><span class="o">,</span> <span class="mi">800</span><span class="o">,</span> <span class="mi">300</span><span class="o">);</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">open</span><span class="o">();</span>
+    <span class="n">drawLines</span><span class="o">(</span><span class="n">gui</span><span class="o">,</span> <span class="mi">50</span><span class="o">,</span> <span class="mi">250</span><span class="o">,</span> <span class="mi">750</span><span class="o">,</span> <span class="mi">250</span><span class="o">);</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">refresh</span><span class="o">();</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">waitUntilClosed</span><span class="o">();</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">drawLines</span><span class="o">(</span><span class="nc">Gui</span> <span class="n">gui</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x2</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y2</span><span class="o">)</span> <span class="o">{</span>
+    <span class="kt">double</span> <span class="n">dx</span> <span class="o">=</span> <span class="o">(</span><span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span><span class="o">)</span> <span class="o">/</span> <span class="mi">3</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">dy</span> <span class="o">=</span> <span class="o">(</span><span class="n">y2</span> <span class="o">-</span> <span class="n">y1</span><span class="o">)</span> <span class="o">/</span> <span class="mi">3</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">x3</span> <span class="o">=</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">*</span> <span class="mf">1.5</span> <span class="o">+</span> <span class="n">dy</span> <span class="o">*</span> <span class="no">SQRT3</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="kt">double</span> <span class="n">y3</span> <span class="o">=</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">dy</span> <span class="o">*</span> <span class="mf">1.5</span> <span class="o">-</span> <span class="n">dx</span> <span class="o">*</span> <span class="no">SQRT3</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">drawLine</span><span class="o">(</span><span class="n">x1</span><span class="o">,</span> <span class="n">y1</span><span class="o">,</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">dx</span><span class="o">,</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">dy</span><span class="o">);</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">drawLine</span><span class="o">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">dx</span><span class="o">,</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">dy</span><span class="o">,</span> <span class="n">x3</span><span class="o">,</span> <span class="n">y3</span><span class="o">);</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">drawLine</span><span class="o">(</span><span class="n">x3</span><span class="o">,</span> <span class="n">y3</span><span class="o">,</span> <span class="n">x2</span> <span class="o">-</span> <span class="n">dx</span><span class="o">,</span> <span class="n">y2</span> <span class="o">-</span> <span class="n">dy</span><span class="o">);</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">drawLine</span><span class="o">(</span><span class="n">x2</span> <span class="o">-</span> <span class="n">dx</span><span class="o">,</span> <span class="n">y2</span> <span class="o">-</span> <span class="n">dy</span><span class="o">,</span> <span class="n">x2</span><span class="o">,</span> <span class="n">y2</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wenn Du das Programm ausführst, zeichnet die Methode <code>drawLines</code> ein Bild mit 4 gleich langen Linien (<a href="#fig:fractal0">Abbildung 5</a>).
+Die Figur verbindet die beiden als Parameter angegebenen Punkte \((x1, y1)\) und \((x2, y2)\).
+Probiere es aus!</p>
+</div>
+<div id="fig:fractal0" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/fractal0.png" alt="fractal0" width="50%">
+</div>
+<div class="title">Abbildung 5. <strong>Grundfigur (Level 1)</strong></div>
+</div>
+<div class="paragraph">
+<p>Zeichnet man anstelle jeder Linie eine auf ein Drittel verkleinerte Figur genau derselben Art, entsteht das in <a href="#fig:fractal1">Abbildung 6</a> gezeigte Bild.</p>
+</div>
+<div id="fig:fractal1" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/fractal1.png" alt="fractal1" width="50%">
+</div>
+<div class="title">Abbildung 6. <strong>Jede Linie der Grundfigur ersetzt durch vier (kürzere) Linien der gleichen Form (Level 2)</strong></div>
+</div>
+<div class="paragraph">
+<p>Ersetzt man auch darin jede Linie durch eine gleichartige Figur und dann wieder und wieder, entsteht irgendwann die Figur in <a href="#fig:fractal2">Abbildung 7</a>.</p>
+</div>
+<div class="paragraph">
+<p>Ändere die Methode <code>drawLines</code> so ab, dass sie das Bild aus <a href="#fig:fractal2">Abbildung 7</a> zeichnet.
+Orientiere Dich bei Deinen Überlegungen an den aus den beiden Beispielen oben zusammengetragenen Aspekten von rekursiven Programmen.
+Wie kannst Du die Tiefe der Rekursion (d.&nbsp;h. die Anzahl rekursiver Aufrufe oder umgekehrt das Ende der Rekursion) beeinflussen?</p>
+</div>
+<div id="fig:fractal2" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/fractal2.png" alt="fractal2" width="50%">
+</div>
+<div class="title">Abbildung 7. <strong>Fraktale Kurve (Level 6)</strong></div>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Die Tiefe der Rekursion lässt sich mit einem zusätzlichen Parameter <code>level</code> steuern.
+Dieser Parameter wird in der internen Methode <code>drawLinesRec</code> definiert.
+Die ursprüngliche Methode <code>drawLines</code> dient als Fassade und startet die Rekursion mit einem festen Startwert:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">void</span> <span class="nf">drawLines</span><span class="o">(</span><span class="nc">Gui</span> <span class="n">gui</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x2</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y2</span><span class="o">)</span> <span class="o">{</span> <span class="c1">// Fassade</span>
+    <span class="n">drawLinesRec</span><span class="o">(</span><span class="n">gui</span><span class="o">,</span> <span class="n">x1</span><span class="o">,</span> <span class="n">y1</span><span class="o">,</span> <span class="n">x2</span><span class="o">,</span> <span class="n">y2</span><span class="o">,</span> <span class="mi">6</span><span class="o">);</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">drawLinesRec</span><span class="o">(</span><span class="nc">Gui</span> <span class="n">gui</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y1</span><span class="o">,</span> <span class="kt">double</span> <span class="n">x2</span><span class="o">,</span> <span class="kt">double</span> <span class="n">y2</span><span class="o">,</span> <span class="kt">int</span> <span class="n">level</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">level</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>                                        <span class="c1">// base case</span>
+        <span class="n">gui</span><span class="o">.</span><span class="na">drawLine</span><span class="o">(</span><span class="n">x1</span><span class="o">,</span> <span class="n">y1</span><span class="o">,</span> <span class="n">x2</span><span class="o">,</span> <span class="n">y2</span><span class="o">);</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="kt">double</span> <span class="n">dx</span> <span class="o">=</span> <span class="o">(</span><span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span><span class="o">)</span> <span class="o">/</span> <span class="mi">3</span><span class="o">;</span>
+        <span class="kt">double</span> <span class="n">dy</span> <span class="o">=</span> <span class="o">(</span><span class="n">y2</span> <span class="o">-</span> <span class="n">y1</span><span class="o">)</span> <span class="o">/</span> <span class="mi">3</span><span class="o">;</span>
+        <span class="kt">double</span> <span class="n">x3</span> <span class="o">=</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">*</span> <span class="mf">1.5</span> <span class="o">+</span> <span class="n">dy</span> <span class="o">*</span> <span class="no">SQRT3</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="kt">double</span> <span class="n">y3</span> <span class="o">=</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">dy</span> <span class="o">*</span> <span class="mf">1.5</span> <span class="o">-</span> <span class="n">dx</span> <span class="o">*</span> <span class="no">SQRT3</span> <span class="o">/</span> <span class="mi">2</span><span class="o">;</span>
+        <span class="n">drawLinesRec</span><span class="o">(</span><span class="n">gui</span><span class="o">,</span> <span class="n">x1</span><span class="o">,</span> <span class="n">y1</span><span class="o">,</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">dx</span><span class="o">,</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">dy</span><span class="o">,</span> <span class="n">level</span> <span class="o">-</span> <span class="mi">1</span><span class="o">);</span>
+        <span class="n">drawLinesRec</span><span class="o">(</span><span class="n">gui</span><span class="o">,</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">dx</span><span class="o">,</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">dy</span><span class="o">,</span> <span class="n">x3</span><span class="o">,</span> <span class="n">y3</span><span class="o">,</span> <span class="n">level</span> <span class="o">-</span> <span class="mi">1</span><span class="o">);</span>
+        <span class="n">drawLinesRec</span><span class="o">(</span><span class="n">gui</span><span class="o">,</span> <span class="n">x3</span><span class="o">,</span> <span class="n">y3</span><span class="o">,</span> <span class="n">x2</span> <span class="o">-</span> <span class="n">dx</span><span class="o">,</span> <span class="n">y2</span> <span class="o">-</span> <span class="n">dy</span><span class="o">,</span> <span class="n">level</span> <span class="o">-</span> <span class="mi">1</span><span class="o">);</span>
+        <span class="n">drawLinesRec</span><span class="o">(</span><span class="n">gui</span><span class="o">,</span> <span class="n">x2</span> <span class="o">-</span> <span class="n">dx</span><span class="o">,</span> <span class="n">y2</span> <span class="o">-</span> <span class="n">dy</span><span class="o">,</span> <span class="n">x2</span><span class="o">,</span> <span class="n">y2</span><span class="o">,</span> <span class="n">level</span> <span class="o">-</span> <span class="mi">1</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Jeder der vier <code>gui.drawLine</code>-Aufrufe im vorgegebenen Programm wird durch einen rekursiven Aufruf mit denselben Endpunkten ersetzt.
+Nur im Basisfall (<code>level&nbsp;==&nbsp;0</code>) werden die Linien tatsächlich gezeichnet.
+Die Tiefe der Rekursion lässt sich durch den Startwert im Fassaden-Aufruf (hier <code>6</code>) einstellen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_divide_and_conquer">5.2. Divide and Conquer</h3>
+<div class="paragraph">
+<p>Als <a href="#mergesort">Motivations-Beispiel</a> am Anfang dieses Lernprogramms hast Du eine rekursiv auszuführende Form von <em>Mergesort</em> gesehen.
+Die Grundidee ist, die zu sortierenden Elemente in zwei gleich grosse Gruppen zu teilen, was die zu lösende Aufgabe schnell verkleinert, vor allem, wenn man das ein paar mal wiederholt.</p>
+</div>
+<div class="paragraph">
+<p>Statt dass Du überlegen musst, wie Du viele Elemente sortieren kannst, brauchst Du nur ein Programm, das zwei bereits geordnete Sequenzen zusammenführt.
+Das ist nicht nur einfacher zu programmieren, es ist als \(O(n)\)-Prozess auch effizient.</p>
+</div>
+<details>
+<summary class="title"><strong>🤓 Kurzer Exkurs in die asymptotische Komplexität&nbsp;&#8230;&#8203;</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Laufzeitaufwand für <em>Insertionsort</em> und <em>Selectionsort</em> liegt im Mittel sowie im schlimmsten Fall in \(O(n^2)\).</p>
+</div>
+<div class="paragraph">
+<p>Wird nur eine Hälfte von \(n\) Elementen geordnet, reduziert sich die Laufzeit auf ein Viertel, denn \((\frac{n}{2})^2 = \frac{n^2}{4}\).
+Um beide Hälften zu ordnen, braucht es \(\frac{2}{4} = \frac{1}{2}\) des Aufwands für \(n\) Elemente.
+Allerdings müssen diese beiden sortierten Hälften noch mit Aufwand \(n\) wieder zusammengefügt werden.
+Es gilt aber: \(\frac{n^2}{2} + n &lt; n^2\), falls \(n &gt; 2\) (also in jedem Fall für "grosse Werte" von \(n\)).
+Bereits ein einziger solcher Halbierungs- und Merge-Schritt reduziert also den Aufwand gegenüber einer quadratischen Lösung.</p>
+</div>
+<div class="paragraph">
+<p>Setzt man das Teilen und Lösen der kleineren Probleme fort, konsolidiert sich auch die Zeitersparnis.
+Tatsächlich ist der asymptotische Aufwand für <em>Mergesort</em> \(O(n \cdot \log(n))\), im Mittel wie im Worst Case.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Eine solche Strategie wird als "Teilen und Beherrschen", lateinisch "Divide et Impera" oder englisch "Divide and Conquer" bezeichnet.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Um eine Aufgabe mit "Divide and Conquer" zu lösen, brauchst Du</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>die Möglichkeit, die Aufgabe in kleinere Aufgaben genau derselben Art aufzuteilen,</p>
+</li>
+<li>
+<p>ein Verfahren, um aus den Lösungen der kleineren Aufgaben die Lösung der ganzen Aufgabe zusammenzusetzen und</p>
+</li>
+<li>
+<p>eine Möglichkeit, kleine Aufgaben direkt zu lösen (Basisfall).</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Diese Elemente übersetzen sich dann direkt auf die entsprechenden Aspekte der rekursiven Programmierung.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Bereits im Alten Rom wurden übrigens eroberte Territorien in kleine, gut überschaubare und vor allem leichter verwaltbare Provinzen aufgeteilt.
+Die Strategie als solche ist also alt, die Bezeichnung <a href="https://de.wikipedia.org/wiki/Divide_et_impera" target="_blank" rel="noopener">Divide et Impera</a> entstand aber wohl erst später.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sec_knapsack">5.3. Alle Kombinationen testen: das Rucksack-Problem</h3>
+<div class="paragraph">
+<p>Eine rekursive Strategie eignet sich auch, um alle Kombinationen unabhängig zu treffender Entscheidungen aufzuzählen.</p>
+</div>
+<div class="paragraph">
+<p>Ein beliebtes Illustrations-Beispiel ist das "Knapsack-Problem" oder auf Deutsch "Rucksack-Problem":<br>
+Stell Dir vor, Du musst einen Rucksack mit möglichst wertvollen Gegenständen beladen, ohne dass er so schwer wird, dass Du ihn nicht mehr tragen kannst.
+Welche Gegenstände, mit je unterschiedlichem Wert und Gewicht packst Du ein?</p>
+</div>
+<div class="paragraph">
+<p>Für eine exakte Lösung musst Du eine Maximumsuche für den Wert jeder möglichen Kombination von Gegenständen berechnen, deren Gesamtgewicht nicht zu hoch ist.</p>
+</div>
+<div class="paragraph">
+<p>Betrachte dieses konkrete Beispiel mit vier Gegenständen:</p>
+</div>
+<table class="tableblock frame-all grid-all" style="width: 50%;">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top">Gegenstand</th>
+<th class="tableblock halign-right valign-top">Index i</th>
+<th class="tableblock halign-right valign-top">Gewicht \(g_i\)</th>
+<th class="tableblock halign-right valign-top">Wert \(w_i\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">●</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">70</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">▲</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">54</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">◆</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">50</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">■</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">24</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Welche Gegenstände sollen in den Rucksack eingepackt werden, um einen möglichst hohen Gesamtwert zu erreichen, <em>ohne das Gewicht von 9 zu überschreiten</em>?</p>
+</div>
+<div class="paragraph">
+<p>Gegenstand Nummer 0 (●) ist am wertvollsten.
+Soll man ihn mitnehmen?
+Leider ist sein Gewicht so hoch, dass jeder weitere Gegenstand dazu bereits zu einem Rucksack-Gewicht von mehr als 9 führt.
+Vielleicht ist es ja besser, mehrere leichtere Gegenstände einzupacken?</p>
+</div>
+<div class="paragraph">
+<p><a href="#table:knapsack.empty">Abbildung 8</a> zeigt, wie der Reihe nach für je einen Gegenstand die Varianten "liegen lassen" und "einpacken" ausprobiert werden können.
+Das führt letztlich in den hinteren Spalten zur Aufzählung aller möglichen <em>Kombinationen</em> von eingepackten Gegenständen.
+Zu all diesen Kombinationen kannst Du Gesamtwert und Gesamtgewicht bestimmen und so die eigentliche Aufgabe lösen.</p>
+</div>
+<div id="table:knapsack.empty" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/knapsack.png" alt="knapsack">
+</div>
+<div class="title">Abbildung 8. <strong>Visualisierung der Entscheidungen für das Rucksack-Problem. Grüne Pfeile bedeuten "Gegenstand einpacken", rote Pfeile bedeuten "Gegenstand nicht einpacken".</strong></div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Ergänze in <a href="#table:knapsack.empty">Abbildung 8</a> für jede Kombination das Gesamtgewicht \(\sum g_i\) und den Gesamtwert \(\sum w_i\).
+Welche Kombinationen sind zu schwer?
+Welche Kombination ist die beste Lösung des Rucksack-Problems?</p>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<table class="tableblock frame-all grid-all" style="width: 60%;">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top">Eingepackt</th>
+<th class="tableblock halign-right valign-top">\(\sum g_i\)</th>
+<th class="tableblock halign-right valign-top">\(\sum w_i\)</th>
+<th class="tableblock halign-center valign-top">Gewicht ≤ 9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✓</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">■</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">24</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✓</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">◆</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✓</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">◆■</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">8</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">74</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✓</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">▲</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">54</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✓</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>▲■</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>9</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>78</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✓</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">▲◆</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">104</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✗</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">▲◆■</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">14</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✗</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">●</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">70</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✓</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">●■</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">94</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✗</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">●◆</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">12</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">120</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✗</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">●◆■</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">15</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">144</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✗</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">●▲</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">13</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">124</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✗</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">●▲■</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">16</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">148</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✗</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">●▲◆</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">18</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">174</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✗</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">●▲◆■</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">21</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">198</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">✗</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Die beste Lösung ist ▲■ mit Gewicht 9 und Wert 78.
+Der wertvollste Gegenstand ● gehört also nicht dazu.</p>
+</div>
+</div>
+</details>
+<div class="paragraph">
+<p>Das Aufzählen aller Kombinationen lässt sich als rekursives Programm formulieren:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Für einige Gegenstände (Index 0 bis <code>i</code>-1) sei bereits entschieden, ob sie in der aktuellen "Rucksack-Version" eingepackt werden.</p>
+</li>
+<li>
+<p>Für den Gegenstand mit Index <code>i</code> hast Du zwei Möglichkeiten: Du kannst ihn liegen lassen oder einpacken.</p>
+</li>
+<li>
+<p>Für beide Möglichkeiten möchtest Du alle möglichen Kombinationen der restlichen Gegenstände mit Index ab <code>i</code>+1 ausprobieren.
+Das kannst Du mit einem rekursiven Selbstaufruf erreichen.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Diese Idee ist in folgendem Java Code vorbereitet.
+Du musst nur noch den rekursiven Teil, die Methode <code>pack</code>, fertig programmieren. <a href="#fig:knapsack_single_step">Abbildung 9</a> zeigt einen Ausschnitt aus dem Baum in <a href="#table:knapsack.empty">Abbildung 8</a>.
+Die Methode <code>pack</code> muss genau so einen Ausschnitt abbilden.</p>
+</div>
+<div id="fig:knapsack_single_step" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/singleStep.png" alt="singleStep" width="500">
+</div>
+<div class="title">Abbildung 9. <strong>Entscheidung über Gegenstand mit Nummer i im Rucksack</strong></div>
+</div>
+<div id="task_knapsack" class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Aufgabe</strong></p>
+</div>
+<div class="paragraph">
+<p>Programmiere die Methode <code>pack</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="c1">// task description</span>
+<span class="kd">private</span> <span class="kt">int</span><span class="o">[]</span> <span class="n">weights</span> <span class="o">=</span> <span class="o">{</span><span class="mi">7</span><span class="o">,</span> <span class="mi">6</span><span class="o">,</span> <span class="mi">5</span><span class="o">,</span> <span class="mi">3</span><span class="o">};</span>
+<span class="kd">private</span> <span class="kt">int</span><span class="o">[]</span> <span class="n">values</span> <span class="o">=</span> <span class="o">{</span><span class="mi">70</span><span class="o">,</span> <span class="mi">54</span><span class="o">,</span> <span class="mi">50</span><span class="o">,</span> <span class="mi">24</span><span class="o">};</span>
+<span class="kd">private</span> <span class="kt">int</span> <span class="n">maxWeight</span> <span class="o">=</span> <span class="mi">9</span><span class="o">;</span>
+
+<span class="c1">// knapsack state</span>
+<span class="kd">private</span> <span class="kt">int</span> <span class="n">currWeight</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="kd">private</span> <span class="kt">int</span> <span class="n">currValue</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+<span class="kd">private</span> <span class="kt">int</span> <span class="n">maxValue</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+
+<span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">maxValue</span><span class="o">());</span>
+<span class="o">}</span>
+
+<span class="kd">private</span> <span class="kt">int</span> <span class="nf">maxValue</span><span class="o">()</span> <span class="o">{</span>            <span class="c1">// Fassade</span>
+    <span class="n">currWeight</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>                 <span class="c1">// Knapsack init</span>
+    <span class="n">currValue</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="n">maxValue</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="n">pack</span><span class="o">(</span><span class="mi">0</span><span class="o">);</span>                        <span class="c1">// start recursion with item 0</span>
+    <span class="k">return</span> <span class="n">maxValue</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="kd">private</span> <span class="kt">void</span> <span class="nf">pack</span><span class="o">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">)</span> <span class="o">{</span>          <span class="c1">// decide on item i</span>
+    <span class="c1">// TODO: Base Case: no more items to consider</span>
+    <span class="o">{</span>
+        <span class="c1">// TODO: continue process without item i</span>
+        <span class="c1">// TODO: continue process with item i</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+
+<span class="c1">// helper methods to load / unload item</span>
+<span class="kd">private</span> <span class="kt">void</span> <span class="nf">loadItem</span><span class="o">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">currWeight</span> <span class="o">=</span> <span class="n">currWeight</span> <span class="o">+</span> <span class="n">weights</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+    <span class="n">currValue</span> <span class="o">=</span> <span class="n">currValue</span> <span class="o">+</span> <span class="n">values</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+<span class="o">}</span>
+
+<span class="kd">private</span> <span class="kt">void</span> <span class="nf">unloadItem</span><span class="o">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">currWeight</span> <span class="o">=</span> <span class="n">currWeight</span> <span class="o">-</span> <span class="n">weights</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+    <span class="n">currValue</span> <span class="o">=</span> <span class="n">currValue</span> <span class="o">-</span> <span class="n">values</span><span class="o">[</span><span class="n">i</span><span class="o">];</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">private</span> <span class="kt">void</span> <span class="nf">pack</span><span class="o">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">)</span> <span class="o">{</span>          <span class="c1">// decide on item i</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">i</span> <span class="o">==</span> <span class="n">weights</span><span class="o">.</span><span class="na">length</span><span class="o">)</span> <span class="o">{</span>      <span class="c1">// everything decided, evaluate combination</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">currWeight</span> <span class="o">&lt;=</span> <span class="n">maxWeight</span> <span class="o">&amp;&amp;</span> <span class="n">currValue</span> <span class="o">&gt;</span> <span class="n">maxValue</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">maxValue</span> <span class="o">=</span> <span class="n">currValue</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="n">pack</span><span class="o">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">);</span>
+        <span class="n">loadItem</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+        <span class="n">pack</span><span class="o">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">);</span>
+        <span class="n">unloadItem</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Zusatzfrage: Wieso braucht es in <code>pack</code> einen Aufruf von <code>unloadItem(i)</code>?</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung der Zusatzfrage</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Die rekursive Methode <code>pack</code> ist so programmiert, dass davon ausgegangen wird, dass ein <em>rekursiver Selbstaufruf</em> den Rucksack <em>unverändert</em> lässt bzw. eben alle Änderungen am Rucksack wieder rückgängig macht.
+Oder anders gesagt: Die Annahme ist, dass der Rucksack nach <code>pack(i + 1)</code> genauso aussieht wie vorher.</p>
+</div>
+<div class="paragraph">
+<p>Deswegen ist <code>pack</code> verpflichtet, am Ende der Methode den Zustand vom Anfang wieder herzustellen.</p>
+</div>
+<div class="paragraph">
+<p>Das ist ein Beispiel, wie Vor- und Nachbedingungen sich auf Innen- und Aussensicht auswirken und bei rekursiven Programmen eine direkte Verbindung schaffen.</p>
+</div>
+</div>
+</details>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_pruning">5.4. Pruning</h3>
+<div class="paragraph">
+<p>Im <a href="#sec_knapsack">vorherigen Abschnitt</a> stand im Vordergrund, <em>alle</em> Kombinationen auswählbarer Gegenstände aufzuzählen.
+Erst im Basisfall der Rekursion wird die Auswahl bewertet.</p>
+</div>
+<div class="paragraph">
+<p>Wenn die Anzahl der Gegenstände zunimmt, wird das Verfahren rasch langsamer.
+Du kannst Dir das relativ leicht überlegen:<br>
+Für die Entscheidung, ob der Gegenstand mit Index 0 eingepackt werden soll, gibt es zwei Möglichkeiten.
+In jedem dieser beiden Fälle gibt es zwei weitere Möglichkeiten: nämlich zu entscheiden, ob der Gegenstand mit Index 1 eingepackt werden soll.
+Das lässt sich so für alle \(n\) Gegenstände überlegen.
+Die Anzahl aufgezählter Fälle ist daher \(2^n\).</p>
+</div>
+<div class="paragraph">
+<p>Es handelt sich hier also um einen exponentiellen \(O(2^n)\)-Algorithmus!</p>
+</div>
+<div class="paragraph">
+<p>Das lässt sich zwar nicht grundsätzlich verbessern, aber je nach Datenlage doch deutlich abmildern, indem Du darauf verzichtest, Wege im Baum der <a href="#table:knapsack.empty">Abbildung 8</a> zu verfolgen, bei denen klar ist, dass sie zu keinem Erfolg führen können.
+Beim Rucksack-Problem ist das offensichtlich der Fall, wenn das Gewicht des Rucksacks bereits zu gross geworden ist.
+Zumindest, wenn es keine Gegenstände mit negativem Gewicht wie Heliumballone gibt, kann der Rucksack ja nicht mehr leichter werden und sein Wert das Resultat nicht beeinflussen. <a href="#figure:knapsack.pruning">Abbildung 10</a> zeigt das für unser konkretes Beispiel.</p>
+</div>
+<div id="figure:knapsack.pruning" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/knapsack_pruned.png" alt="knapsack pruned" width="800">
+</div>
+<div class="title">Abbildung 10. <strong>Visualisierung der Entscheidungen für das Rucksack-Problem. Grüne Pfeile bedeuten "Gegenstand einpacken", rote Pfeile bedeuten "Gegenstand nicht einpacken", lila Pfeile bedeuten: Rucksack wird zu schwer, Weg wird nicht weiterverfolgt.</strong></div>
+</div>
+<div class="paragraph">
+<p>Je früher so ein Fall einer Gewichtsüberschreitung eintritt, desto grössere <em>Teilbäume</em> können aus dem Gesamtbild herausgeschnitten werden.</p>
+</div>
+<div class="paragraph">
+<p>Das <em>Abschneiden</em> von Ästen oder ganzen Teilbäumen aus einem nach Lösungen abzusuchenden Baum bezeichnet man als <em>Pruning</em>.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Frage</strong></p>
+</div>
+<div class="paragraph">
+<p>Wo und wie würdest Du einen entsprechenden Teilabbruch der Suche in Deine Lösung <a href="#task_knapsack">der Rucksack-Aufgabe</a> einbauen?</p>
+</div>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Sobald der Rucksack zu schwer ist, braucht <code>pack</code> nichts mehr zu tun.
+Am einfachsten lässt sich das zu Beginn der Methode prüfen, zusammen mit dem Basisfall:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">private</span> <span class="kt">void</span> <span class="nf">pack</span><span class="o">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">i</span> <span class="o">==</span> <span class="n">weights</span><span class="o">.</span><span class="na">length</span><span class="o">)</span> <span class="o">{</span>
+        <span class="o">...</span>                                 <span class="c1">// evaluate combination as before</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span><span class="n">currWeight</span> <span class="o">&lt;=</span> <span class="n">maxWeight</span><span class="o">)</span> <span class="o">{</span>   <span class="c1">// too heavy: skip whole subtree</span>
+        <span class="n">pack</span><span class="o">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">);</span>
+        <span class="n">loadItem</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+        <span class="n">pack</span><span class="o">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">);</span>
+        <span class="n">unloadItem</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Die Überschreitung wird erst erkannt, nachdem der Gegenstand eingepackt und <code>pack(i&nbsp;+&nbsp;1)</code> aufgerufen wurde.
+Ab dort werden aber keine weiteren Gegenstände mehr ausprobiert.</p>
+</div>
+<div class="paragraph">
+<p>Alternativ kann schon vor dem Einpacken geprüft werden, ob der Gegenstand noch Platz hat:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java">    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="n">pack</span><span class="o">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">);</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">currWeight</span> <span class="o">+</span> <span class="n">weights</span><span class="o">[</span><span class="n">i</span><span class="o">]</span> <span class="o">&lt;=</span> <span class="n">maxWeight</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">loadItem</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+            <span class="n">pack</span><span class="o">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="o">);</span>
+            <span class="n">unloadItem</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+        <span class="o">}</span>
+    <span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>So wird der Rucksack nie zu schwer und die Gewichtsprüfung im Basisfall ist überflüssig.</p>
+</div>
+</div>
+</details>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Um einen <em>Baum von Möglichkeiten</em> abzusuchen, wobei die Verzweigungen jeweils durch eine zu fällende Entscheidung entstehen, eignet sich ein rekursives Programm dann, wenn diese Entscheidungen immer gleicher Art sind.</p>
+</div>
+<div class="paragraph">
+<p><em>Pruning</em> bedeutet, bei Entscheidungen, die zur Folge haben, dass dann das Ziel der Suche als Ganzes nicht mehr erfüllt werden kann, die weiteren nachgelagerten Entscheidungsmöglichkeiten nicht mehr in Betracht gezogen werden.
+Es wird also der entsprechende <em>Teilbaum</em> von der weiteren Suche ausgeschlossen.
+Stattdessen wird sofort zu einer Alternative der eben gefällten Entscheidung gewechselt.</p>
+</div>
+<div class="paragraph">
+<p>Dieser Ausschluss ganzer Teilbäume kann den Laufzeitaufwand deutlich spürbar reduzieren bzw. das Lösungsverfahren überhaupt erst praktikabel machen.</p>
+</div>
+</div>
+</div>
+<div id="branch_and_bound" class="paragraph">
+<p>Du könntest auch noch einen Schritt weitergehen und neben der Prüfung des Rucksack-Gewichts eine <em>zweite Pruning-Regel</em> einführen: Die Suche soll auch dann abbrechen, wenn ein Teilbaum zwar gültige Lösungen enthält, aber keine, die <em>besser sein kann als die beste bisher gefundene</em>.</p>
+</div>
+<div class="paragraph">
+<p>Dazu braucht es eine <em>obere Schranke</em> (englisch <em>bound</em>) für den Wert, der in einem Teilbaum noch erreichbar ist.</p>
+</div>
+<div class="paragraph">
+<p>Eine einfache obere Schranke für den noch erreichbaren Rucksackwert ist der aktuelle Wert plus die Werte <em>aller</em> noch nicht entschiedenen Gegenstände, die <em>einzeln</em> noch ins Restgewicht passen.
+Das zu prüfen ist allerdings ein \(O(n)\)-Schritt bei jedem Aufruf von <code>pack</code>.</p>
+</div>
+<div class="paragraph">
+<p>Im Beispiel: Ist ● eingepackt, bleibt noch ein Restgewicht von 2.
+Kein weiterer Gegenstand passt, die Schranke ist also 70.
+Da zu diesem Zeitpunkt bereits die Kombination ▲■ mit Wert 78 gefunden wurde, kann der ganze Teilbaum unter ● sofort übersprungen werden.</p>
+</div>
+<div class="openblock method-box">
+<div class="content">
+<div class="paragraph">
+<p>Wird nicht nur <em>irgendeine Lösung</em> gesucht, sondern eine <em>optimale Lösung</em>, wie der maximale Wert beim Rucksack-Problem, kann man <em>Pruning</em> einsetzen, um Teilbäume abzuschneiden, sobald erkennbar ist, dass darin keine <em>bessere</em> Lösung als die bereits bekannte mehr erreichbar ist.</p>
+</div>
+<div class="paragraph">
+<p>Dann spricht man auch von <em>Branch-and-Bound</em>-Verfahren.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Probiere das in der <a href="basisaufgaben.html#_branch_and_bound_beim_rucksack_problem">Basisaufgabe</a> zu Branch and Bound aus.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_backtracking">5.5. Backtracking</h3>
+<div class="paragraph">
+<p>Wird nur eine einzige Lösung gesucht und <em>Pruning</em> benutzt, sobald erkennbar ist, dass eine Entscheidung eine Lösung verhindert, sodass man diese Entscheidung <em>zurücknehmen</em> muss, spricht man auch von <em>Backtracking</em>.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Du schon einmal ein anspruchsvolles Sudoku gelöst hast, wirst Du das schon selbst ausprobiert haben.
+Bei solchen anspruchsvollen Rätseln kann man meist nicht für alle Felder eindeutig erkennen, welche Werte sie enthalten müssen.
+Stattdessen entsteht irgendwann eine Situation, wie sie <a href="#fig:sudoku_1">Abbildung 11</a> zeigt.
+Die schwarzen Zahlen sind die Vorgabe des Rätsels, die roten Zahlen konnten eindeutig ergänzt werden.
+In den Feldern, in denen mehrere kleine Zahlen stehen, erscheinen alle diese Zahlen möglich.</p>
+</div>
+<div id="fig:sudoku_1" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/sudoku_ex_step_1.png" alt="sudoku ex step 1" width="90%">
+</div>
+<div class="title">Abbildung 11. <strong>Sudoku, nachdem alle fix erschliessbaren Felder gefüllt wurden (schwarz: Originalrätsel, rot: erschlossene Zahlen)</strong></div>
+</div>
+<div class="paragraph">
+<p>In einer solchen Situation bleibt Dir nichts anderes übrig, als einen Versuch zu starten und in einem der Felder einen möglichen Wert auszuprobieren. <a href="#fig:sudoku_2">Abbildung 12</a> zeigt, was passiert, wenn Du in der obersten Reihe im sechsten Feld der 1 den Vorzug gibst.
+Nachdem Du konsequent daraus ableitbar weitere Felder gefüllt hast, bleibt für ein Feld kein möglicher Wert mehr übrig.
+Das Rätsel ist so nicht lösbar.
+In der Mathematik würdest Du das einen <em>Beweis durch Widerspruch</em> nennen.</p>
+</div>
+<div id="fig:sudoku_2" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/sudoku_ex_step_2.png" alt="sudoku ex step 2" width="90%">
+</div>
+<div class="title">Abbildung 12. <strong>Widerspruch nach Annahme, dass das sechste Feld in oberster Reihe 1 enthält.</strong></div>
+</div>
+<div class="paragraph">
+<p>Damit weisst Du, dass im sechsten Feld in der obersten Reihe keine 1 stehen darf.
+Du kannst also die alternative Zahl 5 einsetzen.
+Vorher musst Du aber in allen Feldern, in denen Du aufgrund Deiner Annahme einen Wert eingesetzt hattest, den vorherigen Zustand wieder herstellen.
+So wie Du nach Deiner Annahme Schritt für Schritt Zahlen für Felder abgeleitet hast, musst Du jetzt beim <em>Zurückgehen</em> die vorherigen Werte wieder restaurieren.
+Das riecht nach einem rekursiven Programm: Wie beim <a href="#sec_knapsack">Rucksack-Problem</a> muss erst eine Entscheidung getroffen, dann das restliche Rätsel vervollständigt werden, und anschliessend (vielleicht) wieder der vorherige Zustand hergestellt werden.</p>
+</div>
+<div class="paragraph">
+<p><a href="#fig:sudoku_3">Abbildung 13</a> zeigt die tatsächliche Lösung des Rätsels.</p>
+</div>
+<div id="fig:sudoku_3" class="imageblock text-center invert-in-dark">
+<div class="content">
+<img src="resources/sudoku_ex_step_3.png" alt="sudoku ex step 3" width="90%">
+</div>
+<div class="title">Abbildung 13. <strong>Fertig gelöstes Sudoku</strong></div>
+</div>
+<div class="paragraph">
+<p>In den Vertiefungsaufgaben kannst Du das ausprobieren und einen ganzen Sudoku-Solver auf der Basis von Backtracking programmieren.</p>
+</div>
+</div>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

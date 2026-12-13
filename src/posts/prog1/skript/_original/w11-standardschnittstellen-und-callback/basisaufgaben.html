@@ -1,0 +1,1856 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="de-CH" class="no-js">
+<head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Basisaufgaben - Programmieren 1</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Programmieren 1">
+<meta property="og:title" content="Basisaufgaben">
+<meta property="og:url" content="https://prog1.pages.fhnw.ch/2026hs/docs/w11-standardschnittstellen-und-callback/basisaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://prog1.pages.fhnw.ch/2026hs/docs/w11-standardschnittstellen-und-callback/basisaufgaben.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+<link href="/2026hs/docs/feed.xml" type="application/atom+xml" rel="alternate" title="Programmieren 1 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<meta name="color-scheme" content="light dark">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var fixed = null;
+        var key = 'color-scheme';
+        var chosen = null; // 'light' or 'dark' if the reader overrides the system setting
+        try {
+            chosen = localStorage.getItem(key);
+        } catch (e) {}
+
+        function isDark() {
+            var scheme = fixed || chosen;
+            return scheme ? scheme === 'dark' : systemDark.matches;
+        }
+
+        // media attributes for [main.css, main-dark.css]
+        function media() {
+            if (fixed || chosen) {
+                return isDark() ? ['print', 'screen'] : ['all', 'not all'];
+            }
+            return ['not screen and (prefers-color-scheme: dark)', 'screen and (prefers-color-scheme: dark)'];
+        }
+
+        // The stylesheets are written by this script (not static) so that the one that
+        // applies is render-blocking from the start, also when the reader's choice differs
+        // from the system setting. Otherwise, pages briefly appear unstyled when loading.
+        var initial = media();
+        document.write('<link rel="stylesheet" id="light-css" href="/2026hs/docs/assets/css/main.css" media="' + initial[0] + '">' +
+                       '<link rel="stylesheet" id="dark-css" href="/2026hs/docs/assets/css/main-dark.css" media="' + initial[1] + '">');
+
+        function apply() {
+            var dark = isDark();
+            var current = media();
+            var lightCss = document.getElementById('light-css');
+            var darkCss = document.getElementById('dark-css');
+            if (lightCss && darkCss) {
+                lightCss.media = current[0];
+                darkCss.media = current[1];
+            }
+            // the browser's own background before the stylesheet applies
+            meta.content = fixed || chosen ? (dark ? 'dark' : 'light') : 'light dark';
+            root.classList.toggle('dark', dark);
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', dark);
+            }
+        }
+
+        apply();
+        systemDark.addEventListener('change', apply);
+        window.addEventListener('storage', function (event) {
+            if (event.key === key) {
+                chosen = event.newValue;
+                apply();
+            }
+        });
+        window.addEventListener('beforeprint', function () {
+            root.classList.remove('dark');
+        });
+        window.addEventListener('afterprint', apply);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('.color-scheme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var dark = !isDark();
+                    // if the choice matches the system setting, follow the system again
+                    chosen = dark === systemDark.matches ? null : (dark ? 'dark' : 'light');
+                    try {
+                        if (chosen) {
+                            localStorage.setItem(key, chosen);
+                        } else {
+                            localStorage.removeItem(key);
+                        }
+                    } catch (e) {}
+                    apply();
+                });
+            }
+            apply();
+        });
+    })();
+</script>
+<noscript>
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main.css" media="not screen and (prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/2026hs/docs/assets/css/main-dark.css" media="screen and (prefers-color-scheme: dark)">
+</noscript>
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/jquery-ui.min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/underscore-min.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/lis.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/lib/prettify.js"></script>
+
+<script src="https://js-parsons.github.io/js/js-parsons/parsons.js"></script>
+
+<script src="/2026hs/docs/assets/js/parsons-support.js"></script>
+
+<script src="/2026hs/docs/assets/js/asciidoc-support.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+    <style>
+    .sidebarblock {
+        background: rgba(127, 127, 127, 0.12);
+        border: 1px solid rgba(127, 127, 127, 0.35);
+        border-radius: 4px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.25em;
+        color: inherit;
+    }
+
+    .syntax-box {
+        --box-color: #6F339E;
+    }
+
+    .lib-box {
+        --box-color: #04AEEF;
+    }
+
+    .method-box {
+        --box-color: #90CE50;
+    }
+
+    .structure-box {
+        --box-color: #FFBE00;
+    }
+
+    .test-box {
+        --box-color: #FE0506;
+    }
+
+    :is(.syntax-box, .lib-box, .method-box, .structure-box, .test-box) {
+        margin-bottom: 1.3em;
+
+        > .content {
+            padding: 1em;
+            border-left: solid 0.6em var(--box-color);
+            background: color-mix(in srgb, var(--box-color) 4%, transparent);
+
+            > :first-child,
+            > :first-child > :first-child,
+            > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child,
+            > :first-child > :first-child > :first-child > :first-child > :first-child {
+                margin-top: 0 !important;
+            }
+
+            > :last-child,
+            > :last-child > :last-child,
+            > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child,
+            > :last-child > :last-child > :last-child > :last-child > :last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .toc .nav__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toc-close {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1em;
+        line-height: 1;
+        padding: 0 .2em;
+    }
+
+    .toc-open {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 8em;
+        z-index: 20;
+        writing-mode: vertical-rl;
+        padding: .8em .35em;
+        font-size: .75em;
+        color: inherit; /* Textfarbe der Seite */
+        background-color: rgba(127, 127, 127, .12); /* leicht getönt, hell wie dunkel */
+        border: 1px solid rgba(127, 127, 127, .5);
+        border-right: 0;
+        border-radius: 4px 0 0 4px;
+        cursor: pointer;
+    }
+
+    .toc-open:hover {
+        background-color: rgba(127, 127, 127, .25);
+    }
+
+    /* Unter 1024px steht das Inhaltsverzeichnis über dem Text: kein Ein-/Ausblenden */
+    @media (max-width: 1023px) {
+        .toc-close {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.toc-hidden .sidebar__right {
+            display: none;
+        }
+
+        body.toc-hidden .page {
+            padding-right: 2.5em;
+            padding-inline-end: 2.5em;
+        }
+
+        body.toc-hidden .toc-open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var title = document.querySelector('.sidebar__right .toc .nav__title');
+            if (!title || document.querySelector('.toc-open')) return;
+            var KEY = 'tocHidden';
+            var content = document.querySelector('.page__content') || document.body;
+
+            // Element finden, das gerade oben im Fenster steht
+            function findAnchor() {
+                var els = content.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,pre,td,img');
+                for (var i = 0; i < els.length; i++) {
+                    if (els[i].closest('.sidebar__right')) continue;   // Inhaltsverzeichnis ignorieren
+                    var r = els[i].getBoundingClientRect();
+                    if (r.height > 0 && r.bottom > 0) {
+                        return {el: els[i], top: r.top, ratio: r.top < 0 ? -r.top / r.height : 0};
+                    }
+                }
+                return null;
+            }
+
+            function apply(hidden) {
+                var a = findAnchor();
+                document.body.classList.toggle('toc-hidden', hidden);
+                try {
+                    localStorage.setItem(KEY, hidden ? '1' : '0');
+                } catch (e) {
+                }
+                if (!a) return;
+                var r = a.el.getBoundingClientRect();
+                var wanted = a.top < 0 ? -a.ratio * r.height : a.top;   // gleiche Stelle wieder oben
+                window.scrollTo({top: window.scrollY + r.top - wanted, behavior: 'instant'});
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'toc-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Inhaltsverzeichnis ausblenden';
+            closeBtn.setAttribute('aria-label', closeBtn.title);
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'toc-open';
+            openBtn.textContent = 'Inhalt';
+            openBtn.title = 'Inhaltsverzeichnis einblenden';
+
+            closeBtn.addEventListener('click', function () {
+                apply(true);
+            });
+            openBtn.addEventListener('click', function () {
+                apply(false);
+            });
+
+            title.appendChild(closeBtn);
+            document.body.appendChild(openBtn);
+
+            var stored = false;
+            try {
+                stored = localStorage.getItem(KEY) === '1';
+            } catch (e) {
+            }
+            document.body.classList.toggle('toc-hidden', stored);
+        }
+
+        if (document.readyState === 'complete') init();
+        else window.addEventListener('load', init);
+    })();
+</script>
+</head>
+
+<body class="layout--single" dir="ltr">
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+<div class="masthead">
+    <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+            <nav id="site-nav" class="greedy-nav">
+                
+                    <a class="site-logo" href="/2026hs/docs/"><img src="/2026hs/docs/resources/logo.png" alt="Programmieren 1"></a>
+                
+                <a class="site-title" href="/2026hs/docs/">
+                    Programmieren 1
+                    
+                </a>
+                <ul class="visible-links">
+                    
+                        
+                    
+                        
+                            
+                                <li class="masthead__menu-item">
+                                    <a href="https://sgi.pages.fhnw.ch/moduluebersicht/2026hs/prog1/drehbuch.html">Drehbuch</a>
+                                </li>
+                            
+                        
+                    
+                    
+                        
+                            <li class="masthead__menu-item">
+                                <a href="https://gitlab.fhnw.ch/prog1/2026hs/docs">GitLab-Repo</a>
+                            </li>
+                        
+                    
+                </ul>
+                
+                <button class="greedy-nav__toggle hidden" type="button">
+                    <span class="visually-hidden">Menü ein-/ausschalten</span>
+                    <div class="navicon"></div>
+                </button>
+                <ul class="hidden-links hidden"></ul>
+            </nav>
+        </div>
+        
+        
+            
+            <button class="color-scheme-toggle" type="button" aria-pressed="false" title="Dunkelmodus">
+                <span class="visually-hidden">Dunkelmodus</span>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+        
+    </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+    <div class="sidebar sticky">
+    <nav class="nav__list">
+        <input id="ac-toc" name="accordion-toc" type="checkbox" />
+        <label for="ac-toc">Navigation</label>
+        <ul class="nav__items">
+            
+            
+            
+
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w01-programmieren/">
+                            
+                                W 01: Strukturiertes Programmieren mit Java
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w02-dekomposition_und_invarianten/">
+                            
+                                W 02: Dekomposition und Invarianten
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w03-objekte-klassen/">
+                            
+                                W 03: Objekte &amp; Klassen
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w04-objekte-verbinden-kapseln/">
+                            
+                                W 04: Objekte verbinden &amp; kapseln
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w05-o-notation/">
+                            
+                                W 05: Asymptotische Komplexität &amp; O-Notation
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w06-listen-sets-maps/">
+                            
+                                W 06: Listen, Sets &amp; Maps
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w08-collections-iteratoren/">
+                            
+                                W 08: Collections und Iteratoren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w09-rekursion-backtracking/">
+                            
+                                W 09: Rekursion
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w10-polymorphie-und-interfaces/">
+                            
+                                W 10: Polymorphie &amp; Interfaces
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/" class="active">
+                            
+                                W 11: Standardschnittstellen &amp; Callback
+                            
+                        </a>
+                        
+                        
+                            <ul class="nav__subitems">
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/lernprogramm.html">
+                                                
+                                                    Lernprogramm
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/basisaufgaben.html" class="active">
+                                                
+                                                    Basisaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/vertiefungsaufgaben.html">
+                                                
+                                                    Vertiefungsaufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                                    
+                                    
+                                        <li>
+                                            <a href="/2026hs/docs/w11-standardschnittstellen-und-callback/challenge-aufgaben.html">
+                                                
+                                                    Challenge-Aufgaben
+                                                
+                                            </a>
+                                        </li>
+                                    
+                                
+                            </ul>
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w12-schnittstellen-entwerfen-und-implementieren/">
+                            
+                                W 12: Schnittstellen entwerfen &amp; implementieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+                
+                
+                
+                    <li>
+                        <a href="/2026hs/docs/w13-arbeitsteilig-programmieren/">
+                            
+                                W 13: Arbeitsteilig Programmieren
+                            
+                        </a>
+                        
+                        
+                    </li>
+                
+            
+        </ul>
+    </nav>
+</div>
+
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Basisaufgaben">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://prog1.pages.fhnw.ch/2026hs/docs/w11-standardschnittstellen-und-callback/basisaufgaben.html" itemprop="url">Basisaufgaben
+</a>
+          </h1>
+          
+    <a href="basisaufgaben.pdf"
+       class="pdf-download" download="Basisaufgaben.pdf">
+        <i class="fas fa-lg fa-file-pdf" title="Download PDF"></i>
+    </a>
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Inhalt</h4></header>
+              <ul class="toc__menu"><li><a href="#_einsatz_von_interfaces">1. Einsatz von Interfaces</a></li><li><a href="#equals-method">2. equals-Methode schreiben</a></li><li><a href="#_up_und_down_casts">3. Up- und Down-Casts</a></li><li><a href="#_komplexe_typ_hierarchie">4. Komplexe Typ-Hierarchie</a></li><li><a href="#_sequenzdiagramme_callbacks">5. Sequenzdiagramme &amp; Callbacks</a></li><li><a href="#_vererbung_und_polymorphie">6. Vererbung und Polymorphie</a></li><li><a href="#_vertrag_von_hashcode">7. Vertrag von hashCode</a></li><li><a href="#_hashcode_vertrag_erfüllt">8. hashCode-Vertrag erfüllt?</a></li><li><a href="#_hashcode_methode_schreiben">9. hashCode-Methode schreiben</a></li><li><a href="#hashset-puzzle">10. Rätsel um HashSet</a></li><li><a href="#_eigene_objekte_sortieren">11. Eigene Objekte sortieren</a></li></ul>
+            </nav>
+          </aside>
+        
+        <div>
+          <div class="sect1">
+<h2 id="_einsatz_von_interfaces">1. Einsatz von Interfaces</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Erkläre in eigenen Worten: Wann solltest Du in Java ein <em>Interface</em> einsetzen und wann reicht es, eine Schnittstelle einfach durch <code>public</code>-Methoden einer Klasse auszudrücken? Es gibt mindestens zwei Aspekte zu beachten, welche in dieser und der <a href="../w10-polymorphie-und-interfaces/lernprogramm.html">letzten Woche</a> thematisiert wurden.</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ein Grund für den Einsatz von einem Interface ist, wenn es <em>mehrere</em> unterschiedliche Implementationen einer Schnittstelle geben soll. In diesem Fall löst Du das am besten durch die Definition eines Interfaces und nutzt <a href="../w10-polymorphie-und-interfaces/lernprogramm.html#polymorphism-interfaces">Polymorphie</a>, um die verschiedenen Implementationen einheitlich zu verwenden.</p>
+</li>
+<li>
+<p>Einen weiteren Grund hast Du diese Woche kennengelernt: Wenn eine Komponente A eine andere Komponente B verwenden soll, die <em>vor</em> A entwickelt wurde, aber Methoden von A aufrufen soll. Zum Beispiel könnte B eine Bibliothek sein, die von einer Applikation A verwendet wird, aber auch <a href="lernprogramm.html#callback">Callbacks</a> zu A machen soll. In diesem Fall kann die Bibliothek B ein Interface definieren, das von Klassen in A implementiert wird.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="equals-method">2. <code>equals</code>-Methode schreiben</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Ergänze folgende Klasse um eine <code>equals</code>-Methode, die Du ohne IDE-Unterstützung schreibst. Zwei <code>WebUrl</code>-Objekte gelten als gleichwertig, wenn die einzelnen Attribute gleichwertig sind:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">WebUrl</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kd">final</span> <span class="kt">boolean</span> <span class="n">secure</span><span class="o">;</span>
+    <span class="kd">public</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">host</span><span class="o">;</span>
+    <span class="kd">public</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">port</span><span class="o">;</span>
+    <span class="kd">public</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">path</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">WebUrl</span><span class="o">(</span><span class="kt">boolean</span> <span class="n">secure</span><span class="o">,</span> <span class="nc">String</span> <span class="n">host</span><span class="o">,</span> <span class="nc">String</span> <span class="n">path</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">(</span><span class="n">secure</span><span class="o">,</span> <span class="n">host</span><span class="o">,</span> <span class="n">secure</span> <span class="o">?</span> <span class="mi">443</span> <span class="o">:</span> <span class="mi">80</span><span class="o">,</span> <span class="n">path</span><span class="o">);</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nf">WebUrl</span><span class="o">(</span><span class="kt">boolean</span> <span class="n">secure</span><span class="o">,</span> <span class="nc">String</span> <span class="n">host</span><span class="o">,</span> <span class="kt">int</span> <span class="n">port</span><span class="o">,</span> <span class="nc">String</span> <span class="n">path</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">host</span> <span class="o">==</span> <span class="kc">null</span> <span class="o">||</span> <span class="n">host</span><span class="o">.</span><span class="na">isBlank</span><span class="o">()</span> <span class="o">||</span> <span class="n">port</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">||</span> <span class="n">port</span> <span class="o">&gt;</span> <span class="mi">65535</span> <span class="o">||</span> <span class="n">path</span> <span class="o">==</span> <span class="kc">null</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalArgumentException</span><span class="o">();</span>
+        <span class="o">}</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">secure</span> <span class="o">=</span> <span class="n">secure</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">host</span> <span class="o">=</span> <span class="n">host</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">port</span> <span class="o">=</span> <span class="n">port</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="c1">// TODO: equals-Methode ergänzen</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Kopiere die Klasse anschliessend in Deine IDE und überprüfe Deine Implementation anhand folgender Tests. Der Test-Code setzt JUnit 5 voraus; Du kannst ihn z. B. in den «test»-Ordner im Projekt in der Übungsvorlage für diese Woche einfügen (siehe <a href="index.html">Index-Seite</a>).</p>
+</div>
+<details>
+<summary class="title"><strong>Tests</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kn">import</span> <span class="nn">org.junit.jupiter.api.Test</span><span class="o">;</span>
+
+<span class="kn">import</span> <span class="nn">static</span> <span class="n">org</span><span class="o">.</span><span class="na">junit</span><span class="o">.</span><span class="na">jupiter</span><span class="o">.</span><span class="na">api</span><span class="o">.</span><span class="na">Assertions</span><span class="o">.*;</span>
+
+<span class="kd">class</span> <span class="nc">WebUrlTest</span> <span class="o">{</span>
+
+    <span class="nd">@Test</span>
+    <span class="kt">void</span> <span class="nf">equals</span><span class="o">()</span> <span class="o">{</span>
+        <span class="nc">WebUrl</span> <span class="n">url1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">WebUrl</span><span class="o">(</span><span class="kc">true</span><span class="o">,</span> <span class="s">"example.com"</span><span class="o">,</span> <span class="mi">443</span><span class="o">,</span> <span class="s">"/path"</span><span class="o">);</span>
+        <span class="nc">WebUrl</span> <span class="n">url2</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">WebUrl</span><span class="o">(</span><span class="kc">true</span><span class="o">,</span> <span class="s">"example.com"</span><span class="o">,</span> <span class="mi">443</span><span class="o">,</span> <span class="s">"/path"</span><span class="o">);</span>
+        <span class="n">assertEquals</span><span class="o">(</span><span class="n">url1</span><span class="o">,</span> <span class="n">url2</span><span class="o">);</span>
+        <span class="n">assertEquals</span><span class="o">(</span><span class="n">url2</span><span class="o">,</span> <span class="n">url1</span><span class="o">);</span>
+
+        <span class="nc">WebUrl</span> <span class="n">url3</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">WebUrl</span><span class="o">(</span><span class="kc">false</span><span class="o">,</span> <span class="s">"example.com"</span><span class="o">,</span> <span class="mi">443</span><span class="o">,</span> <span class="s">"/path"</span><span class="o">);</span>
+        <span class="nc">WebUrl</span> <span class="n">url4</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">WebUrl</span><span class="o">(</span><span class="kc">true</span><span class="o">,</span> <span class="s">"example.org"</span><span class="o">,</span> <span class="mi">443</span><span class="o">,</span> <span class="s">"/path"</span><span class="o">);</span>
+        <span class="nc">WebUrl</span> <span class="n">url5</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">WebUrl</span><span class="o">(</span><span class="kc">true</span><span class="o">,</span> <span class="s">"example.com"</span><span class="o">,</span> <span class="mi">80</span><span class="o">,</span> <span class="s">"/path"</span><span class="o">);</span>
+        <span class="nc">WebUrl</span> <span class="n">url6</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">WebUrl</span><span class="o">(</span><span class="kc">true</span><span class="o">,</span> <span class="s">"example.com"</span><span class="o">,</span> <span class="mi">443</span><span class="o">,</span> <span class="s">"/other"</span><span class="o">);</span>
+        <span class="n">assertNotEquals</span><span class="o">(</span><span class="n">url1</span><span class="o">,</span> <span class="n">url3</span><span class="o">);</span>
+        <span class="n">assertNotEquals</span><span class="o">(</span><span class="n">url1</span><span class="o">,</span> <span class="n">url4</span><span class="o">);</span>
+        <span class="n">assertNotEquals</span><span class="o">(</span><span class="n">url1</span><span class="o">,</span> <span class="n">url5</span><span class="o">);</span>
+        <span class="n">assertNotEquals</span><span class="o">(</span><span class="n">url1</span><span class="o">,</span> <span class="n">url6</span><span class="o">);</span>
+
+        <span class="n">assertFalse</span><span class="o">(</span><span class="n">url1</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="kc">null</span><span class="o">));</span>
+        <span class="n">assertFalse</span><span class="o">(</span><span class="n">url1</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="s">"some string"</span><span class="o">));</span>
+        <span class="n">assertFalse</span><span class="o">(</span><span class="n">url1</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="mi">42</span><span class="o">));</span>
+
+        <span class="nc">WebUrl</span> <span class="n">url7</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">WebUrl</span><span class="o">(</span><span class="kc">true</span><span class="o">,</span> <span class="k">new</span> <span class="nc">String</span><span class="o">(</span><span class="s">"example.com"</span><span class="o">),</span> <span class="mi">443</span><span class="o">,</span> <span class="s">"/path"</span><span class="o">);</span>
+        <span class="nc">WebUrl</span> <span class="n">url8</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">WebUrl</span><span class="o">(</span><span class="kc">true</span><span class="o">,</span> <span class="s">"example.com"</span><span class="o">,</span> <span class="mi">443</span><span class="o">,</span> <span class="k">new</span> <span class="nc">String</span><span class="o">(</span><span class="s">"/path"</span><span class="o">));</span>
+        <span class="n">assertEquals</span><span class="o">(</span><span class="n">url1</span><span class="o">,</span> <span class="n">url7</span><span class="o">);</span>
+        <span class="n">assertEquals</span><span class="o">(</span><span class="n">url1</span><span class="o">,</span> <span class="n">url8</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><strong>Mögliche Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">equals</span><span class="o">(</span><span class="nc">Object</span> <span class="n">obj</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">obj</span> <span class="k">instanceof</span> <span class="nc">WebUrl</span><span class="o">)</span> <span class="o">{</span>
+        <span class="nc">WebUrl</span> <span class="n">other</span> <span class="o">=</span> <span class="o">(</span><span class="nc">WebUrl</span><span class="o">)</span> <span class="n">obj</span><span class="o">;</span>
+        <span class="k">return</span> <span class="n">secure</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="na">secure</span> <span class="o">&amp;&amp;</span>
+                <span class="n">host</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">other</span><span class="o">.</span><span class="na">host</span><span class="o">)</span> <span class="o">&amp;&amp;</span>
+                <span class="n">port</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="na">port</span> <span class="o">&amp;&amp;</span>
+                <span class="n">path</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">other</span><span class="o">.</span><span class="na">path</span><span class="o">);</span>
+    <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="kc">false</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Oder, mit <em>Pattern-Variable</em>-Syntax (siehe <a href="lernprogramm.html#pattern-variable">«<code>instanceof</code> mit Pattern-Variable» im Lernprogramm</a>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">equals</span><span class="o">(</span><span class="nc">Object</span> <span class="n">obj</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="n">obj</span> <span class="k">instanceof</span> <span class="nc">WebUrl</span> <span class="n">other</span> <span class="o">&amp;&amp;</span>
+           <span class="n">secure</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="na">secure</span> <span class="o">&amp;&amp;</span>
+           <span class="n">host</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">other</span><span class="o">.</span><span class="na">host</span><span class="o">)</span> <span class="o">&amp;&amp;</span>
+           <span class="n">port</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="na">port</span> <span class="o">&amp;&amp;</span>
+           <span class="n">path</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">other</span><span class="o">.</span><span class="na">path</span><span class="o">);</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wichtig ist, dass Du zum Vergleichen der Strings in <code>host</code> und <code>path</code> wiederum die <code>equals</code>-Methode verwendest und nicht den <code>==</code>-Operator. Die letzten beiden Tests überprüfen genau das.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_up_und_down_casts">3. Up- und Down-Casts</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Im Lernprogramm hast Du <em>Casts</em> kennengelernt. Trainiere Dein Verständnis davon, indem Du folgende «Trockenübungen» löst. Gegeben seien nochmals die gleichen Interfaces und Klassen wie in einer <a href="../w10-polymorphie-und-interfaces/basisaufgaben.html#polymorphism">Übung</a> von letzter Woche:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Magical</span> <span class="o">{</span>
+    <span class="nc">String</span> <span class="nf">name</span><span class="o">();</span>
+    <span class="kt">int</span> <span class="nf">power</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Wizard</span> <span class="kd">extends</span> <span class="nc">Magical</span> <span class="o">{</span>
+    <span class="kt">void</span> <span class="nf">printSlogan</span><span class="o">();</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Gandalf</span> <span class="kd">implements</span> <span class="nc">Wizard</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">name</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"Gandalf the Grey"</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">power</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="mi">9001</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">printSlogan</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"You shall not pass!"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Balrog</span> <span class="kd">implements</span> <span class="nc">Magical</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">name</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"Durin's Bane"</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">power</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="mi">9000</span><span class="o">;</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">makeSound</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"GROAR!"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Bestimme für jedes der folgenden Programmsegmente, in welche Kategorie es passt:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Fehlerfrei</p>
+</li>
+<li>
+<p>Fehlerfrei, aber enthält einen unnötigen <em>Up-Cast</em>. Das bedeutet, dass ein Objekt zu einem seiner <em>Supertypen</em> gecastet wird (in der Typhierarchie aufwärts); das funktioniert immer, aber ist nicht nötig, da ein Objekt auch ohne Cast als Supertyp verwendet werden kann.</p>
+</li>
+<li>
+<p>Erzeugt einen Kompilierfehler</p>
+</li>
+<li>
+<p>Wirft bei der Ausführung eine <code>ClassCastException</code></p>
+</li>
+</ul>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Gandalf</span> <span class="n">g</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gandalf</span><span class="o">();</span>
+<span class="nc">Wizard</span> <span class="n">w</span> <span class="o">=</span> <span class="n">g</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Balrog</span> <span class="n">b</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Balrog</span><span class="o">();</span>
+<span class="nc">Wizard</span> <span class="n">w</span> <span class="o">=</span> <span class="n">b</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Wizard</span> <span class="n">w</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gandalf</span><span class="o">();</span>
+<span class="nc">Magical</span> <span class="n">m</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Magical</span><span class="o">)</span> <span class="n">w</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Gandalf</span> <span class="n">g</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gandalf</span><span class="o">();</span>
+<span class="nc">Magical</span> <span class="n">m</span> <span class="o">=</span> <span class="n">g</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Wizard</span> <span class="n">w</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gandalf</span><span class="o">();</span>
+<span class="nc">Gandalf</span> <span class="n">g</span> <span class="o">=</span> <span class="n">w</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Wizard</span> <span class="n">w</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Gandalf</span><span class="o">();</span>
+<span class="nc">Gandalf</span> <span class="n">g</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Gandalf</span><span class="o">)</span> <span class="n">w</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Balrog</span> <span class="n">b</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Balrog</span><span class="o">();</span>
+<span class="nc">Magical</span> <span class="n">m</span> <span class="o">=</span> <span class="n">b</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Magical</span> <span class="n">m</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Balrog</span><span class="o">();</span>
+<span class="nc">Wizard</span> <span class="n">w</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Wizard</span><span class="o">)</span> <span class="n">m</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Fehlerfrei</p>
+</li>
+<li>
+<p>Kompilierfehler: <code>b</code> vom Typ <code>Balrog</code> kann man nicht einer Variable vom Typ <code>Wizard</code> zuweisen, denn <code>Balrog</code> ist kein Subtyp von <code>Wizard</code>.</p>
+</li>
+<li>
+<p>Fehlerfrei, aber der Cast von <code>Wizard</code> zu <code>Magical</code> ist ein unnötiger Up-Cast, da <code>Wizard</code> ein Subtyp von <code>Magical</code> ist.</p>
+</li>
+<li>
+<p>Fehlerfrei</p>
+</li>
+<li>
+<p>Kompilierfehler: <code>w</code> vom Typ <code>Wizard</code> kann man nicht einer Variable vom Typ <code>Gandalf</code> zuweisen, denn <code>Wizard</code> ist kein Subtyp von <code>Gandalf</code>. Nochmals: Es spielt keine Rolle, dass <code>w</code> zur Laufzeit ein <code>Gandalf</code>-Objekt enthält; der Compiler schaut nur auf den Variablentyp.</p>
+</li>
+<li>
+<p>Fehlerfrei: Der Cast von <code>Wizard</code> zu <code>Gandalf</code> ist ein Down-Cast, der zur Laufzeit funktioniert, da <code>w</code> ein <code>Gandalf</code>-Objekt enthält.</p>
+</li>
+<li>
+<p>Fehlerfrei</p>
+</li>
+<li>
+<p><code>ClassCastException</code>: <code>m</code> enthält ein <code>Balrog</code>-Objekt, das man nicht zum Typ <code>Wizard</code> casten kann. Mit dem Cast sagen wir dem Compiler im Prinzip: «Ich weiss, dass ich <code>m</code> nicht direkt als Typ <code>Wizard</code> verwenden kann, aber ich weiss, dass <code>m</code> zur Laufzeit ein Objekt enthält, das zu <code>Wizard</code> kompatibel ist.» In diesem Fall stimmt das halt nicht, deshalb gibt es eine Exception.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_komplexe_typ_hierarchie">4. Komplexe Typ-Hierarchie</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Übe nochmals Deine Programmlesefähigkeit im Zusammenhang mit Interfaces und Klassen. Die Namen der folgenden Typen sind bewusst so gewählt, dass man nicht ohne weiteres bestimmen kann, wie die Typen miteinander verwandt sind:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Aleph</span> <span class="o">{}</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">AlephImpl</span> <span class="kd">implements</span> <span class="nc">Aleph</span> <span class="o">{}</span>
+
+<span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Beth</span> <span class="kd">extends</span> <span class="nc">Aleph</span> <span class="o">{}</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">BethImpl</span> <span class="kd">implements</span> <span class="nc">Beth</span> <span class="o">{}</span>
+
+<span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Gimel</span> <span class="kd">extends</span> <span class="nc">Aleph</span> <span class="o">{}</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">GimelImpl</span> <span class="kd">implements</span> <span class="nc">Gimel</span> <span class="o">{}</span>
+
+<span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Daleth</span> <span class="kd">extends</span> <span class="nc">Gimel</span> <span class="o">{}</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">DalethImpl</span> <span class="kd">implements</span> <span class="nc">Daleth</span> <span class="o">{}</span>
+
+<span class="kd">public</span> <span class="kd">interface</span> <span class="nc">He</span> <span class="kd">extends</span> <span class="nc">Gimel</span> <span class="o">{}</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">HeImpl</span> <span class="kd">implements</span> <span class="nc">He</span> <span class="o">{}</span>
+
+<span class="kd">public</span> <span class="kd">interface</span> <span class="nc">Taw</span> <span class="o">{}</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">TawImpl</span> <span class="kd">implements</span> <span class="nc">Taw</span> <span class="o">{}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Zeichne als Erstes die Typ-Hierarchie auf und bestimme dann wieder für jedes der folgenden Programmsegmente, in welche Kategorie es passt:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Fehlerfrei</p>
+</li>
+<li>
+<p>Fehlerfrei, aber enthält einen unnötigen <em>Up-Cast</em></p>
+</li>
+<li>
+<p>Erzeugt einen Kompilierfehler</p>
+</li>
+<li>
+<p>Wirft bei der Ausführung eine <code>ClassCastException</code></p>
+</li>
+</ul>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Aleph</span> <span class="n">a</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">AlephImpl</span><span class="o">();</span>
+<span class="nc">Beth</span> <span class="n">b</span> <span class="o">=</span> <span class="n">a</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Gimel</span> <span class="n">g</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">GimelImpl</span><span class="o">();</span>
+<span class="nc">Aleph</span> <span class="n">a</span> <span class="o">=</span> <span class="n">g</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Beth</span> <span class="n">b</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">BethImpl</span><span class="o">();</span>
+<span class="nc">Gimel</span> <span class="n">g</span> <span class="o">=</span> <span class="n">b</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">He</span> <span class="n">h</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">HeImpl</span><span class="o">();</span>
+<span class="nc">Aleph</span> <span class="n">a</span> <span class="o">=</span> <span class="n">h</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Gimel</span> <span class="n">g</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">DalethImpl</span><span class="o">();</span>
+<span class="nc">Aleph</span> <span class="n">a</span> <span class="o">=</span> <span class="n">g</span><span class="o">;</span>
+<span class="nc">Daleth</span> <span class="n">d</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Daleth</span><span class="o">)</span> <span class="n">a</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Taw</span> <span class="n">t</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">TawImpl</span><span class="o">();</span>
+<span class="nc">Aleph</span> <span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Aleph</span> <span class="n">a</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">HeImpl</span><span class="o">();</span>
+<span class="nc">Gimel</span> <span class="n">g</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Gimel</span><span class="o">)</span> <span class="n">a</span><span class="o">;</span>
+<span class="nc">He</span> <span class="n">h</span> <span class="o">=</span> <span class="o">(</span><span class="nc">He</span><span class="o">)</span> <span class="n">g</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Aleph</span> <span class="n">a</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Aleph</span><span class="o">)</span> <span class="k">new</span> <span class="nc">DalethImpl</span><span class="o">();</span>
+<span class="n">a</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Aleph</span><span class="o">)</span> <span class="k">new</span> <span class="nc">GimelImpl</span><span class="o">();</span>
+<span class="n">a</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Aleph</span><span class="o">)</span> <span class="k">new</span> <span class="nc">HeImpl</span><span class="o">();</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Gimel</span> <span class="n">g</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Gimel</span><span class="o">)</span> <span class="k">new</span> <span class="nc">AlephImpl</span><span class="o">();</span>
+<span class="nc">Aleph</span> <span class="n">a</span> <span class="o">=</span> <span class="n">g</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Beth</span> <span class="n">b</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">BethImpl</span><span class="o">();</span>
+<span class="nc">Aleph</span> <span class="n">a</span> <span class="o">=</span> <span class="n">b</span><span class="o">;</span>
+<span class="n">b</span> <span class="o">=</span> <span class="o">(</span><span class="nc">Beth</span><span class="o">)</span> <span class="n">a</span><span class="o">;</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="imageblock text-center">
+<div class="content">
+<svg contentStyleType='text/css' data-diagram-type='CLASS' preserveAspectRatio='none' version='1.1' viewBox='0 0 566 322' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg' zoomAndPan='magnify' width="566" height="322"><defs/><g><g class='entity' data-entity='Aleph' data-source-line='6' data-uid='ent0002' id='entity_Aleph'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='77.5313' x='150' y='7'/><ellipse cx='165' cy='23' fill='#B4A7E5' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M161.3438,19.3594 L161.3438,17.3281 L168.2969,17.3281 L168.2969,19.3594 L165.9688,19.3594 L165.9688,26.9688 L168.2969,26.9688 L168.2969,29 L161.3438,29 L161.3438,26.9688 L163.6719,26.9688 L163.6719,19.3594 L161.3438,19.3594 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='179' y='28.5391'>Aleph</text></g><g class='entity' data-entity='AlephImpl' data-source-line='7' data-uid='ent0003' id='entity_AlephImpl'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='112.4375' x='7' y='99'/><ellipse cx='22' cy='115' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M24.4531,120.6563 Q23.9063,120.9375 23.2969,121.0781 Q22.7031,121.2344 22.0313,121.2344 Q19.6719,121.2344 18.4219,119.6719 Q17.1875,118.1094 17.1875,115.1719 Q17.1875,112.2344 18.4219,110.6875 Q19.6719,109.125 22.0313,109.125 Q22.7031,109.125 23.3125,109.2656 Q23.9219,109.4063 24.4531,109.6875 L24.4531,112.25 Q23.8594,111.7031 23.2969,111.4531 Q22.7344,111.1875 22.1406,111.1875 Q20.875,111.1875 20.2344,112.2031 Q19.5938,113.2031 19.5938,115.1719 Q19.5938,117.1406 20.2344,118.1563 Q20.875,119.1563 22.1406,119.1563 Q22.7344,119.1563 23.2969,118.9063 Q23.8594,118.6406 24.4531,118.0938 L24.4531,120.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='36' y='120.5391'>AlephImpl</text></g><g class='entity' data-entity='Beth' data-source-line='9' data-uid='ent0005' id='entity_Beth'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='69.2344' x='154.5' y='99'/><ellipse cx='169.5' cy='115' fill='#B4A7E5' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M165.8438,111.3594 L165.8438,109.3281 L172.7969,109.3281 L172.7969,111.3594 L170.4688,111.3594 L170.4688,118.9688 L172.7969,118.9688 L172.7969,121 L165.8438,121 L165.8438,118.9688 L168.1719,118.9688 L168.1719,111.3594 L165.8438,111.3594 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='183.5' y='120.5391'>Beth</text></g><g class='entity' data-entity='BethImpl' data-source-line='10' data-uid='ent0007' id='entity_BethImpl'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='104.1406' x='53' y='191'/><ellipse cx='68' cy='207' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M70.4531,212.6563 Q69.9063,212.9375 69.2969,213.0781 Q68.7031,213.2344 68.0313,213.2344 Q65.6719,213.2344 64.4219,211.6719 Q63.1875,210.1094 63.1875,207.1719 Q63.1875,204.2344 64.4219,202.6875 Q65.6719,201.125 68.0313,201.125 Q68.7031,201.125 69.3125,201.2656 Q69.9219,201.4063 70.4531,201.6875 L70.4531,204.25 Q69.8594,203.7031 69.2969,203.4531 Q68.7344,203.1875 68.1406,203.1875 Q66.875,203.1875 66.2344,204.2031 Q65.5938,205.2031 65.5938,207.1719 Q65.5938,209.1406 66.2344,210.1563 Q66.875,211.1563 68.1406,211.1563 Q68.7344,211.1563 69.2969,210.9063 Q69.8594,210.6406 70.4531,210.0938 L70.4531,212.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='82' y='212.5391'>BethImpl</text></g><g class='entity' data-entity='Gimel' data-source-line='12' data-uid='ent0009' id='entity_Gimel'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='78.7188' x='275.5' y='99'/><ellipse cx='290.5' cy='115' fill='#B4A7E5' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M286.8438,111.3594 L286.8438,109.3281 L293.7969,109.3281 L293.7969,111.3594 L291.4688,111.3594 L291.4688,118.9688 L293.7969,118.9688 L293.7969,121 L286.8438,121 L286.8438,118.9688 L289.1719,118.9688 L289.1719,111.3594 L286.8438,111.3594 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='304.5' y='120.5391'>Gimel</text></g><g class='entity' data-entity='GimelImpl' data-source-line='13' data-uid='ent0011' id='entity_GimelImpl'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='113.625' x='192' y='191'/><ellipse cx='207' cy='207' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M209.4531,212.6563 Q208.9063,212.9375 208.2969,213.0781 Q207.7031,213.2344 207.0313,213.2344 Q204.6719,213.2344 203.4219,211.6719 Q202.1875,210.1094 202.1875,207.1719 Q202.1875,204.2344 203.4219,202.6875 Q204.6719,201.125 207.0313,201.125 Q207.7031,201.125 208.3125,201.2656 Q208.9219,201.4063 209.4531,201.6875 L209.4531,204.25 Q208.8594,203.7031 208.2969,203.4531 Q207.7344,203.1875 207.1406,203.1875 Q205.875,203.1875 205.2344,204.2031 Q204.5938,205.2031 204.5938,207.1719 Q204.5938,209.1406 205.2344,210.1563 Q205.875,211.1563 207.1406,211.1563 Q207.7344,211.1563 208.2969,210.9063 Q208.8594,210.6406 209.4531,210.0938 L209.4531,212.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='221' y='212.5391'>GimelImpl</text></g><g class='entity' data-entity='Daleth' data-source-line='15' data-uid='ent0013' id='entity_Daleth'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='84.8281' x='341.5' y='191'/><ellipse cx='356.5' cy='207' fill='#B4A7E5' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M352.8438,203.3594 L352.8438,201.3281 L359.7969,201.3281 L359.7969,203.3594 L357.4688,203.3594 L357.4688,210.9688 L359.7969,210.9688 L359.7969,213 L352.8438,213 L352.8438,210.9688 L355.1719,210.9688 L355.1719,203.3594 L352.8438,203.3594 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='370.5' y='212.5391'>Daleth</text></g><g class='entity' data-entity='DalethImpl' data-source-line='16' data-uid='ent0015' id='entity_DalethImpl'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='119.7344' x='315' y='283'/><ellipse cx='330' cy='299' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M332.4531,304.6563 Q331.9063,304.9375 331.2969,305.0781 Q330.7031,305.2344 330.0313,305.2344 Q327.6719,305.2344 326.4219,303.6719 Q325.1875,302.1094 325.1875,299.1719 Q325.1875,296.2344 326.4219,294.6875 Q327.6719,293.125 330.0313,293.125 Q330.7031,293.125 331.3125,293.2656 Q331.9219,293.4063 332.4531,293.6875 L332.4531,296.25 Q331.8594,295.7031 331.2969,295.4531 Q330.7344,295.1875 330.1406,295.1875 Q328.875,295.1875 328.2344,296.2031 Q327.5938,297.2031 327.5938,299.1719 Q327.5938,301.1406 328.2344,302.1563 Q328.875,303.1563 330.1406,303.1563 Q330.7344,303.1563 331.2969,302.9063 Q331.8594,302.6406 332.4531,302.0938 L332.4531,304.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='344' y='304.5391'>DalethImpl</text></g><g class='entity' data-entity='He' data-source-line='18' data-uid='ent0017' id='entity_He'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='53.875' x='479' y='191'/><ellipse cx='494' cy='207' fill='#B4A7E5' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M490.3438,203.3594 L490.3438,201.3281 L497.2969,201.3281 L497.2969,203.3594 L494.9688,203.3594 L494.9688,210.9688 L497.2969,210.9688 L497.2969,213 L490.3438,213 L490.3438,210.9688 L492.6719,210.9688 L492.6719,203.3594 L490.3438,203.3594 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='508' y='212.5391'>He</text></g><g class='entity' data-entity='HeImpl' data-source-line='19' data-uid='ent0019' id='entity_HeImpl'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='88.7813' x='470.5' y='283'/><ellipse cx='485.5' cy='299' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M487.9531,304.6563 Q487.4063,304.9375 486.7969,305.0781 Q486.2031,305.2344 485.5313,305.2344 Q483.1719,305.2344 481.9219,303.6719 Q480.6875,302.1094 480.6875,299.1719 Q480.6875,296.2344 481.9219,294.6875 Q483.1719,293.125 485.5313,293.125 Q486.2031,293.125 486.8125,293.2656 Q487.4219,293.4063 487.9531,293.6875 L487.9531,296.25 Q487.3594,295.7031 486.7969,295.4531 Q486.2344,295.1875 485.6406,295.1875 Q484.375,295.1875 483.7344,296.2031 Q483.0938,297.2031 483.0938,299.1719 Q483.0938,301.1406 483.7344,302.1563 Q484.375,303.1563 485.6406,303.1563 Q486.2344,303.1563 486.7969,302.9063 Q487.3594,302.6406 487.9531,302.0938 L487.9531,304.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='499.5' y='304.5391'>HeImpl</text></g><g class='entity' data-entity='Taw' data-source-line='21' data-uid='ent0021' id='entity_Taw'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='64.6641' x='473.5' y='7'/><ellipse cx='488.5' cy='23' fill='#B4A7E5' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M484.8438,19.3594 L484.8438,17.3281 L491.7969,17.3281 L491.7969,19.3594 L489.4688,19.3594 L489.4688,26.9688 L491.7969,26.9688 L491.7969,29 L484.8438,29 L484.8438,26.9688 L487.1719,26.9688 L487.1719,19.3594 L484.8438,19.3594 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' font-style='italic' x='502.5' y='28.5391'>Taw</text></g><g class='entity' data-entity='TawImpl' data-source-line='22' data-uid='ent0022' id='entity_TawImpl'><rect fill='#F1F1F1' height='32' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='99.5703' x='456' y='99'/><ellipse cx='471' cy='115' fill='#ADD1B2' rx='11' ry='11' style='stroke:#181818;stroke-width:1;'/><path d='M473.4531,120.6563 Q472.9063,120.9375 472.2969,121.0781 Q471.7031,121.2344 471.0313,121.2344 Q468.6719,121.2344 467.4219,119.6719 Q466.1875,118.1094 466.1875,115.1719 Q466.1875,112.2344 467.4219,110.6875 Q468.6719,109.125 471.0313,109.125 Q471.7031,109.125 472.3125,109.2656 Q472.9219,109.4063 473.4531,109.6875 L473.4531,112.25 Q472.8594,111.7031 472.2969,111.4531 Q471.7344,111.1875 471.1406,111.1875 Q469.875,111.1875 469.2344,112.2031 Q468.5938,113.2031 468.5938,115.1719 Q468.5938,117.1406 469.2344,118.1563 Q469.875,119.1563 471.1406,119.1563 Q471.7344,119.1563 472.2969,118.9063 Q472.8594,118.6406 473.4531,118.0938 L473.4531,120.6563 Z ' fill='#000000'/><text fill='#000000' font-family='' font-size='16' x='485' y='120.5391'>TawImpl</text></g><g class='link' data-entity-1='Aleph' data-entity-2='AlephImpl' data-source-line='7' data-uid='lnk4' id='link_Aleph_AlephImpl'><path d='M153.2645,49.5247 C130.0045,66.1447 107.44,82.25 84.16,98.89' fill='none' id='Aleph-backto-AlephImpl' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='167.91,39.06,149.7763,44.6428,156.7527,54.4065,167.91,39.06' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='Aleph' data-entity-2='Beth' data-source-line='9' data-uid='lnk6' id='link_Aleph_Beth'><path d='M189,57.27 C189,73.92 189,82.4 189,98.96' fill='none' id='Aleph-backto-Beth' style='stroke:#181818;stroke-width:1;'/><polygon fill='none' points='189,39.27,183,57.27,195,57.27,189,39.27' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='Beth' data-entity-2='BethImpl' data-source-line='10' data-uid='lnk8' id='link_Beth_BethImpl'><path d='M162.4683,144.429 C146.9283,161.079 134.5,174.4 119.04,190.96' fill='none' id='Beth-backto-BethImpl' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='174.75,131.27,158.0819,140.3351,166.8546,148.5229,174.75,131.27' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='Aleph' data-entity-2='Gimel' data-source-line='12' data-uid='lnk10' id='link_Aleph_Gimel'><path d='M224.7355,49.5247 C247.9955,66.1447 270.56,82.25 293.84,98.89' fill='none' id='Aleph-backto-Gimel' style='stroke:#181818;stroke-width:1;'/><polygon fill='none' points='210.09,39.06,221.2473,54.4065,228.2237,44.6428,210.09,39.06' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='Gimel' data-entity-2='GimelImpl' data-source-line='13' data-uid='lnk12' id='link_Gimel_GimelImpl'><path d='M293.1555,145.7853 C280.9455,162.4353 272.18,174.4 260.03,190.96' fill='none' id='Gimel-backto-GimelImpl' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='303.8,131.27,288.317,142.2371,297.9939,149.3335,303.8,131.27' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='Gimel' data-entity-2='Daleth' data-source-line='15' data-uid='lnk14' id='link_Gimel_Daleth'><path d='M337.6545,145.5528 C350.4245,162.2028 359.77,174.4 372.47,190.96' fill='none' id='Gimel-backto-Daleth' style='stroke:#181818;stroke-width:1;'/><polygon fill='none' points='326.7,131.27,332.8935,149.2043,342.4154,141.9014,326.7,131.27' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='Daleth' data-entity-2='DalethImpl' data-source-line='16' data-uid='lnk16' id='link_Daleth_DalethImpl'><path d='M380.6843,241.1812 C379.0243,257.8312 378.16,266.4 376.5,282.96' fill='none' id='Daleth-backto-DalethImpl' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='382.47,223.27,374.7139,240.586,386.6547,241.7764,382.47,223.27' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='Gimel' data-entity-2='He' data-source-line='18' data-uid='lnk18' id='link_Gimel_He'><path d='M363.2521,138.7341 C400.2121,156.1541 444.11,176.84 478.88,193.22' fill='none' id='Gimel-backto-He' style='stroke:#181818;stroke-width:1;'/><polygon fill='none' points='346.97,131.06,360.6941,144.1615,365.8102,133.3067,346.97,131.06' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='He' data-entity-2='HeImpl' data-source-line='19' data-uid='lnk20' id='link_He_HeImpl'><path d='M509.3157,241.1812 C510.9757,257.8312 511.84,266.4 513.5,282.96' fill='none' id='He-backto-HeImpl' style='stroke:#181818;stroke-width:1;stroke-dasharray:7.0,7.0;'/><polygon fill='none' points='507.53,223.27,503.3453,241.7764,515.2861,240.586,507.53,223.27' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='Taw' data-entity-2='TawImpl' data-source-line='23' data-uid='lnk23' id='link_Taw_TawImpl'><path codeLine='23' d='M506,57.27 C506,73.92 506,82.4 506,98.96' fill='none' id='Taw-backto-TawImpl' style='stroke:#181818;stroke-width:1;'/><polygon fill='none' points='506,39.27,500,57.27,512,57.27,506,39.27' style='stroke:#181818;stroke-width:1;'/></g></g></svg>
+</div>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Kompilierfehler</p>
+</li>
+<li>
+<p>Fehlerfrei</p>
+</li>
+<li>
+<p>Kompilierfehler</p>
+</li>
+<li>
+<p>Fehlerfrei</p>
+</li>
+<li>
+<p>Fehlerfrei</p>
+</li>
+<li>
+<p>Kompilierfehler</p>
+</li>
+<li>
+<p>Fehlerfrei</p>
+</li>
+<li>
+<p>Unnötige Up-Casts</p>
+</li>
+<li>
+<p><code>ClassCastException</code></p>
+</li>
+<li>
+<p>Fehlerfrei</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_sequenzdiagramme_callbacks">5. Sequenzdiagramme &amp; Callbacks</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Du hast gelernt, wie man die Interaktion zwischen Objekten oder sonstigen Komponenten mit Sequenzdiagrammen darstellen kann. Insbesondere hast Du gesehen, wie Callbacks in solchen Diagrammen aussehen. Zeichne (von Hand) ein Sequenzdiagramm für folgendes Programmsegment:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Color</span> <span class="n">black</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Color</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span>
+<span class="nc">Color</span> <span class="n">peach</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Color</span><span class="o">(</span><span class="mi">255</span><span class="o">,</span> <span class="mi">200</span><span class="o">,</span> <span class="mi">150</span><span class="o">);</span>
+<span class="nc">Color</span> <span class="n">green</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Color</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">200</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span>
+<span class="nc">Color</span> <span class="n">brown</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Color</span><span class="o">(</span><span class="mi">150</span><span class="o">,</span> <span class="mi">75</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span>
+<span class="nc">List</span><span class="o">&lt;</span><span class="nc">Color</span><span class="o">&gt;</span> <span class="n">colors</span> <span class="o">=</span> <span class="nc">List</span><span class="o">.</span><span class="na">of</span><span class="o">(</span><span class="n">black</span><span class="o">,</span> <span class="n">peach</span><span class="o">,</span> <span class="n">green</span><span class="o">,</span> <span class="n">brown</span><span class="o">);</span>
+
+<span class="nc">Color</span> <span class="n">other</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Color</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">200</span><span class="o">,</span> <span class="mi">0</span><span class="o">);</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">colors</span><span class="o">.</span><span class="na">indexOf</span><span class="o">(</span><span class="n">other</span><span class="o">));</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das Sequenzdiagramm soll folgende Objekte enthalten:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<svg contentStyleType='text/css' data-diagram-type='SEQUENCE' preserveAspectRatio='none' version='1.1' viewBox='0 0 832 114' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg' zoomAndPan='magnify' width="832" height="114"><defs/><g><rect fill='#DDDDDD' height='95.25' style='stroke:#181818;stroke-width:0.5;' width='583.4063' x='21' y='6'/><text fill='#000000' font-family='' font-size='16' font-weight='bold' x='265.6563' y='20.8516'>Programm</text><rect fill='#DDDDDD' height='95.25' style='stroke:#181818;stroke-width:0.5;' width='179.8359' x='646.4063' y='6'/><text fill='#000000' font-family='' font-size='16' font-weight='bold' x='649.4063' y='20.8516'>Standardbibliothek</text><g><title>App</title><rect fill='#000000' fill-opacity='0.00000' height='45' width='8' x='58.6289' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='62' x2='62' y1='62.25' y2='107.25'/></g><g><title>black</title><rect fill='#000000' fill-opacity='0.00000' height='45' width='8' x='149.4922' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='153.2578' x2='153.2578' y1='62.25' y2='107.25'/></g><g><title>peach</title><rect fill='#000000' fill-opacity='0.00000' height='45' width='8' x='249.0977' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='252.7266' x2='252.7266' y1='62.25' y2='107.25'/></g><g><title>green</title><rect fill='#000000' fill-opacity='0.00000' height='45' width='8' x='350.75' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='354.4688' x2='354.4688' y1='62.25' y2='107.25'/></g><g><title>brown</title><rect fill='#000000' fill-opacity='0.00000' height='45' width='8' x='452.9063' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='456.0313' x2='456.0313' y1='62.25' y2='107.25'/></g><g><title>other</title><rect fill='#000000' fill-opacity='0.00000' height='45' width='8' x='553.0938' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='556.7813' x2='556.7813' y1='62.25' y2='107.25'/></g><g><title>List</title><rect fill='#000000' fill-opacity='0.00000' height='45' width='8' x='732.3242' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='735.3398' x2='735.3398' y1='62.25' y2='107.25'/></g><g class='participant participant-head' data-participant='App'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='45.2578' x='40' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='47' y='50.4766'>App</text></g><g class='participant participant-head' data-participant='black'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='56.4688' x='125.2578' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='132.2578' y='50.4766'>black</text></g><g class='participant participant-head' data-participant='peach'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='62.7422' x='221.7266' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='228.7266' y='50.4766'>peach</text></g><g class='participant participant-head' data-participant='green'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='60.5625' x='324.4688' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='331.4688' y='50.4766'>green</text></g><g class='participant participant-head' data-participant='brown'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='63.75' x='425.0313' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='432.0313' y='50.4766'>brown</text></g><g class='participant participant-head' data-participant='other'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='56.625' x='528.7813' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='535.7813' y='50.4766'>other</text></g><g class='participant participant-head' data-participant='List'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='41.9688' x='715.3398' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='722.3398' y='50.4766'>List</text></g></g></svg>
+</div>
+</div>
+<div class="paragraph">
+<p>Nimm an, dass sich das Programmsegment oben in der <code>App</code>-Klasse befindet und dass für <code>Color</code> eine <code>equals</code>-Methode ähnlich wie im Lernprogramm vorhanden ist. Triff Annahmen über die Details der <code>indexOf</code>-Methode, falls nötig.</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Die <code>indexOf</code>-Methode sucht sequenziell nach einem Element, das gemäss <code>equals</code> gleichwertig mit dem gesuchten Objekt ist. Die <code>equals</code>-Methode von <code>Color</code> wird also dreimal aufgerufen, einmal für <code>black</code> und <code>other</code>, einmal für <code>peach</code> und <code>other</code> und einmal für <code>green</code> und <code>other</code>; dann ist ein gleichwertiges Objekt gefunden. Je nachdem, ob <code>List</code> die Methode auf dem gesuchten Objekt oder auf den Listenelementen aufruft, sieht das Diagramm entweder so aus:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<svg contentStyleType='text/css' data-diagram-type='SEQUENCE' preserveAspectRatio='none' version='1.1' viewBox='0 0 832 350' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg' zoomAndPan='magnify' width="832" height="350"><defs/><g><rect fill='#DDDDDD' height='331.25' style='stroke:#181818;stroke-width:0.5;' width='583.4063' x='21' y='6'/><text fill='#000000' font-family='' font-size='16' font-weight='bold' x='265.6563' y='20.8516'>Programm</text><rect fill='#DDDDDD' height='331.25' style='stroke:#181818;stroke-width:0.5;' width='179.8359' x='646.4063' y='6'/><text fill='#000000' font-family='' font-size='16' font-weight='bold' x='649.4063' y='20.8516'>Standardbibliothek</text><g><title>App</title><rect fill='#FFFFFF' height='262' style='stroke:#181818;stroke-width:1;' width='10' x='57.6289' y='72.25'/></g><g><title>black</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='148.4922' y='129.5'/></g><g><title>peach</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='248.0977' y='194.75'/></g><g><title>green</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='349.75' y='260'/></g><g><title>List</title><rect fill='#FFFFFF' height='228.375' style='stroke:#181818;stroke-width:1;' width='10' x='731.3242' y='96.875'/></g><g><title>App</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='58.6289' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='62' x2='62' y1='62.25' y2='343.25'/></g><g><title>black</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='149.4922' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='153.2578' x2='153.2578' y1='62.25' y2='343.25'/></g><g><title>peach</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='249.0977' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='252.7266' x2='252.7266' y1='62.25' y2='343.25'/></g><g><title>green</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='350.75' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='354.4688' x2='354.4688' y1='62.25' y2='343.25'/></g><g><title>brown</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='452.9063' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='456.0313' x2='456.0313' y1='62.25' y2='343.25'/></g><g><title>other</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='553.0938' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='556.7813' x2='556.7813' y1='62.25' y2='343.25'/></g><g><title>List</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='732.3242' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='735.3398' x2='735.3398' y1='62.25' y2='343.25'/></g><g class='participant participant-head' data-participant='App'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='45.2578' x='40' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='47' y='50.4766'>App</text></g><g class='participant participant-head' data-participant='black'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='56.4688' x='125.2578' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='132.2578' y='50.4766'>black</text></g><g class='participant participant-head' data-participant='peach'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='62.7422' x='221.7266' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='228.7266' y='50.4766'>peach</text></g><g class='participant participant-head' data-participant='green'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='60.5625' x='324.4688' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='331.4688' y='50.4766'>green</text></g><g class='participant participant-head' data-participant='brown'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='63.75' x='425.0313' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='432.0313' y='50.4766'>brown</text></g><g class='participant participant-head' data-participant='other'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='56.625' x='528.7813' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='535.7813' y='50.4766'>other</text></g><g class='participant participant-head' data-participant='List'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='41.9688' x='715.3398' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='722.3398' y='50.4766'>List</text></g><g><title>App</title><rect fill='#FFFFFF' height='262' style='stroke:#181818;stroke-width:1;' width='10' x='57.6289' y='72.25'/></g><g><title>black</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='148.4922' y='129.5'/></g><g><title>peach</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='248.0977' y='194.75'/></g><g><title>green</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='349.75' y='260'/></g><g><title>List</title><rect fill='#FFFFFF' height='228.375' style='stroke:#181818;stroke-width:1;' width='10' x='731.3242' y='96.875'/></g><g class='message' data-participant-1='App' data-participant-2='List'><polygon fill='#181818' points='719.3242,92.875,729.3242,96.875,719.3242,100.875,723.3242,96.875' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;' x1='67.6289' x2='725.3242' y1='96.875' y2='96.875'/><text fill='#000000' font-family='' font-size='16' x='596.9336' y='91.1016'>indexOf(other)</text></g><g class='message' data-participant-1='List' data-participant-2='black'><polygon fill='#181818' points='169.4922,125.5,159.4922,129.5,169.4922,133.5,165.4922,129.5' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;' x1='163.4922' x2='730.3242' y1='129.5' y2='129.5'/><text fill='#000000' font-family='' font-size='16' x='175.4922' y='123.7266'>equals(other)</text></g><g class='message' data-participant-1='black' data-participant-2='List'><polygon fill='#181818' points='719.3242,158.125,729.3242,162.125,719.3242,166.125,723.3242,162.125' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;stroke-dasharray:2.0,2.0;' x1='153.4922' x2='725.3242' y1='162.125' y2='162.125'/><text fill='#000000' font-family='' font-size='16' x='676.2617' y='156.3516'>false</text></g><g class='message' data-participant-1='List' data-participant-2='peach'><polygon fill='#181818' points='269.0977,190.75,259.0977,194.75,269.0977,198.75,265.0977,194.75' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;' x1='263.0977' x2='730.3242' y1='194.75' y2='194.75'/><text fill='#000000' font-family='' font-size='16' x='275.0977' y='188.9766'>equals(other)</text></g><g class='message' data-participant-1='peach' data-participant-2='List'><polygon fill='#181818' points='719.3242,223.375,729.3242,227.375,719.3242,231.375,723.3242,227.375' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;stroke-dasharray:2.0,2.0;' x1='253.0977' x2='725.3242' y1='227.375' y2='227.375'/><text fill='#000000' font-family='' font-size='16' x='676.2617' y='221.6016'>false</text></g><g class='message' data-participant-1='List' data-participant-2='green'><polygon fill='#181818' points='370.75,256,360.75,260,370.75,264,366.75,260' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;' x1='364.75' x2='730.3242' y1='260' y2='260'/><text fill='#000000' font-family='' font-size='16' x='376.75' y='254.2266'>equals(other)</text></g><g class='message' data-participant-1='green' data-participant-2='List'><polygon fill='#181818' points='719.3242,288.625,729.3242,292.625,719.3242,296.625,723.3242,292.625' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;stroke-dasharray:2.0,2.0;' x1='354.75' x2='725.3242' y1='292.625' y2='292.625'/><text fill='#000000' font-family='' font-size='16' x='681.4883' y='286.8516'>true</text></g><g class='message' data-participant-1='List' data-participant-2='App'><polygon fill='#181818' points='78.6289,321.25,68.6289,325.25,78.6289,329.25,74.6289,325.25' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;stroke-dasharray:2.0,2.0;' x1='72.6289' x2='735.3242' y1='325.25' y2='325.25'/><text fill='#000000' font-family='' font-size='16' x='84.6289' y='319.4766'>2</text></g></g></svg>
+</div>
+</div>
+<div class="paragraph">
+<p>Oder so:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<svg contentStyleType='text/css' data-diagram-type='SEQUENCE' preserveAspectRatio='none' version='1.1' viewBox='0 0 845 350' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg' zoomAndPan='magnify' width="845" height="350"><defs/><g><rect fill='#DDDDDD' height='331.25' style='stroke:#181818;stroke-width:0.5;' width='583.4063' x='21' y='6'/><text fill='#000000' font-family='' font-size='16' font-weight='bold' x='265.6563' y='20.8516'>Programm</text><rect fill='#DDDDDD' height='331.25' style='stroke:#181818;stroke-width:0.5;' width='179.8359' x='660.0625' y='6'/><text fill='#000000' font-family='' font-size='16' font-weight='bold' x='663.0625' y='20.8516'>Standardbibliothek</text><g><title>App</title><rect fill='#FFFFFF' height='262' style='stroke:#181818;stroke-width:1;' width='10' x='57.6289' y='72.25'/></g><g><title>other</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='552.0938' y='129.5'/></g><g><title>other</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='552.0938' y='194.75'/></g><g><title>other</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='552.0938' y='260'/></g><g><title>List</title><rect fill='#FFFFFF' height='228.375' style='stroke:#181818;stroke-width:1;' width='10' x='744.9805' y='96.875'/></g><g><title>App</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='58.6289' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='62' x2='62' y1='62.25' y2='343.25'/></g><g><title>black</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='149.4922' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='153.2578' x2='153.2578' y1='62.25' y2='343.25'/></g><g><title>peach</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='249.0977' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='252.7266' x2='252.7266' y1='62.25' y2='343.25'/></g><g><title>green</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='350.75' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='354.4688' x2='354.4688' y1='62.25' y2='343.25'/></g><g><title>brown</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='452.9063' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='456.0313' x2='456.0313' y1='62.25' y2='343.25'/></g><g><title>other</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='553.0938' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='556.7813' x2='556.7813' y1='62.25' y2='343.25'/></g><g><title>List</title><rect fill='#000000' fill-opacity='0.00000' height='281' width='8' x='745.9805' y='62.25'/><line style='stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;' x1='748.9961' x2='748.9961' y1='62.25' y2='343.25'/></g><g class='participant participant-head' data-participant='App'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='45.2578' x='40' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='47' y='50.4766'>App</text></g><g class='participant participant-head' data-participant='black'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='56.4688' x='125.2578' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='132.2578' y='50.4766'>black</text></g><g class='participant participant-head' data-participant='peach'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='62.7422' x='221.7266' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='228.7266' y='50.4766'>peach</text></g><g class='participant participant-head' data-participant='green'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='60.5625' x='324.4688' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='331.4688' y='50.4766'>green</text></g><g class='participant participant-head' data-participant='brown'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='63.75' x='425.0313' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='432.0313' y='50.4766'>brown</text></g><g class='participant participant-head' data-participant='other'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='56.625' x='528.7813' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='535.7813' y='50.4766'>other</text></g><g class='participant participant-head' data-participant='List'><rect fill='#E2E2F0' height='32.625' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='41.9688' x='728.9961' y='28.625'/><text fill='#000000' font-family='' font-size='16' x='735.9961' y='50.4766'>List</text></g><g><title>App</title><rect fill='#FFFFFF' height='262' style='stroke:#181818;stroke-width:1;' width='10' x='57.6289' y='72.25'/></g><g><title>other</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='552.0938' y='129.5'/></g><g><title>other</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='552.0938' y='194.75'/></g><g><title>other</title><rect fill='#FFFFFF' height='32.625' style='stroke:#181818;stroke-width:1;' width='10' x='552.0938' y='260'/></g><g><title>List</title><rect fill='#FFFFFF' height='228.375' style='stroke:#181818;stroke-width:1;' width='10' x='744.9805' y='96.875'/></g><g class='message' data-participant-1='App' data-participant-2='List'><polygon fill='#181818' points='732.9805,92.875,742.9805,96.875,732.9805,100.875,736.9805,96.875' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;' x1='67.6289' x2='738.9805' y1='96.875' y2='96.875'/><text fill='#000000' font-family='' font-size='16' x='610.5898' y='91.1016'>indexOf(other)</text></g><g class='message' data-participant-1='List' data-participant-2='other'><polygon fill='#181818' points='573.0938,125.5,563.0938,129.5,573.0938,133.5,569.0938,129.5' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;' x1='567.0938' x2='743.9805' y1='129.5' y2='129.5'/><text fill='#000000' font-family='' font-size='16' x='579.0938' y='123.7266'>equals(black)</text></g><g class='message' data-participant-1='other' data-participant-2='List'><polygon fill='#181818' points='732.9805,158.125,742.9805,162.125,732.9805,166.125,736.9805,162.125' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;stroke-dasharray:2.0,2.0;' x1='557.0938' x2='738.9805' y1='162.125' y2='162.125'/><text fill='#000000' font-family='' font-size='16' x='689.918' y='156.3516'>false</text></g><g class='message' data-participant-1='List' data-participant-2='other'><polygon fill='#181818' points='573.0938,190.75,563.0938,194.75,573.0938,198.75,569.0938,194.75' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;' x1='567.0938' x2='743.9805' y1='194.75' y2='194.75'/><text fill='#000000' font-family='' font-size='16' x='579.0938' y='188.9766'>equals(peach)</text></g><g class='message' data-participant-1='other' data-participant-2='List'><polygon fill='#181818' points='732.9805,223.375,742.9805,227.375,732.9805,231.375,736.9805,227.375' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;stroke-dasharray:2.0,2.0;' x1='557.0938' x2='738.9805' y1='227.375' y2='227.375'/><text fill='#000000' font-family='' font-size='16' x='689.918' y='221.6016'>false</text></g><g class='message' data-participant-1='List' data-participant-2='other'><polygon fill='#181818' points='573.0938,256,563.0938,260,573.0938,264,569.0938,260' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;' x1='567.0938' x2='743.9805' y1='260' y2='260'/><text fill='#000000' font-family='' font-size='16' x='579.0938' y='254.2266'>equals(green)</text></g><g class='message' data-participant-1='other' data-participant-2='List'><polygon fill='#181818' points='732.9805,288.625,742.9805,292.625,732.9805,296.625,736.9805,292.625' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;stroke-dasharray:2.0,2.0;' x1='557.0938' x2='738.9805' y1='292.625' y2='292.625'/><text fill='#000000' font-family='' font-size='16' x='695.1445' y='286.8516'>true</text></g><g class='message' data-participant-1='List' data-participant-2='App'><polygon fill='#181818' points='78.6289,321.25,68.6289,325.25,78.6289,329.25,74.6289,325.25' style='stroke:#181818;stroke-width:1;'/><line style='stroke:#181818;stroke-width:1;stroke-dasharray:2.0,2.0;' x1='72.6289' x2='748.9805' y1='325.25' y2='325.25'/><text fill='#000000' font-family='' font-size='16' x='84.6289' y='319.4766'>2</text></g></g></svg>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_vererbung_und_polymorphie">6. Vererbung und Polymorphie</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Im Lernprogramm hast Du die Grundlagen von Vererbung kennengelernt. Auch wenn wir in «Programmieren 1» nicht erwarten, dass Du selbst Vererbung beim Programmieren einsetzt, ist es trotzdem nützlich, wenn Du Programme mit Vererbung lesen und verstehen kannst. Übe dies anhand der folgenden Klassen-Hierarchie:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Monster</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">makeSound</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Groar!"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Pokemon</span> <span class="kd">extends</span> <span class="nc">Monster</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">pokedexNum</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"MISSINGNO."</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Bulbasaur</span> <span class="kd">extends</span> <span class="nc">Pokemon</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">makeSound</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Bulbasaur!"</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">pokedexNum</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"001"</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Pikachu</span> <span class="kd">extends</span> <span class="nc">Pokemon</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">makeSound</span><span class="o">()</span> <span class="o">{</span>
+        <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="s">"Pika pika!"</span><span class="o">);</span>
+    <span class="o">}</span>
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">pokedexNum</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"025"</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Bestimme für jedes folgende Programmsegment, ob es fehlerfrei kompiliert, und, wenn ja, welche Ausgabe es produziert.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Pikachu</span> <span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Pikachu</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="n">p</span><span class="o">.</span><span class="na">pokedexNum</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span><span class="o">);</span>
+<span class="n">p</span><span class="o">.</span><span class="na">makeSound</span><span class="o">();</span>
+<span class="nc">Monster</span> <span class="n">m</span> <span class="o">=</span> <span class="n">p</span><span class="o">;</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="s">"Monster: "</span><span class="o">);</span>
+<span class="n">m</span><span class="o">.</span><span class="na">makeSound</span><span class="o">();</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Pokemon</span> <span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Bulbasaur</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="n">p</span><span class="o">.</span><span class="na">pokedexNum</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span><span class="o">);</span>
+<span class="n">p</span><span class="o">.</span><span class="na">makeSound</span><span class="o">();</span>
+<span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Pikachu</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="n">p</span><span class="o">.</span><span class="na">pokedexNum</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span><span class="o">);</span>
+<span class="n">p</span><span class="o">.</span><span class="na">makeSound</span><span class="o">();</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Pokemon</span> <span class="n">p</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Pokemon</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="n">p</span><span class="o">.</span><span class="na">pokedexNum</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span><span class="o">);</span>
+<span class="n">p</span><span class="o">.</span><span class="na">makeSound</span><span class="o">();</span>
+<span class="nc">Monster</span> <span class="n">m</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Monster</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="s">"Monster: "</span><span class="o">);</span>
+<span class="n">m</span><span class="o">.</span><span class="na">makeSound</span><span class="o">();</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="nc">Monster</span> <span class="n">m</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Pokemon</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="n">m</span><span class="o">.</span><span class="na">pokedexNum</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span><span class="o">);</span>
+<span class="n">m</span><span class="o">.</span><span class="na">makeSound</span><span class="o">();</span>
+<span class="n">m</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Pikachu</span><span class="o">();</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">print</span><span class="o">(</span><span class="n">m</span><span class="o">.</span><span class="na">pokedexNum</span><span class="o">()</span> <span class="o">+</span> <span class="s">": "</span><span class="o">);</span>
+<span class="n">m</span><span class="o">.</span><span class="na">makeSound</span><span class="o">();</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">025: Pika pika!
+Monster: Pika pika!</pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">001: Bulbasaur!
+025: Pika pika!</pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">MISSINGNO.: Groar!
+Monster: Groar!</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Fehler: Variable <code>m</code> hat den Typ <code>Monster</code>, deshalb kann man auf <code>m</code> die Methode <code>pokedexNum</code> nicht aufrufen (auch wenn ein Objekt der Klasse <code>Pokemon</code> in der Variable ist – <em>der Compiler schaut nur auf den Variablentyp</em>, siehe letzte Woche).</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_vertrag_von_hashcode">7. Vertrag von <code>hashCode</code></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Formuliere in eigenen Worten den Vertrag von <code>hashCode</code> und erkläre, welche Bedeutung dieser Vertrag für die Verwendung von Objekten in <code>HashSet</code> hat.</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Der <code>hashCode</code>-Vertrag besagt, dass zwei Objekte, die gemäss <code>equals</code> gleichwertig sind, auch denselben <code>hashCode</code> haben müssen.</p>
+</div>
+<div class="paragraph">
+<p>Eine entscheidende Funktionalität von <code>HashSet</code> ist ja, dass Duplikate eliminiert werden (gemäss <code>equals</code>). Um effizient zu entscheiden, ob ein Objekt bereits im <code>HashSet</code> vorhanden ist, werden alle Objekte intern in einem Array gespeichert, wobei die Position durch den <code>hashCode</code> bestimmt wird. Wenn nun zwei Objekte, die gemäss <code>equals</code> gleich sind, unterschiedliche <code>hashCode</code>-Werte hätten, würden sie (möglicherweise) an unterschiedlichen Positionen im Array gespeichert und das <code>HashSet</code> würde nicht erkennen, dass es sich um Duplikate handelt.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_hashcode_vertrag_erfüllt">8. <code>hashCode</code>-Vertrag erfüllt?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Trainiere nochmals Dein Verständnis vom <code>hashCode</code>-Vertrag und allgemein Deine Programmlesefähigkeit und entscheide für jede der folgenden Klassen, ob der Vertrag eingehalten ist. Begründe Deine Antwort.</p>
+</div>
+<div class="paragraph">
+<p>(Beachte, dass die <code>equals</code>-Methoden die <em>Pattern-Variable</em>-Syntax verwenden – siehe <a href="lernprogramm.html#pattern-variable">«<code>instanceof</code> mit Pattern-Variable» im Lernprogramm</a>.)</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Student</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">matrikelnummer</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+
+    <span class="c1">// ...</span>
+
+    <span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">equals</span><span class="o">(</span><span class="nc">Object</span> <span class="n">o</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">o</span> <span class="k">instanceof</span> <span class="nc">Student</span> <span class="n">other</span> <span class="o">&amp;&amp;</span>
+                <span class="n">matrikelnummer</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="na">matrikelnummer</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">hashCode</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">matrikelnummer</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Module</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">kuerzel</span><span class="o">;</span>
+
+    <span class="c1">// ...</span>
+
+    <span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">equals</span><span class="o">(</span><span class="nc">Object</span> <span class="n">o</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">o</span> <span class="k">instanceof</span> <span class="nc">Module</span> <span class="n">other</span> <span class="o">&amp;&amp;</span>
+                <span class="n">kuerzel</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">other</span><span class="o">.</span><span class="na">kuerzel</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Book</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">title</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">author</span><span class="o">;</span>
+
+    <span class="c1">// ...</span>
+
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">hashCode</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">title</span><span class="o">.</span><span class="na">hashCode</span><span class="o">()</span> <span class="o">+</span> <span class="mi">31</span> <span class="o">*</span> <span class="n">author</span><span class="o">.</span><span class="na">hashCode</span><span class="o">();</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Author</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">firstName</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">char</span> <span class="n">middleInitial</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">lastName</span><span class="o">;</span>
+
+    <span class="c1">// ...</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p></p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">ModuleGroup</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">Module</span> <span class="n">module1</span><span class="o">,</span> <span class="n">module2</span><span class="o">;</span>
+
+    <span class="c1">// ...</span>
+
+    <span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">equals</span><span class="o">(</span><span class="nc">Object</span> <span class="n">o</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">o</span> <span class="k">instanceof</span> <span class="nc">ModuleGroup</span> <span class="n">other</span> <span class="o">&amp;&amp;</span>
+                <span class="n">module1</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">other</span><span class="o">.</span><span class="na">module1</span><span class="o">)</span> <span class="o">&amp;&amp;</span>
+                <span class="n">module2</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">other</span><span class="o">.</span><span class="na">module2</span><span class="o">);</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">hashCode</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">module1</span><span class="o">.</span><span class="na">hashCode</span><span class="o">()</span> <span class="o">+</span> <span class="mi">31</span> <span class="o">*</span> <span class="n">module2</span><span class="o">.</span><span class="na">hashCode</span><span class="o">();</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title"><strong>Lösungen</strong></summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><code>Student</code> erfüllt den Vertrag. Zwei Studierende sind laut <code>equals</code> gleichwertig, wenn sie dieselbe Matrikelnummer haben. Der <code>hashCode</code> entspricht der Matrikelnummer, was bedeutet, dass zwei Studierende mit gleicher Matrikelnummer auch denselben <code>hashCode</code> haben.</p>
+<div class="paragraph">
+<p>(Natürlich würde man erwarten, dass zwei Studierende mit gleicher Matrikelnummer auch denselben Namen haben. Dass <code>equals</code> und <code>hashCode</code> nur die Matrikelnummer berücksichtigen, kann aber z. B. aus Effizienzgründen sinnvoll sein.)</p>
+</div>
+</li>
+<li>
+<p><code>Module</code> erfüllt den Vertrag <strong>nicht</strong>. Zwei Module sind laut <code>equals</code> gleichwertig, wenn sie dasselbe Kürzel haben. Die <code>hashCode</code>-Methode ist nicht überschrieben, wodurch die Implementation von <code>Object</code> geerbt wird. Diese basiert auf der <em>Identität</em> des Objekts, d. h. zwei unterschiedliche <code>Module</code>-Instanzen haben immer unterschiedliche <code>hashCode</code>-Werte, egal welche Attribute sie haben.</p>
+</li>
+<li>
+<p><code>Book</code> erfüllt den Vertrag. Da <code>equals</code> nicht überschrieben ist, wird die Implementation von <code>Object</code> geerbt, die auf der <em>Identität</em> des Objekts basiert. Das heisst, eine Instanz von <code>Book</code> ist nur gleichwertig mit sich selbst, auch wenn eine andere Instanz die gleichen Attribute enthält. <code>hashCode</code> gibt für die gleiche Instanz immer den gleichen Wert zurück, womit der Vertrag erfüllt ist.</p>
+</li>
+<li>
+<p><code>Author</code> erfüllt den Vertrag. Da weder <code>equals</code> noch <code>hashCode</code> überschrieben sind, wird die Implementation von <code>Object</code> geerbt, die in beiden Fällen auf der <em>Identität</em> des Objekts basiert.</p>
+</li>
+<li>
+<p><code>ModuleGroup</code> erfüllt den Vertrag <strong>nicht</strong>. Die Implementationen von <code>equals</code> und <code>hashCode</code> sind zwar für sich gesehen korrekt, aber sie gehen davon aus, dass die <code>Module</code>-Klasse den <code>equals</code>-<code>hashCode</code>-Vertrag erfüllt. Das ist aber nicht der Fall (siehe oben). Dadurch gelten zwei <code>ModuleGroup</code>-Objekte als gleichwertig, wenn die Module jeweils dieselben Kürzel haben, aber die <code>hashCode</code>-Werte können unterschiedlich sein.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_hashcode_methode_schreiben">9. <code>hashCode</code>-Methode schreiben</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Ergänze die <code>WebUrl</code>-Klasse von <a href="#equals-method">oben</a> ohne IDE-Unterstützung um eine <code>hashCode</code>-Methode, die den <code>hashCode</code>-Vertrag erfüllt und eine relativ gute Verteilung der Hash-Werte gewährleistet.</p>
+</div>
+<details>
+<summary class="title"><strong>Mögliche Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kt">int</span> <span class="nf">hashCode</span><span class="o">()</span> <span class="o">{</span>
+    <span class="kt">int</span> <span class="n">result</span> <span class="o">=</span> <span class="n">secure</span> <span class="o">?</span> <span class="mi">1</span> <span class="o">:</span> <span class="mi">0</span><span class="o">;</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">31</span> <span class="o">*</span> <span class="n">result</span> <span class="o">+</span> <span class="n">host</span><span class="o">.</span><span class="na">hashCode</span><span class="o">();</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">31</span> <span class="o">*</span> <span class="n">result</span> <span class="o">+</span> <span class="n">port</span><span class="o">;</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">31</span> <span class="o">*</span> <span class="n">result</span> <span class="o">+</span> <span class="n">path</span><span class="o">.</span><span class="na">hashCode</span><span class="o">();</span>
+    <span class="k">return</span> <span class="n">result</span><span class="o">;</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="hashset-puzzle">10. Rätsel um <code>HashSet</code></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Studiere folgende Klasse und den Client-Code unten.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Person</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kt">int</span> <span class="n">age</span><span class="o">;</span>
+
+    <span class="c1">// ...</span>
+
+    <span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">equals</span><span class="o">(</span><span class="nc">Object</span> <span class="n">o</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">o</span> <span class="k">instanceof</span> <span class="nc">Person</span> <span class="n">other</span> <span class="o">&amp;&amp;</span>
+                <span class="n">name</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">other</span><span class="o">.</span><span class="na">name</span><span class="o">)</span> <span class="o">&amp;&amp;</span>
+                <span class="n">age</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="na">age</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">setAge</span><span class="o">(</span><span class="kt">int</span> <span class="n">age</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">age</span> <span class="o">=</span> <span class="n">age</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">hashCode</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="na">hashCode</span><span class="o">()</span> <span class="o">+</span> <span class="mi">31</span> <span class="o">*</span> <span class="n">age</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kt">var</span> <span class="n">hans</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Person</span><span class="o">(</span><span class="s">"Hans"</span><span class="o">,</span> <span class="mi">21</span><span class="o">);</span>
+
+<span class="kt">var</span> <span class="n">list</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;();</span>
+<span class="n">list</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">hans</span><span class="o">);</span>
+<span class="kt">var</span> <span class="n">set</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">HashSet</span><span class="o">&lt;&gt;();</span>
+<span class="n">set</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">hans</span><span class="o">);</span>
+
+<span class="n">hans</span><span class="o">.</span><span class="na">setAge</span><span class="o">(</span><span class="mi">22</span><span class="o">);</span>
+
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">list</span><span class="o">.</span><span class="na">contains</span><span class="o">(</span><span class="n">hans</span><span class="o">));</span>
+<span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">set</span><span class="o">.</span><span class="na">contains</span><span class="o">(</span><span class="n">hans</span><span class="o">));</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Der Client-Code produziert folgende Ausgabe:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">true
+false</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Formuliere eine Erklärung für dieses Verhalten.</p>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="paragraph">
+<p>Das <code>HashSet</code> speichert die Objekte in einem internen Array, wobei die Position durch den Hash-Wert bestimmt wird. Durch die Änderung des Alters von <code>hans</code> wird indirekt auch der Hash-Wert von <code>hans</code> geändert, aber das <code>HashSet</code> merkt das nicht. (Wie auch?) Wenn <code>contains</code> aufgerufen wird, wird der Hash-Wert von <code>hans</code> neu berechnet und das <code>HashSet</code> schaut an der entsprechenden Position im Array nach, ob sich das Objekt dort befindet. Da <code>hans</code> aber an der Position gespeichert ist, die durch den alten Hash-Wert bestimmt wurde, wird er nicht gefunden.</p>
+</div>
+<div class="paragraph">
+<p>In <code>ArrayList</code> ist <code>contains</code> hingegen mit einer sequenziellen Suche über alle vorhandenen Elemente mittels <code>equals</code> implementiert. Das <code>hans</code>-Objekt ist natürlich immer noch gleichwertig mit sich selbst, deshalb wird es gefunden.</p>
+</div>
+<div class="paragraph">
+<p>Die Take-Home-Message ist, dass Objekte, die in einem <code>HashSet</code> gespeichert sind, nicht verändert werden sollten, zumindest nicht in einer Weise, die das Resultat von <code>hashCode</code> beeinflusst. Als Empfehlung gilt: Objekte, die in einem <code>HashSet</code> verwendet werden, sollten <a href="../w04-objekte-verbinden-kapseln/lernprogramm.html#immutable-objects">unveränderlich</a> sein.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_eigene_objekte_sortieren">11. Eigene Objekte sortieren</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Repetiere Dein Wissen über die <code>Comparable</code>-Schnittstelle, indem Du folgende Klasse um eine Implementation von <code>Comparable</code> ergänzt:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Hotel</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">stars</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Hotel</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="kt">int</span> <span class="n">stars</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">stars</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="o">||</span> <span class="n">stars</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalArgumentException</span><span class="o">();</span>
+        <span class="o">}</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">stars</span> <span class="o">=</span> <span class="n">stars</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">getName</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">name</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">getStars</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">stars</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">toString</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"*"</span><span class="o">.</span><span class="na">repeat</span><span class="o">(</span><span class="n">stars</span><span class="o">)</span> <span class="o">+</span> <span class="s">" "</span> <span class="o">+</span> <span class="n">name</span><span class="o">;</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Hotels sollen gemäss ihrer Sternebewertung sortiert werden (Hotels mit mehr Sternen sollen vor Hotels mit weniger Sternen einsortiert werden). Falls zwei Hotels dieselbe Sternebewertung haben, sollen sie gemäss ihres Namens in alphabetischer Reihenfolge sortiert werden.</p>
+</div>
+<div class="paragraph">
+<p>Verwende folgenden Client-Code, um Deine Implementation zu testen:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kn">import</span> <span class="nn">java.util.ArrayList</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.Collections</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.List</span><span class="o">;</span>
+
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">Hotels</span> <span class="o">{</span>
+    <span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+        <span class="nc">List</span><span class="o">&lt;</span><span class="nc">Hotel</span><span class="o">&gt;</span> <span class="n">hotels</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ArrayList</span><span class="o">&lt;&gt;(</span><span class="nc">List</span><span class="o">.</span><span class="na">of</span><span class="o">(</span>
+                <span class="k">new</span> <span class="nf">Hotel</span><span class="o">(</span><span class="s">"ibis Budget"</span><span class="o">,</span> <span class="mi">1</span><span class="o">),</span>
+                <span class="k">new</span> <span class="nf">Hotel</span><span class="o">(</span><span class="s">"Radisson Blu"</span><span class="o">,</span> <span class="mi">4</span><span class="o">),</span>
+                <span class="k">new</span> <span class="nf">Hotel</span><span class="o">(</span><span class="s">"Hyperion"</span><span class="o">,</span> <span class="mi">4</span><span class="o">),</span>
+                <span class="k">new</span> <span class="nf">Hotel</span><span class="o">(</span><span class="s">"Motel One"</span><span class="o">,</span> <span class="mi">3</span><span class="o">),</span>
+                <span class="k">new</span> <span class="nf">Hotel</span><span class="o">(</span><span class="s">"Hotel Rochat"</span><span class="o">,</span> <span class="mi">3</span><span class="o">),</span>
+                <span class="k">new</span> <span class="nf">Hotel</span><span class="o">(</span><span class="s">"Rheinfelderhof"</span><span class="o">,</span> <span class="mi">2</span><span class="o">),</span>
+                <span class="k">new</span> <span class="nf">Hotel</span><span class="o">(</span><span class="s">"Les Trois Rois"</span><span class="o">,</span> <span class="mi">5</span><span class="o">)));</span>
+
+        <span class="nc">Collections</span><span class="o">.</span><span class="na">sort</span><span class="o">(</span><span class="n">hotels</span><span class="o">);</span>
+
+        <span class="k">for</span> <span class="o">(</span><span class="nc">Hotel</span> <span class="n">h</span> <span class="o">:</span> <span class="n">hotels</span><span class="o">)</span> <span class="o">{</span>
+            <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">h</span><span class="o">);</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Erwartete Ausgabe:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">***** Les Trois Rois
+**** Hyperion
+**** Radisson Blu
+*** Hotel Rochat
+*** Motel One
+** Rheinfelderhof
+* ibis Budget</pre>
+</div>
+</div>
+<details>
+<summary class="title"><strong>Lösung</strong></summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="java"><span class="kd">public</span> <span class="kd">class</span> <span class="nc">Hotel</span> <span class="kd">implements</span> <span class="nc">Comparable</span><span class="o">&lt;</span><span class="nc">Hotel</span><span class="o">&gt;</span> <span class="o">{</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">name</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">stars</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">Hotel</span><span class="o">(</span><span class="nc">String</span> <span class="n">name</span><span class="o">,</span> <span class="kt">int</span> <span class="n">stars</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">stars</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="o">||</span> <span class="n">stars</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalArgumentException</span><span class="o">();</span>
+        <span class="o">}</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">stars</span> <span class="o">=</span> <span class="n">stars</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">getName</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">name</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">getStars</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="n">stars</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="kd">public</span> <span class="nc">String</span> <span class="nf">toString</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="s">"*"</span><span class="o">.</span><span class="na">repeat</span><span class="o">(</span><span class="n">stars</span><span class="o">)</span> <span class="o">+</span> <span class="s">" "</span> <span class="o">+</span> <span class="n">name</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="nd">@Override</span>
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">compareTo</span><span class="o">(</span><span class="nc">Hotel</span> <span class="n">other</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(</span><span class="k">this</span><span class="o">.</span><span class="na">stars</span> <span class="o">!=</span> <span class="n">other</span><span class="o">.</span><span class="na">stars</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">return</span> <span class="n">other</span><span class="o">.</span><span class="na">stars</span> <span class="o">-</span> <span class="k">this</span><span class="o">.</span><span class="na">stars</span><span class="o">;</span>
+        <span class="o">}</span> <span class="k">else</span> <span class="o">{</span>
+            <span class="k">return</span> <span class="k">this</span><span class="o">.</span><span class="na">name</span><span class="o">.</span><span class="na">compareTo</span><span class="o">(</span><span class="n">other</span><span class="o">.</span><span class="na">name</span><span class="o">);</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+<span class="o">}</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+        </div>
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-copyright">
+    &copy; 2026 Hochschule für Informatik FHNW
+</div>
+
+    </footer>
+</div>
+
+
+  <script src="/2026hs/docs/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>
