@@ -1,5 +1,5 @@
 {
-  "cssTheme": "",
+  "cssTheme": "Typewriter",
   "enabledCssSnippets": [
     "embed",
     "internal_links",
@@ -12,5 +12,7 @@
   "showRibbon": true,
   "baseFontSizeAction": false,
   "showViewHeader": true,
-  "nativeMenus": false
+  "nativeMenus": false,
+  "accentColor": "#0091ff",
+  "theme": "moonstone"
 }

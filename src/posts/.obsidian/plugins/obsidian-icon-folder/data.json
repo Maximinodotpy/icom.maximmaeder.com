@@ -6,11 +6,11 @@
     "emojiStyle": "native",
     "iconColor": null,
     "recentlyUsedIcons": [
+      "FarMoneyBill1",
       "LiTimer",
       "LiCross",
       "FasCheck",
-      "RiFloodFill",
-      "LiHouse"
+      "RiFloodFill"
     ],
     "recentlyUsedIconsSize": 5,
     "rules": [],
@@ -60,5 +60,6 @@
   "mgli/Semesterprüfungen/HS25/Semesterpruefung2_HS25_1Ibb1": {
     "iconName": "LiTimer",
     "iconColor": "#00fffb"
-  }
+  },
+  "bplan": "FarMoneyBill1"
 }
