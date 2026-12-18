@@ -14,5 +14,6 @@
   "embedded-omnisearch",
   "obsidian-copy-block-link",
   "url-into-selection",
-  "link-assist"
+  "link-assist",
+  "dataview"
 ]
