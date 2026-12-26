@@ -1,0 +1,9 @@
+{
+	"id": "lag-visualizer",
+	"name": "LAG Visualizer",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.0",
+	"description": "Interaktive Grafiken zur linearen Algebra im Codeblock «lag».",
+	"author": "Maxim Maeder",
+	"isDesktopOnly": false
+}

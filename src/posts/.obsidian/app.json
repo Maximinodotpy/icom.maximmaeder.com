@@ -9,5 +9,6 @@
   },
   "trashOption": "local",
   "promptDelete": false,
-  "settingsPopoutWindow": true
+  "settingsPopoutWindow": true,
+  "newFileLocation": "current"
 }

@@ -1,5 +1,5 @@
 > [!abstract] Definition
-> Eine Matrix ist in <span style='color: var(--custom-word-green, green)'>Zeilenstufenform</span>, wenn
+> Eine [[Matrix]] ist in <span style='color: var(--custom-word-green, green)'>Zeilenstufenform</span>, wenn
 > - die Pivots (erste Nicht-Null-Einträge jeder Zeile) eine Treppe nach unten rechts bilden,
 > - unter jedem Pivot nur Nullen stehen
 > - und Nullzeilen ganz unten sind.

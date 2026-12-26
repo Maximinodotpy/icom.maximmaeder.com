@@ -1,0 +1,220 @@
+.lag-viz {
+	padding: var(--size-4-3);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	font-family: var(--font-interface);
+	font-size: var(--font-ui-medium);
+	overflow-x: auto;
+}
+
+.lag-viz [hidden] {
+	display: none;
+}
+
+.lag-viz__row,
+.lag-viz__nav,
+.lag-viz__matrix-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2) var(--size-4-3);
+}
+
+.lag-viz__matrix-wrap {
+	flex-wrap: nowrap;
+	gap: var(--size-4-2);
+}
+
+.lag-viz__matrix {
+	display: grid;
+	gap: var(--size-2-1);
+	padding: var(--size-2-1) var(--size-4-1);
+	border: solid var(--text-normal);
+	border-width: 0 1.5px;
+	border-radius: var(--radius-m);
+}
+
+.lag-viz__cell {
+	min-width: 2.5em;
+	padding: var(--size-2-2);
+	border-radius: var(--radius-s);
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.lag-viz__cell:has(input, button) {
+	padding: 0;
+}
+
+.lag-viz__cell.is-bar {
+	border-left: 1.5px solid var(--text-muted);
+	border-radius: 0;
+}
+
+.lag-viz__cell.is-active {
+	background: rgba(var(--color-blue-rgb), 0.2);
+}
+
+.lag-viz__cell.is-pivot {
+	background: rgba(var(--color-green-rgb), 0.3);
+	font-weight: var(--font-bold);
+}
+
+.lag-viz__cell.is-minus {
+	background: rgba(var(--color-red-rgb), 0.3);
+	font-weight: var(--font-bold);
+}
+
+.lag-viz__cell.is-struck {
+	color: var(--text-faint);
+	text-decoration: line-through;
+}
+
+.lag-viz .lag-viz__input {
+	width: 100%;
+	padding: var(--size-2-1);
+	background: transparent;
+	text-align: center;
+}
+
+.lag-viz .is-invalid {
+	border-color: var(--color-red);
+}
+
+.lag-viz__out,
+.lag-viz__nav,
+.lag-viz__list {
+	margin-top: var(--size-4-2);
+}
+
+.lag-viz__count,
+.lag-viz__option {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.lag-viz__select {
+	margin-left: var(--size-4-1);
+}
+
+.lag-viz__result {
+	font-weight: var(--font-semibold);
+}
+
+.lag-viz__error,
+.lag-viz__info.is-error {
+	color: var(--text-error);
+}
+
+.lag-viz__falk {
+	display: grid;
+	grid-template-columns: auto auto;
+	justify-content: start;
+	gap: var(--size-4-3);
+}
+
+.lag-viz__falk > :nth-child(2) .lag-viz__label {
+	margin-left: calc(-1 * var(--size-4-8));
+}
+
+.lag-viz__product .lag-viz__btn {
+	width: 100%;
+	background: transparent;
+	box-shadow: none;
+}
+
+.lag-viz__slider {
+	flex: 1;
+}
+
+.lag-viz__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-2-1) var(--size-4-2);
+	margin-top: var(--size-4-1);
+}
+
+.lag-viz__def {
+	flex: 0 1 16em;
+}
+
+.lag-viz__mark {
+	width: 0.75em;
+	height: 0.75em;
+	border-radius: 50%;
+	background: var(--c);
+}
+
+.lag-viz .is-red { --c: var(--color-red); }
+.lag-viz .is-green { --c: var(--color-green); }
+.lag-viz .is-blue { --c: var(--color-blue); }
+.lag-viz .is-purple { --c: var(--color-purple); }
+.lag-viz .is-orange { --c: var(--color-orange); }
+.lag-viz .is-muted { --c: var(--text-muted); }
+
+.lag-viz__svg {
+	display: block;
+	width: 100%;
+	max-width: 520px;
+	margin: var(--size-4-2) auto 0;
+}
+
+.lag-viz__svg[tabindex] {
+	cursor: grab;
+	touch-action: none;
+}
+
+.lag-viz__grid,
+.lag-viz__axis,
+.lag-viz__line {
+	fill: none;
+	stroke: var(--background-modifier-border);
+}
+
+.lag-viz__grid.is-image {
+	stroke: var(--color-blue);
+	stroke-opacity: 0.35;
+}
+
+.lag-viz__axis {
+	stroke: var(--text-faint);
+}
+
+.lag-viz__line {
+	stroke: var(--c);
+	stroke-width: 2;
+}
+
+.lag-viz__line.is-dashed {
+	stroke-dasharray: 5 4;
+}
+
+.lag-viz__fill {
+	fill: var(--c);
+}
+
+.lag-viz__area {
+	fill: var(--color-yellow);
+	fill-opacity: 0.35;
+}
+
+.lag-viz__plane {
+	fill: var(--c);
+	fill-opacity: 0.15;
+	stroke: var(--c);
+	stroke-opacity: 0.6;
+}
+
+.lag-viz__caption {
+	fill: var(--c);
+	stroke: var(--background-primary);
+	stroke-width: 3;
+	paint-order: stroke;
+	font-size: 13px;
+	text-anchor: middle;
+}
+
+.lag-viz__label {
+	white-space: nowrap;
+}
