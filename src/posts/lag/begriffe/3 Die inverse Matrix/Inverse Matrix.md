@@ -1,5 +1,9 @@
 > [!abstract] Definition
-> Die <span style='color: var(--custom-word-green, green)'>inverse [[Matrix]]</span> $A^{-1}$ zu einer [[Quadratmatrix]] $A$ ist die [[Matrix]], die mit $A$ multipliziert die [[Einheitsmatrix]] ergibt: $A^{-1} \cdot A = I$. Sie existiert genau dann, wenn $\det(A) \neq 0$ ist; dann heisst $A$ <span style='color: var(--custom-word-green, green)'>invertierbar</span> (regulär), sonst <span style='color: var(--custom-word-green, green)'>singulär</span>.
+> Die <span style='color: var(--custom-word-green, green)'>inverse [[Matrix]]</span> $A^{-1}$ zu einer [[Quadratmatrix]] $A$ ist die [[Matrix]], die mit $A$ multipliziert die [[Einheitsmatrix]] ergibt: $A^{-1} \cdot A = I$.
+>
+> Sie existiert genau dann, wenn $\det(A) \neq 0$ ist;
+>
+> dann heisst $A$ <span style='color: var(--custom-word-green, green)'>invertierbar</span> (regulär), sonst <span style='color: var(--custom-word-green, green)'>singulär</span>.
 >
 
 > [!example]+ Beispiel

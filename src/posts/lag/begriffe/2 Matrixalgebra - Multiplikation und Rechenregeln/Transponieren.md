@@ -15,3 +15,6 @@
 >
 > $C$ ist symmetrisch und daher ist die Transponierte gleich der regulären.
 
+## Rechenregeln
+
+==TBD==
