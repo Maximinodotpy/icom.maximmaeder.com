@@ -22,6 +22,6 @@
 >
 > Somit können wir uns merken, wenn das skalare Produkt $0$ gibt dann stehen die beiden Vektoren im rechten Winkel zueinander.
 
-Wir können des weiteren die Länge von einem Vektor ausrechnen in dem wir das Skalarprodukt von dem gegeben Vektor mit sich selbst ausrechnen.
+Wir können des weiteren die [[Betrag eines Vektors|Länge]] von einem Vektor ausrechnen in dem wir das Skalarprodukt von dem gegeben Vektor mit sich selbst ausrechnen.
 
 Siehe [Vectors | Desmos](https://www.desmos.com/calculator/u8wt5rnw9n)

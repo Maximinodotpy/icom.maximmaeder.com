@@ -3,7 +3,7 @@ aliases:
   - stauchen
 ---
 > [!abstract] Definition
-> Man staucht eine [[Vektor_(Mathematik)|Vektor]] (Verkleinerung der Länge ohne Änderung der Richtung) in dem man ihn mit einem skalaren Wert multipliziert.
+> Man staucht eine [[Vektor_(Mathematik)|Vektor]] (Verkleinerung der [[Betrag eines Vektors|Länge]] ohne Änderung der Richtung) in dem man ihn mit einem skalaren Wert multipliziert.
 >
 > $\lambda \vec{v}$ wobei mit einem Wert $|z| < 1$ multipliziert wird.
 >

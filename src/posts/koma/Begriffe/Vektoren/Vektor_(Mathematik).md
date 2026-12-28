@@ -2,19 +2,20 @@
 aliases:
   - Vektoren
   - Vektor
+  - Vektors
 ---
 > [!abstract] Definition
-> Ein **mathematischer Vektor** ist ein Element eines **Vektorraums** (in der Schulmathematik meist ein geordnetes Tupel von Zahlen wie $\vec{v} = (v_1, v_2, \dots, v_n)$, das geometrisch als gerichtete Verschiebung mit Länge und Richtung gedeutet werden kann).
+> Ein **mathematischer Vektor** ist ein Element eines **Vektorraums** (in der Schulmathematik meist ein geordnetes Tupel von Zahlen wie $\vec{v} = (v_1, v_2, \dots, v_n)$, das geometrisch als gerichtete Verschiebung mit [[Betrag eines Vektors|Länge]] und Richtung gedeutet werden kann).
 >
 >
 >
->Die Länge eines Vektors versteht man als seinen Betrag, also $|\vec{a}|$
+>Die [[Betrag eines Vektors|Länge]] eines Vektors versteht man als seinen [[Betrag eines Vektors|Betrag]], also $|\vec{a}|$
 
 ^definition
 ## Addition
 
 > [!abstract] Satz (Vektoraddition)
-> Zwei Vektoren $\vec{a} = (a_1, a_2, \dots, a_n)$ und $\vec{b} = (b_1, b_2, \dots, b_n)$ werden **komponentenweise** addiert:
+> Zwei [[Vektoren]] $\vec{a} = (a_1, a_2, \dots, a_n)$ und $\vec{b} = (b_1, b_2, \dots, b_n)$ werden **komponentenweise** addiert:
 > $$\vec{a} + \vec{b} = (a_1 + b_1,\ a_2 + b_2,\ \dots,\ a_n + b_n)$$
 > Geometrisch entspricht das dem Aneinanderhängen der Pfeile (Dreiecksregel) bzw. der Diagonale des von $\vec{a}$ und $\vec{b}$ aufgespannten Parallelogramms (Parallelogrammregel).
 
