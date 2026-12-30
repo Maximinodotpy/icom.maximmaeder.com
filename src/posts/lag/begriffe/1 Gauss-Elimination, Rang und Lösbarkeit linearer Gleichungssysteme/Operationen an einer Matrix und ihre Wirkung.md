@@ -1,3 +1,8 @@
+---
+aliases:
+  - Zeilenumformungen
+  - elementare Zeilenumformungen
+---
 
 | Operation                                                                      | [[Determinante]]                | Rang                                    | Inverse / LGS-Lösung                                                  |
 | ------------------------------------------------------------------------------ | ------------------------------- | --------------------------------------- | --------------------------------------------------------------------- |
@@ -20,3 +25,21 @@
 
 Merksatz: Zeilenoperationen erhalten die **Lösung**, aber nur das Addieren eines Vielfachen erhält auch die **[[Determinante]]**.
 
+> [!example]+ Beispiel
+> Startmatrix $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ mit $\det A = 4 - 6 = -2$:
+>
+> | Umformung | Ergebnis | $\det$ |
+> | --- | --- | --- |
+> | $Z_2 \leftarrow Z_2 - 3Z_1$ | $\begin{pmatrix} 1 & 2 \\ 0 & -2 \end{pmatrix}$ | $-2$ (gleich) |
+> | $Z_1 \leftrightarrow Z_2$ | $\begin{pmatrix} 3 & 4 \\ 1 & 2 \end{pmatrix}$ | $+2$ (Vorzeichen) |
+> | $Z_1 \leftarrow 5 \cdot Z_1$ | $\begin{pmatrix} 5 & 10 \\ 3 & 4 \end{pmatrix}$ | $-10$ (mal $5$) |
+> | $2A$ | $\begin{pmatrix} 2 & 4 \\ 6 & 8 \end{pmatrix}$ | $-8$ (mal $2^2$) |
+>
+> ```lag
+> det
+> 1 2
+> 3 4
+> ```
+
+> [!example]+ Beispiel Aufgaben
+> ![[Beispiel 4.4 Determinanten mit grossen Zahlen vereinfachen]]
