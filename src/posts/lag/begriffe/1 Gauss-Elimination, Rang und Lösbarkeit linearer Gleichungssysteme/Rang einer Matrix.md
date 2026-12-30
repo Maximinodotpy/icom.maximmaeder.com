@@ -1,0 +1,1 @@
+- **Rang-Kriterium**, zusammen mit dem Satz «Anzahl Lösungen eines LGS»
